@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { rateLimit, ipKeyGenerator, type RateLimitRequestHandler } from "express-rate-limit"
+import { rateLimit, ipKeyGenerator, type RateLimitRequestHandler, type Store } from "express-rate-limit"
 import { RedisStore } from "rate-limit-redis"
 import type { Request, RequestHandler, Response } from "express"
 import { redisClient } from "./redis.js"
@@ -10,11 +10,15 @@ const SENSOR_WINDOW_MS = 15 * 60 * 1000
 // The app polls every 6s per pod, so three pods use 450 requests per window.
 // 2400 also covers larger homes without letting one account hammer the simulator.
 const SENSOR_REQUEST_LIMIT = 2400
-const SIGNIN_WINDOW_MS = 15 * 60 * 1000
-const SIGNIN_IP_LIMIT = 20
-const SIGNIN_EMAIL_LIMIT = 5
+export const SIGNIN_WINDOW_MS = 15 * 60 * 1000
+export const SIGNIN_IP_LIMIT = 20
+export const SIGNIN_EMAIL_LIMIT = 5
 export const SIGNIN_RATE_LIMIT_MESSAGE = "Invalid email or password"
 const GOOGLE_LINK_LIMIT = 10
+
+export interface LimiterStoreOptions {
+  storeFactory?: (prefix: string) => Store
+}
 
 export type AuthQuotaAction = "signup" | "signup-resend" | "password-reset"
 
@@ -104,7 +108,8 @@ function genericSigninLimitHandler(_request: Request, response: Response): void 
   response.status(429).json({ error: SIGNIN_RATE_LIMIT_MESSAGE })
 }
 
-function createSigninIpLimiter(): RateLimitRequestHandler {
+function createSigninIpLimiter(options: LimiterStoreOptions): RateLimitRequestHandler {
+  const createStore = options.storeFactory ?? createRedisStore
   return rateLimit({
     windowMs: SIGNIN_WINDOW_MS,
     limit: SIGNIN_IP_LIMIT,
@@ -112,12 +117,13 @@ function createSigninIpLimiter(): RateLimitRequestHandler {
     legacyHeaders: false,
     skipSuccessfulRequests: true,
     keyGenerator: request => ipKeyGenerator(request.ip ?? "unknown"),
-    store: createRedisStore("auth:signin:ip:"),
+    store: createStore("auth:signin:ip:"),
     handler: genericSigninLimitHandler,
   })
 }
 
-function createSigninEmailLimiter(): RateLimitRequestHandler {
+function createSigninEmailLimiter(options: LimiterStoreOptions): RateLimitRequestHandler {
+  const createStore = options.storeFactory ?? createRedisStore
   return rateLimit({
     windowMs: SIGNIN_WINDOW_MS,
     limit: SIGNIN_EMAIL_LIMIT,
@@ -127,44 +133,41 @@ function createSigninEmailLimiter(): RateLimitRequestHandler {
     keyGenerator: request => createHash("sha256")
       .update(String(request.body?.email ?? "").trim().toLowerCase(), "utf8")
       .digest("hex"),
-    store: createRedisStore("auth:signin:email:"),
+    store: createStore("auth:signin:email:"),
     handler: genericSigninLimitHandler,
   })
 }
 
-export function createSigninRateLimiter(): RequestHandler {
-  let ipLimiter: RateLimitRequestHandler | undefined
-  let emailLimiter: RateLimitRequestHandler | undefined
+// express-rate-limit treats construction inside a request handler as a
+// misconfiguration (ERR_ERL_CREATED_IN_REQUEST_HANDLER) and store init would be
+// deferred until the first sign-in. Build both limiters with the router.
+export function createSigninRateLimiter(options: LimiterStoreOptions = {}): RequestHandler {
+  const ipLimiter = createSigninIpLimiter(options)
+  const emailLimiter = createSigninEmailLimiter(options)
 
   return (request, response, next) => {
-    ipLimiter ??= createSigninIpLimiter()
-    emailLimiter ??= createSigninEmailLimiter()
     ipLimiter(request, response, error => {
       if (error !== undefined) {
         next(error)
         return
       }
-      emailLimiter!(request, response, next)
+      emailLimiter(request, response, next)
     })
   }
 }
 
-export function createGoogleLinkRateLimiter(): RequestHandler {
-  let limiter: RateLimitRequestHandler | undefined
-
-  return (request, response, next) => {
-    limiter ??= rateLimit({
-      windowMs: SIGNIN_WINDOW_MS,
-      limit: GOOGLE_LINK_LIMIT,
-      standardHeaders: false,
-      legacyHeaders: false,
-      skipSuccessfulRequests: true,
-      keyGenerator: currentRequest => `${ipKeyGenerator(currentRequest.ip ?? "unknown")}:${currentRequest.auth?.userId ?? "anonymous"}`,
-      store: createRedisStore("auth:google-link:"),
-      handler: (_request, currentResponse) => currentResponse.status(429).json({ error: "Authentication temporarily unavailable" }),
-    })
-    limiter(request, response, next)
-  }
+export function createGoogleLinkRateLimiter(options: LimiterStoreOptions = {}): RequestHandler {
+  const createStore = options.storeFactory ?? createRedisStore
+  return rateLimit({
+    windowMs: SIGNIN_WINDOW_MS,
+    limit: GOOGLE_LINK_LIMIT,
+    standardHeaders: false,
+    legacyHeaders: false,
+    skipSuccessfulRequests: true,
+    keyGenerator: currentRequest => `${ipKeyGenerator(currentRequest.ip ?? "unknown")}:${currentRequest.auth?.userId ?? "anonymous"}`,
+    store: createStore("auth:google-link:"),
+    handler: (_request, currentResponse) => currentResponse.status(429).json({ error: "Authentication temporarily unavailable" }),
+  })
 }
 
 export const SENSOR_RATE_LIMIT = {
