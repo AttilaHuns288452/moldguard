@@ -1,0 +1,62 @@
+{
+  "run_id": "s01-rate-limiter-20261219",
+  "generated_at": "2026-12-19T18:02:50+08:00",
+  "scope": "S-01 sign-in rate-limiter construction-scope fix and regression tests",
+  "source_files": [
+    "server/src/lib/rateLimiter.ts",
+    "server/src/lib/signinRateLimiter.test.ts",
+    "server/package.json"
+  ],
+  "pinned_report_sha256_unchanged": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
+  "indexed_files": 8,
+  "files": [
+    {
+      "name": "01-red-test.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/01-red-test.txt",
+      "bytes": 35238,
+      "sha256": "37de456cf76c6db76f135b08aef93b7163e192ee926ea9c05f14b3e3bb4718da"
+    },
+    {
+      "name": "02-green-single-suite.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/02-green-single-suite.txt",
+      "bytes": 1085,
+      "sha256": "d50ed54e27cfbcfaab440a00dc36bc6bb8968309e62e27a6a49190727fbc6572"
+    },
+    {
+      "name": "03-green-security-suite.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/03-green-security-suite.txt",
+      "bytes": 2640,
+      "sha256": "4fba8a52c27045fc1d2cee292c1addba39db064e6f79539075aed01a1e22cac5"
+    },
+    {
+      "name": "04-green-full-server-suite.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/04-green-full-server-suite.txt",
+      "bytes": 12361,
+      "sha256": "82102f433a5fcab7243c92aae5ed1b91f1c7ae9342e3a6601b7c42ed294aaa31"
+    },
+    {
+      "name": "05-green-build.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/05-green-build.txt",
+      "bytes": 39,
+      "sha256": "df706b21e76ca8d0c39599fba4ab43e328ada8697f1c14cdd742c153e273e8e3"
+    },
+    {
+      "name": "06-real-redis-probe.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/06-real-redis-probe.txt",
+      "bytes": 231,
+      "sha256": "fbc3f8099a1af25bcd0656e01659a7fdca22d9e395a4f7781c4eae901d73d500"
+    },
+    {
+      "name": "07-bare-route-import.txt",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/07-bare-route-import.txt",
+      "bytes": 24,
+      "sha256": "4550f533295890c9dda165f806f4dabc51e487ca8cd561c0afaf3d53f96c40f9"
+    },
+    {
+      "name": "README.md",
+      "path": "docs/qa/evidence/s01-rate-limiter-20261219/README.md",
+      "bytes": 3422,
+      "sha256": "59131d1194dc00659efe4e9160c402ef596697d08dfe924803dd1e433240b19c"
+    }
+  ]
+}

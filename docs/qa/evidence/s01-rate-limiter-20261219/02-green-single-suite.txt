@@ -1,0 +1,19 @@
+✔ sign-in limiters are constructed at setup and emit no request-handler validation warning (72.095225ms)
+✔ the Google-link limiter also creates its store at setup (0.965591ms)
+✔ five failed attempts are allowed and the sixth is blocked with the generic message (49.03377ms)
+✔ successful sign-ins do not spend the failed-attempt budget (52.221047ms)
+✔ different email identities have separate failure budgets on the same IP (64.02014ms)
+✔ the IP budget blocks the 21st failed attempt from one client and leaves another client usable (99.77734ms)
+✔ the email failure budget follows the account across client IPs (37.395071ms)
+✔ concurrent failed sign-ins do not overspend the email budget (22.792175ms)
+✔ two server instances sharing a store share the email failure budget (24.427008ms)
+✔ the failed-attempt budget expires with the limiter window (24.747184ms)
+✔ a store failure returns a 500 instead of silently bypassing throttling (5.756388ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1219.343661

@@ -1,0 +1,41 @@
+
+> moldguard-server@1.0.0 test:security
+> tsx --test src/lib/rateLimiter.test.ts src/lib/signinRateLimiter.test.ts src/controllers/authController.quota.test.ts
+
+✔ signup request spends quota before account lookup and password hashing (4.039359ms)
+✔ signup resend spends quota before account lookup and password hashing (1.222479ms)
+✔ password reset request spends quota before account lookup and password hashing (0.632982ms)
+✔ signup quota allows the configured email budget then rejects (2.55873ms)
+✔ IP budget is enforced across distinct emails (1.64808ms)
+✔ quota keys hash the email and IP instead of storing them (1.161165ms)
+✔ quota fails open when the counter backend is unavailable (0.444878ms)
+✔ sensor budget covers three pods polling every six seconds (0.252823ms)
+✔ sensor limiter keys by authenticated user and falls back to IP (6.63536ms)
+✔ sensor route only accepts ids created by the demo or pairing flow (0.635782ms)
+✔ TRUST_PROXY is opt-in and accepts only documented values (1.475255ms)
+✔ TRUST_PROXY rejects permissive, malformed, or unbounded values (0.812491ms)
+✔ env parsing leaves TRUST_PROXY unset by default (6.030748ms)
+✔ env parsing accepts configured TRUST_PROXY values (1.268427ms)
+✔ env parsing rejects invalid TRUST_PROXY values and identifies the field (2.836657ms)
+✔ app leaves trust proxy disabled by default (3327.177088ms)
+✔ app applies a configured TRUST_PROXY hop count to request.ip (3000.409222ms)
+✔ app applies a configured TRUST_PROXY list to request.ip (2811.092648ms)
+✔ sign-in limiters are constructed at setup and emit no request-handler validation warning (98.277081ms)
+✔ the Google-link limiter also creates its store at setup (3.350021ms)
+✔ five failed attempts are allowed and the sixth is blocked with the generic message (78.996872ms)
+✔ successful sign-ins do not spend the failed-attempt budget (96.497369ms)
+✔ different email identities have separate failure budgets on the same IP (38.08975ms)
+✔ the IP budget blocks the 21st failed attempt from one client and leaves another client usable (103.880389ms)
+✔ the email failure budget follows the account across client IPs (44.775378ms)
+✔ concurrent failed sign-ins do not overspend the email budget (30.260198ms)
+✔ two server instances sharing a store share the email failure budget (31.599205ms)
+✔ the failed-attempt budget expires with the limiter window (44.099045ms)
+✔ a store failure returns a 500 instead of silently bypassing throttling (14.948098ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10330.437538

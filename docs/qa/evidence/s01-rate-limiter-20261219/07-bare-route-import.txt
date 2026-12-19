@@ -1,0 +1,1 @@
+bare_import_ok function

@@ -1,0 +1,188 @@
+
+> moldguard-server@1.0.0 test
+> npm run test:auth && npm run test:sensors && npm run test:security && npm run test:seed
+
+
+> moldguard-server@1.0.0 test:auth
+> tsx --test src/middleware/authenticate.test.ts src/services/userServices.test.ts src/services/auth/passwordResetTokenService.test.ts src/services/auth/authEmailTemplates.test.ts src/services/auth/googleAccountLinkService.test.ts src/services/auth/pendingSignupService.test.ts src/services/auth/authPrimitives.test.ts src/services/auth/sessionService.test.ts src/services/auth/otpService.test.ts src/services/auth/googleAuthService.test.ts src/routes/authRoutes.test.ts
+
+✔ authenticate rejects a missing authorization header (2.397812ms)
+✔ authenticate rejects malformed and invalid bearer tokens (0.610846ms)
+✔ authenticate attaches the user ID from a valid access token (11.564636ms)
+✔ /signup/request rejects unknown request fields (65.068011ms)
+✔ /signup/verify rejects unknown request fields (16.272644ms)
+✔ /signup/resend rejects unknown request fields (13.587347ms)
+✔ /signin rejects unknown request fields (14.190026ms)
+✔ validation rejects malformed email, short credentials, and invalid OTP without calling services (27.046043ms)
+✔ password reset request uses the same response for known and unknown emails (15.039976ms)
+✔ password reset confirmation verifies the code and changes the password (14.770932ms)
+✔ password reset verification returns a temporary token before password save (5.7056ms)
+✔ invalid reset tokens are rejected before saving a password (7.271276ms)
+✔ change password requires a bearer token and strict input (11.363419ms)
+✔ change password verifies the current password, rotates the hash, clears lockout, and revokes sessions (15.056416ms)
+✔ change password rejects a wrong current password without changing the stored hash (8.841498ms)
+✔ change password preserves the sign-in lockout without verifying the password (5.882981ms)
+✔ Google link requires authentication and strict input (15.865049ms)
+✔ signup request normalizes input and sends an OTP (8.010387ms)
+✔ signup request uses the same generic response for an existing account (9.427145ms)
+✔ existing-account signup request reserves the OTP quota without sending (5.206269ms)
+✔ signup verification creates user and credential transactionally, then returns a session (8.896925ms)
+✔ signup verification maps a duplicate race to a generic conflict (10.718954ms)
+✔ signup resend normalizes input and delegates to the OTP service (8.43359ms)
+✔ existing-account signup resend reserves the OTP quota without sending (8.95896ms)
+✔ signup verification returns a generic client error for a valid-format wrong OTP (7.242069ms)
+✔ signup verification rejects a missing pending signup without creating a user (10.079633ms)
+✔ signin route preserves the generic response when its dedicated limiter blocks (8.872824ms)
+✔ signin validates the route body before invoking its limiter (8.895581ms)
+✔ Google signin delegates the ID token and returns a session (14.835052ms)
+✔ refresh and logout routes validate and delegate the refresh token (17.554744ms)
+✔ signin returns a generic error for invalid credentials and account states (62.456212ms)
+✔ signin performs password verification for missing, suspended, deleted, unverified, and credential-less users (42.626254ms)
+✔ local auth routes complete a signup and signin flow with OTP and database fixtures (410.380988ms)
+✔ signin locks after five failures for fifteen minutes and resets on success (54.8455ms)
+✔ concurrent password failures all contribute to lockout (2.155406ms)
+✔ signin returns a successful session and clears prior failures (10.77336ms)
+✔ signin retries the success reset after a concurrent credential update (9.355477ms)
+✔ signup email has branded HTML and plain-text fallback (2.262913ms)
+✔ password reset email has branded HTML and plain-text fallback (0.879979ms)
+✔ HTML escapes untrusted code text (0.407863ms)
+✔ hashPassword creates an Argon2id hash that is not plaintext (465.802369ms)
+✔ verifyPassword accepts the original password and rejects another (860.596238ms)
+✔ createAccessToken emits a 15-minute JWT with fixed claims (7.235649ms)
+✔ verifyAccessToken rejects a token with the wrong issuer or audience (4.850327ms)
+✔ refresh tokens are opaque, random, and stored as SHA-256 hashes (1.538873ms)
+✔ linking requires a valid password and stores the Google identity (5.744976ms)
+✔ an identity linked to another account is rejected (1.090745ms)
+✔ unlinking requires a local credential and current password (0.814075ms)
+✔ Google auth creates a user and identity, then issues a MoldGuard session (5.686504ms)
+✔ Google auth signs in through an existing identity and updates last-used email (1.2522ms)
+✔ Google auth rejects auto-linking an existing local account (1.701971ms)
+✔ Google auth rejects invalid token payloads and inactive identities (1.540683ms)
+✔ Google auth converts verifier failures into generic authentication errors (0.718202ms)
+✔ accepts a valid signup code once and stores only its HMAC digest (4.176897ms)
+✔ increments wrong-code attempts and locks after the fifth failure (1.552025ms)
+✔ rejects an expired challenge (0.638522ms)
+✔ preserves the original challenge expiry while counting failures (0.733661ms)
+✔ enforces resend cooldown and rotates the digest after cooldown (1.032717ms)
+✔ uses HMAC-SHA256 for fixed-length OTP digests (0.204948ms)
+✔ atomically allows only one concurrent verification to consume a code (0.445984ms)
+✔ does not discard a concurrent wrong-code attempt (0.529583ms)
+✔ applies atomic send limits across repeated requests (0.681205ms)
+✔ reserves existing-account request quota without creating a challenge or sending email (0.458392ms)
+✔ reserves existing-account resend quota without sending email and enforces cooldown (0.301565ms)
+✔ cleans up failed delivery state without releasing send quotas (0.887852ms)
+✔ binds pending signup state to the OTP reservation (0.334488ms)
+✔ cleans matching pending signup state when email delivery fails (0.347457ms)
+✔ does not delete a newer pending signup after an older delivery fails (0.378696ms)
+✔ keeps pending signup state out of the existing-account reservation path (0.145274ms)
+✔ rebinds pending signup state when a verification code is resent (0.338846ms)
+✔ rejects malformed email input before reserving Redis state (0.284098ms)
+✔ sends a plain-text email without logging the OTP (0.625285ms)
+✔ password reset uses a separate challenge and email flow (0.680989ms)
+✔ password reset tokens are stored hashed, expire, and are single-use (4.265528ms)
+✔ password reset token consumption is one-time (2.519575ms)
+✔ builds a normalized pending-signup key (3.927721ms)
+✔ stores only the pending signup hash with the OTP TTL (2.487266ms)
+✔ reads valid state and rejects missing, expired, malformed, and invalid records (1.452746ms)
+✔ deletes only the matching reservation (0.748787ms)
+✔ rebinds a pending signup only from its current reservation (0.753726ms)
+✔ refreshSession rotates an active token and revokes its predecessor (11.862743ms)
+✔ refreshSession commits all-session revocation before rejecting a replay (1.585097ms)
+✔ refreshSession rejects an unknown token without changing sessions (2.646927ms)
+✔ refreshSession revokes but does not rotate a suspended user's session (1.306326ms)
+✔ revokeSession revokes a matching session and is idempotent for logout (1.477846ms)
+✔ resetPassword changes the password, clears lockout, and revokes sessions (7.094018ms)
+✔ resetPassword rejects inactive accounts without changing them (5.741359ms)
+✔ resetPassword creates a credential for Google-first accounts (1.510647ms)
+✔ changePassword verifies the current password, hashes the new one, clears lockout, and revokes sessions (13.608403ms)
+✔ changePassword rejects a wrong current password and spends a failed attempt (8.721193ms)
+✔ changePassword refuses a locked account without verifying the password (1.994966ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5455.753128
+
+> moldguard-server@1.0.0 test:sensors
+> tsx --test src/services/sensorSimulator.test.ts
+
+✔ reading matches the sensor data contract (2.398195ms)
+✔ values stay inside the documented ranges (0.888896ms)
+✔ risk levels follow the documented thresholds (0.230291ms)
+✔ tank level is inverted from distance and clamped (0.216548ms)
+✔ readings are stable for the same device and time (0.427004ms)
+✔ a full cycle exercises low, moderate and high mold risk (3.864676ms)
+✔ risk level and tank level agree with their indices on every reading (1.671756ms)
+✔ tank full is a temporary alarm window, not a permanent state (1.963974ms)
+✔ fault is transient and reported consistently (3.098033ms)
+✔ dehumidifying drives the relays and the blue LED (1.173646ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.214151
+
+> moldguard-server@1.0.0 test:security
+> tsx --test src/lib/rateLimiter.test.ts src/lib/signinRateLimiter.test.ts src/controllers/authController.quota.test.ts
+
+✔ signup request spends quota before account lookup and password hashing (1.965827ms)
+✔ signup resend spends quota before account lookup and password hashing (0.360519ms)
+✔ password reset request spends quota before account lookup and password hashing (0.250582ms)
+✔ signup quota allows the configured email budget then rejects (1.870884ms)
+✔ IP budget is enforced across distinct emails (1.480693ms)
+✔ quota keys hash the email and IP instead of storing them (1.069753ms)
+✔ quota fails open when the counter backend is unavailable (0.496836ms)
+✔ sensor budget covers three pods polling every six seconds (0.224837ms)
+✔ sensor limiter keys by authenticated user and falls back to IP (6.80865ms)
+✔ sensor route only accepts ids created by the demo or pairing flow (0.609032ms)
+✔ TRUST_PROXY is opt-in and accepts only documented values (2.837122ms)
+✔ TRUST_PROXY rejects permissive, malformed, or unbounded values (1.290268ms)
+✔ env parsing leaves TRUST_PROXY unset by default (8.119523ms)
+✔ env parsing accepts configured TRUST_PROXY values (1.926757ms)
+✔ env parsing rejects invalid TRUST_PROXY values and identifies the field (4.504795ms)
+✔ app leaves trust proxy disabled by default (3302.697194ms)
+✔ app applies a configured TRUST_PROXY hop count to request.ip (2993.857485ms)
+✔ app applies a configured TRUST_PROXY list to request.ip (2794.164296ms)
+✔ sign-in limiters are constructed at setup and emit no request-handler validation warning (89.806911ms)
+✔ the Google-link limiter also creates its store at setup (2.803411ms)
+✔ five failed attempts are allowed and the sixth is blocked with the generic message (76.859256ms)
+✔ successful sign-ins do not spend the failed-attempt budget (47.49385ms)
+✔ different email identities have separate failure budgets on the same IP (32.753502ms)
+✔ the IP budget blocks the 21st failed attempt from one client and leaves another client usable (118.090144ms)
+✔ the email failure budget follows the account across client IPs (38.911523ms)
+✔ concurrent failed sign-ins do not overspend the email budget (40.26616ms)
+✔ two server instances sharing a store share the email failure budget (86.26873ms)
+✔ the failed-attempt budget expires with the limiter window (68.246087ms)
+✔ a store failure returns a 500 instead of silently bypassing throttling (17.766399ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9968.813603
+
+> moldguard-server@1.0.0 test:seed
+> node --test scripts/seed-demo.test.mjs
+
+✔ seed credentials are required from the environment with no defaults (1.559837ms)
+✔ seed config normalizes the email without printing the password (0.670268ms)
+✔ local database URLs are accepted (0.506933ms)
+✔ production and non-local databases are refused (0.239279ms)
+✔ seedDemo refuses before connecting when the target is not local (0.390186ms)
+✔ running the script with production settings prints no password (78.616317ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.149676

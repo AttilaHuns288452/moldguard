@@ -1,0 +1,334 @@
+✖ sign-in limiters are constructed at setup and emit no request-handler validation warning (49.473547ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ five failed attempts are allowed and the sixth is blocked with the generic message (28.90788ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ successful sign-ins do not spend the failed-attempt budget (57.295215ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ different email identities have separate failure budgets on the same IP (30.537553ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ the IP budget blocks the 21st failed attempt from one client and leaves another client usable (61.463382ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ the email failure budget follows the account across client IPs (15.422435ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ concurrent failed sign-ins do not overspend the email budget (10.778244ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: A Store instance must not be shared across multiple rate limiters. Create a new instance of FakeStore (with a unique prefix) for each limiter instead. See https://express-rate-limit.github.io/ERR_ERL_STORE_REUSE/ for more information.
+    at Object.unsharedStore (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:400:13)
+    at wrappedValidations.<computed> [as unsharedStore] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:853:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_STORE_REUSE',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_STORE_REUSE/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: A Store instance must not be shared across multiple rate limiters. Create a new instance of FakeStore (with a unique prefix) for each limiter instead. See https://express-rate-limit.github.io/ERR_ERL_STORE_REUSE/ for more information.
+    at Object.unsharedStore (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:400:13)
+    at wrappedValidations.<computed> [as unsharedStore] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:853:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_STORE_REUSE',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_STORE_REUSE/'
+}
+✔ two server instances sharing a store share the email failure budget (18.947304ms)
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:113:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:146:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:127:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:147:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:123:3)
+    at handle (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+✔ the failed-attempt budget expires with the limiter window (16.882699ms)
+✖ a store failure returns a 500 instead of silently bypassing throttling (1.18457ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1097.101353
+
+✖ failing tests:
+
+test at src/lib/signinRateLimiter.test.ts:156:1
+✖ sign-in limiters are constructed at setup and emit no request-handler validation warning (49.473547ms)
+  AssertionError [ERR_ASSERTION]: ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information. ERR_ERL_CREATED_IN_REQUEST_HANDLER
+  ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information. ERR_ERL_CREATED_IN_REQUEST_HANDLER
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/signinRateLimiter.test.ts:175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/lib/signinRateLimiter.test.ts:335:1
+✖ a store failure returns a 500 instead of silently bypassing throttling (1.18457ms)
+  AssertionError [ERR_ASSERTION]: sign-in IP limiter did not create its store
+      at TestContext.<anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/signinRateLimiter.test.ts:343:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
