@@ -1,0 +1,14 @@
+cleanup_completed_at=2026-12-19T19:03:23+08:00
+agent_device_close=ok
+adb_devices: none
+api_service=inactive
+emulator_scope=inactive
+listeners_3001: none
+listeners_55432: none
+listeners_56379: none
+qa_containers: none
+scratch_secret_env_removed=true (mg-auth-server.env)
+scratch_pg_init_removed=true (mg-auth-pg-init.mjs)
+api_log_lines=1
+api_err_erl_count=0
+note=The Postgres and Redis containers were disposable and removed; the scratch QA database and seeded synthetic accounts were deleted with them. The tested APK and docs/qa evidence were preserved.

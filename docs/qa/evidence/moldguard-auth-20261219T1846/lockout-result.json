@@ -1,0 +1,166 @@
+{
+  "email": "qa.lock@example.com",
+  "reset": {
+    "db": {
+      "failed_attempts": 0,
+      "locked_until": null,
+      "active_sessions": 0,
+      "total_sessions": 0
+    },
+    "redis": "{\"deleted\":3}",
+    "redis_after": {
+      "auth:signin:email:80": {
+        "value": null,
+        "ttl": -2
+      },
+      "auth:signin:ip:127.0": {
+        "value": null,
+        "ttl": -2
+      }
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "wrong_password": true,
+      "db": {
+        "failed_attempts": 1,
+        "locked_until": null,
+        "active_sessions": 0,
+        "total_sessions": 0
+      },
+      "redis": {
+        "auth:signin:email:80": {
+          "value": "1",
+          "ttl": 897
+        },
+        "auth:signin:ip:127.0": {
+          "value": "1",
+          "ttl": 897
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "wrong_password": true,
+      "db": {
+        "failed_attempts": 2,
+        "locked_until": null,
+        "active_sessions": 0,
+        "total_sessions": 0
+      },
+      "redis": {
+        "auth:signin:email:80": {
+          "value": "2",
+          "ttl": 889
+        },
+        "auth:signin:ip:127.0": {
+          "value": "2",
+          "ttl": 889
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "wrong_password": true,
+      "db": {
+        "failed_attempts": 3,
+        "locked_until": null,
+        "active_sessions": 0,
+        "total_sessions": 0
+      },
+      "redis": {
+        "auth:signin:email:80": {
+          "value": "3",
+          "ttl": 881
+        },
+        "auth:signin:ip:127.0": {
+          "value": "3",
+          "ttl": 881
+        }
+      }
+    },
+    {
+      "attempt": 4,
+      "wrong_password": true,
+      "db": {
+        "failed_attempts": 4,
+        "locked_until": null,
+        "active_sessions": 0,
+        "total_sessions": 0
+      },
+      "redis": {
+        "auth:signin:email:80": {
+          "value": "4",
+          "ttl": 873
+        },
+        "auth:signin:ip:127.0": {
+          "value": "4",
+          "ttl": 873
+        }
+      }
+    },
+    {
+      "attempt": 5,
+      "wrong_password": true,
+      "db": {
+        "failed_attempts": 5,
+        "locked_until": "2026-12-19T11:15:34.167Z",
+        "active_sessions": 0,
+        "total_sessions": 0
+      },
+      "redis": {
+        "auth:signin:email:80": {
+          "value": "5",
+          "ttl": 865
+        },
+        "auth:signin:ip:127.0": {
+          "value": "5",
+          "ttl": 865
+        }
+      }
+    }
+  ],
+  "sixth": {
+    "correct_password": true,
+    "db": {
+      "failed_attempts": 5,
+      "locked_until": "2026-12-19T11:15:34.167Z",
+      "active_sessions": 0,
+      "total_sessions": 0
+    },
+    "redis": {
+      "auth:signin:email:80": {
+        "value": "6",
+        "ttl": 857
+      },
+      "auth:signin:ip:127.0": {
+        "value": "6",
+        "ttl": 857
+      }
+    }
+  },
+  "final": {
+    "screenshot": "/home/attila/Documents/Projects/moldguard-main/docs/qa/evidence/moldguard-auth-20261219T1846/11-auth-lockout-blocked.png",
+    "node_labels": [
+      "",
+      "Sign In",
+      "Hi! Welcome Back, you\u2019ve been missed.",
+      "Email",
+      "qa.lock@example.com",
+      "Password",
+      "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+      "Show password",
+      "Forgot Password?",
+      "Forgot Password?",
+      "Invalid email or password",
+      "Sign In",
+      "Sign In",
+      "or sign in with",
+      "Sign in with Google",
+      "Don\u2019t have an account? ",
+      "Sign Up",
+      "Sign Up"
+    ]
+  }
+}
