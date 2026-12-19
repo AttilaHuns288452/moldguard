@@ -1,7 +1,7 @@
 import { useSurface, useThemeStyles, LinearGradient, StatusBar } from '../components/dashboard/theme';
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Image, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import ToggleSwitch from '../components/dashboard/toggleSwitch';
 import { Icon, Label, ink, muted } from '../components/dashboard/ui';
@@ -11,6 +11,7 @@ import { sharedStyles as baseSharedStyles } from '../components/dashboard/shared
 import SwipeableSheet from '../components/dashboard/swipeableSheet';
 import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import { STALE_AFTER_MS } from '../hooks/useSensorFeed';
+import { isReadingsPending, readingsDeadlineDelay } from '../lib/sensors';
 
 const sensorPod = require('../../assets/moldguard/device.png');
 
@@ -62,11 +63,12 @@ export default function SensorDetails({ device, onClose, onToggle, onDeviceChang
   const styles = useThemeStyles(baseStyles);
   const surface = useSurface();
   const sharedStyles = useThemeStyles(baseSharedStyles);
+  const insets = useSafeAreaInsets();
   const [confirmOff, setConfirmOff] = useState(false);
   const [modeOpen, setModeOpen] = useState(false);
   const [tourStep, setTourStep] = useState(() => device.pairedDay && !device.readingsTourSeen ? 0 : null);
   const [now, setNow] = useState(Date.now);
-  const readingsPending = device.readingsReadyAt > now;
+  const readingsPending = isReadingsPending(device, now);
   function closeTour() {
     setTourStep(null);
     onDeviceChange(() => ({ readingsTourSeen: true }));
@@ -86,6 +88,14 @@ export default function SensorDetails({ device, onClose, onToggle, onDeviceChang
     const timer = setInterval(() => setNow(Date.now()), 15000);
     return () => clearInterval(timer);
   }, [device.lastReadingAt]);
+  // Readiness is a one-shot deadline. Clear the waiting state when it passes even
+  // if no reading arrives, mirroring DeviceCard's timer and cleanup.
+  useEffect(() => {
+    const delay = readingsDeadlineDelay(device.readingsReadyAt);
+    if (delay === null) return undefined;
+    const timer = setTimeout(() => setNow(Date.now()), delay);
+    return () => clearTimeout(timer);
+  }, [device.readingsReadyAt]);
   function saveMode(next) {
     const appliedAt = Date.now();
     onDeviceChange(current => {
@@ -151,13 +161,14 @@ export default function SensorDetails({ device, onClose, onToggle, onDeviceChang
         </View>
         <Image source={sensorPod} resizeMode="contain" style={styles.sensorHero} accessible={false} />
       </SafeAreaView>
-      <LinearGradient colors={['#FFFFFF', '#F5F9FC', '#C3D6E3']} locations={[0, 0.34, 1]} style={styles.sensorContent}>
+      <LinearGradient colors={['#FFFFFF', '#F5F9FC', '#C3D6E3']} locations={[0, 0.34, 1]}
+        style={[styles.sensorContent, { paddingBottom: 36 + insets.bottom }]}>
         <PreviewNotice>Sensor values and relay states are simulated. Power and mode changes stay on this phone and do not reach a physical pod.</PreviewNotice>
         {device.pairedDay && <View style={styles.sensorControlRow}>
           <View style={styles.sensorControlCopy}>
             {readingsPending && <Label weight={600} accessibilityLiveRegion="polite">Collecting first readings</Label>}
           </View>
-          {device.pairedDay && <Pressable accessibilityRole="button" onPress={() => setTourStep(0)}>
+          {device.pairedDay && <Pressable accessibilityRole="button" onPress={() => setTourStep(0)} style={styles.inlineAction}>
             <Label size={11} weight={700}>View readings tour</Label>
           </Pressable>}
         </View>}
@@ -210,7 +221,7 @@ export default function SensorDetails({ device, onClose, onToggle, onDeviceChang
               <Label size={11} weight={600}>{remaining} min remaining</Label>
               <Label size={9} color={muted}>Returns to {device.previousMode ?? 'Balanced'}</Label>
             </View>
-            <Pressable accessibilityRole="button" onPress={() => saveMode(device.previousMode ?? 'Balanced')}>
+            <Pressable accessibilityRole="button" onPress={() => saveMode(device.previousMode ?? 'Balanced')} style={styles.inlineAction}>
               <Label size={11} weight={700}>End boost</Label>
             </Pressable>
           </View>}
@@ -320,7 +331,8 @@ const baseStyles = StyleSheet.create({
   confirmIcon: { width: 85, height: 85, borderRadius: 43, marginTop: 12, marginBottom: 8,
     backgroundColor: '#E7F3FC', alignItems: 'center', justifyContent: 'center', elevation: 3,
     shadowColor: ink, shadowOpacity: 0.16, shadowRadius: 3, shadowOffset: { width: 0, height: 2 } },
-  confirmButton: { alignSelf: 'stretch', minHeight: 40, alignItems: 'center', justifyContent: 'center',
+  inlineAction: { minHeight: 44, justifyContent: 'center', alignItems: 'center' },
+  confirmButton: { alignSelf: 'stretch', minHeight: 44, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: '#CBDCE8', borderRadius: 9 },
   cancelButton: { marginTop: 4, backgroundColor: '#E8F3FF', borderColor: '#E8F3FF' },
 });

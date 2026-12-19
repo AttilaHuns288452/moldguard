@@ -9,11 +9,18 @@ import { test } from "node:test";
 register("./support/loader.mjs", import.meta.url);
 
 const {
+  deviceModeLabel,
   feedHealthPatch,
+  isReadingsPending,
   mergeDemoDevices,
+  migrateLegacyDeviceId,
+  migratePersistedDevices,
   normalizeReading,
   readingAttention,
+  readingsDeadlineDelay,
   serializeAccountState,
+  signalBars,
+  signalLabel,
   toDevicePatch,
   toPersistedDevice,
 } = await import("../src/lib/sensors.js");
@@ -82,6 +89,99 @@ test("demo data appends only missing pods and preserves paired devices", () => {
     "demo-pod-living", "demo-pod-bedroom",
   ], "duplicate demo entries must be deduped too");
   assert.equal(mergeDemoDevices([], demo).length, 2);
+});
+
+test("saved legacy device ids migrate to canonical demo pods without mutating input", () => {
+  const legacy = [
+    { id: "jessica", name: "Jessica’s Room Pod", room: "Bedroom", on: true, favorite: true, mode: "Dehumidifying", lastReadingAt: "2026-12-03T08:00:00.000Z" },
+    { id: "nads", name: "Nads Room Pod", room: "Bedroom", on: false, favorite: true },
+    { id: "pod-user", name: "User Pod" },
+  ];
+
+  const migrated = migratePersistedDevices(legacy);
+  assert.deepEqual(migrated.map(device => device.id), ["demo-pod-living", "demo-pod-bedroom", "pod-user"]);
+  assert.equal(migrated[0].name, "Jessica’s Room Pod");
+  assert.equal(migrated[0].favorite, true);
+  assert.equal(migrated[0].mode, "Dehumidifying", "unrelated fields must survive migration");
+  assert.equal(legacy[0].id, "jessica", "hydration migration must not mutate saved data");
+  assert.deepEqual(
+    migratePersistedDevices(migrated).map(device => device.id),
+    migrated.map(device => device.id),
+    "migration must be idempotent",
+  );
+
+  assert.equal(migrateLegacyDeviceId("jessica"), "demo-pod-living");
+  assert.equal(migrateLegacyDeviceId("nads"), "demo-pod-bedroom");
+  assert.equal(migrateLegacyDeviceId("demo-pod-living"), "demo-pod-living");
+  assert.equal(migrateLegacyDeviceId("constructor"), "constructor", "only own legacy keys are mapped");
+  assert.deepEqual(migratePersistedDevices(null), []);
+  assert.deepEqual(migratePersistedDevices("nope"), []);
+
+  // Same composition MainTabs uses when saved devices hydrate: migrate, then strip
+  // volatile poll fields so cold-start values cannot reappear as live readings.
+  const hydrated = migrated.map(toPersistedDevice);
+  assert.equal(hydrated[0].id, "demo-pod-living");
+  assert.equal("mode" in hydrated[0], false);
+  assert.equal("lastReadingAt" in hydrated[0], false);
+});
+
+test("legacy migration dedupes resulting ids and keeps the first entry", () => {
+  const migrated = migratePersistedDevices([
+    { id: "jessica", name: "Legacy Jessica" },
+    { id: "nads", name: "Legacy Nads" },
+    { id: "demo-pod-living", name: "Canonical Living" },
+    { id: "demo-pod-bedroom", name: "Canonical Bedroom" },
+    { id: "pod-user", name: "User" },
+    { id: "pod-user", name: "User duplicate" },
+    { id: "jessica", name: "Second legacy Jessica" },
+  ]);
+
+  assert.deepEqual(migrated.map(device => device.id), ["demo-pod-living", "demo-pod-bedroom", "pod-user"]);
+  assert.deepEqual(migrated.map(device => device.name), ["Legacy Jessica", "Legacy Nads", "User"]);
+
+  const canonicalFirst = migratePersistedDevices([
+    { id: "demo-pod-living", name: "Canonical Living" },
+    { id: "jessica", name: "Legacy Jessica" },
+  ]);
+  assert.deepEqual(canonicalFirst.map(device => device.name), ["Canonical Living"]);
+});
+
+test("signal bars only accept 1-3 and missing signal values fall back to null", () => {
+  assert.equal(signalBars(1), 1);
+  assert.equal(signalBars(2), 2);
+  assert.equal(signalBars(3), 3);
+  for (const value of [0, 4, 1.5, "3", null, undefined, Number.NaN]) {
+    assert.equal(signalBars(value), null, `${String(value)} must not render as signal bars`);
+  }
+  assert.equal(signalLabel(3), "3 of 3 bars");
+  assert.equal(signalLabel(undefined), "—");
+  assert.equal(signalLabel(0), "—");
+});
+
+test("cold-start settings label falls back instead of rendering a blank mode", () => {
+  assert.equal(deviceModeLabel({ on: true }), "—");
+  assert.equal(deviceModeLabel({ on: true, mode: "" }), "—");
+  assert.equal(deviceModeLabel({ on: true, mode: "Standby" }), "Standby");
+  assert.equal(deviceModeLabel({ on: false, mode: "Standby" }), "Off");
+  assert.equal(deviceModeLabel({}), "Off");
+});
+
+test("readiness is pending only until the readingsReadyAt deadline", () => {
+  const now = 1_800_000_000_000;
+  assert.equal(isReadingsPending({ readingsReadyAt: now + 1 }, now), true);
+  assert.equal(isReadingsPending({ readingsReadyAt: now }, now), false);
+  assert.equal(isReadingsPending({ readingsReadyAt: now - 1 }, now), false);
+  assert.equal(isReadingsPending({}, now), false);
+  assert.equal(isReadingsPending(null, now), false);
+  assert.equal(isReadingsPending({ readingsReadyAt: String(now + 1) }, now), false);
+
+  assert.equal(readingsDeadlineDelay(now + 2500, now), 2500);
+  assert.equal(readingsDeadlineDelay(now, now), 0);
+  assert.equal(readingsDeadlineDelay(now - 1, now), 0);
+  assert.equal(readingsDeadlineDelay(Number.MAX_SAFE_INTEGER, now), 2_147_483_647);
+  assert.equal(readingsDeadlineDelay(undefined, now), null);
+  assert.equal(readingsDeadlineDelay(null, now), null);
+  assert.equal(readingsDeadlineDelay(String(now + 1), now), null);
 });
 
 test("readingAttention separates waiting, missing, stale and offline feeds", () => {

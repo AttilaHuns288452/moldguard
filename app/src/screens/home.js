@@ -32,7 +32,7 @@ function Weather({ onPress }) {
           </Svg>
           <Label size={10}>Feels like {demoWeather.temperature}°</Label>
           <View style={styles.weatherRange}>
-            {[demoWeather.high, demoWeather.low].map(value => <Label key={value} size={9} color="#FFF" style={styles.weatherChip}>{value}°</Label>)}
+            {[demoWeather.high, demoWeather.low].map(value => <Label key={value} size={11} color="#FFF" style={styles.weatherChip}>{value}°</Label>)}
           </View>
         </View>
       </View>
@@ -104,7 +104,7 @@ const baseStyles = StyleSheet.create({
   temperatureNumber: { lineHeight: 58 },
   feels: { width: '34%', marginTop: -19, gap: 3 },
   weatherRange: { flexDirection: 'row', gap: 5, flexWrap: 'wrap' },
-  weatherChip: { minWidth: 39, borderRadius: 6, overflow: 'hidden', backgroundColor: '#A0B6C2', textAlign: 'center', paddingHorizontal: 5 },
+  weatherChip: { minWidth: 39, borderRadius: 6, overflow: 'hidden', backgroundColor: '#526A82', textAlign: 'center', paddingHorizontal: 5 },
   weatherMetrics: { flexDirection: 'row', gap: 9, marginTop: 2 },
   weatherMetric: { flex: 1, minHeight: 53, paddingVertical: 6, alignItems: 'center', justifyContent: 'center',
     borderRadius: 23, borderColor: '#FFF', borderWidth: StyleSheet.hairlineWidth, backgroundColor: '#F3F7FA' },

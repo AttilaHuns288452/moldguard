@@ -252,7 +252,7 @@ export const legalDocuments = {
       "bullet": "Automation Toggles (preview): You can change notification, buzzer, and relay rule preferences at any time in the device settings. These preferences are saved on this phone and do not reach hardware."
     },
     {
-      "bullet": "Data Deletion: You may request complete deletion of your MoldGuard account and telemetry history by contacting us through the app's support portal or via email."
+      "bullet": "Data Deletion: Account deletion is not available in this preview. No deletion request is sent and your account and saved app data stay on this device."
     }
   ],
   [

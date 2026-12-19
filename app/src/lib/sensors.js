@@ -81,6 +81,53 @@ export function mergeDemoDevices(current = [], demoDevices = []) {
   return additions.length ? [...current, ...additions] : current;
 }
 
+// Early builds persisted two seeded pod ids that the simulator no longer accepts.
+// Map them to the canonical demo pods in app state; the server allowlist stays
+// strict and unknown ids are left untouched rather than guessed.
+const LEGACY_DEVICE_ID_MAP = { jessica: 'demo-pod-living', nads: 'demo-pod-bedroom' };
+
+export function migrateLegacyDeviceId(id) {
+  return Object.prototype.hasOwnProperty.call(LEGACY_DEVICE_ID_MAP, id)
+    ? LEGACY_DEVICE_ID_MAP[id]
+    : id;
+}
+
+// Hydrate saved devices: migrate legacy ids and drop duplicates that result from
+// a saved account holding both an old and a canonical pod. The first entry wins,
+// so the user's original order and edits are preserved.
+export function migratePersistedDevices(devices = []) {
+  if (!Array.isArray(devices)) return [];
+  const seen = new Set();
+  const migrated = [];
+  for (const device of devices) {
+    if (!device || typeof device !== 'object') continue;
+    const id = migrateLegacyDeviceId(device.id);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    migrated.push(id === device.id ? device : { ...device, id });
+  }
+  return migrated;
+}
+
+// Sample signal bars are only meaningful as whole numbers from 1 to 3. Older
+// saved shapes may omit the field, so callers can fall back instead of showing
+// "undefined of 3 bars" or crashing a level lookup.
+export function signalBars(value) {
+  return Number.isInteger(value) && value >= 1 && value <= 3 ? value : null;
+}
+
+export function signalLabel(value) {
+  const bars = signalBars(value);
+  return bars === null ? '—' : `${bars} of 3 bars`;
+}
+
+// Cold start drops volatile readings, including `mode`. Keep the settings status
+// honest instead of rendering an empty label while the pod is on.
+export function deviceModeLabel(device) {
+  if (!device?.on) return 'Off';
+  return device.mode || '—';
+}
+
 // Stable serialization used to decide whether anything user-owned changed. Polling
 // only changes volatile fields, so the string stays identical and no write happens.
 export function serializeAccountState({ devices = [], profile, tourSeen, guideStarted, firstPodId }) {
@@ -107,13 +154,27 @@ export function feedHealthPatch(entry) {
   };
 }
 
+// Readiness is a one-shot deadline. Screens evaluate it against a ticking clock
+// so their waiting state clears when the deadline passes even without a reading.
+export function isReadingsPending(device, now) {
+  const readyAt = Number.isFinite(device?.readingsReadyAt) ? device.readingsReadyAt : null;
+  return readyAt !== null && readyAt > now;
+}
+
+// Milliseconds until a readiness deadline, 0 when already passed, or null when
+// there is no finite deadline. Drives the screen timeout + cleanup.
+export function readingsDeadlineDelay(readyAt, now = Date.now()) {
+  if (!Number.isFinite(readyAt)) return null;
+  // Browsers clamp setTimeout delays above the 32-bit signed maximum to 1ms.
+  return Math.min(2_147_483_647, Math.max(0, readyAt - now));
+}
+
 // Why a device's readings cannot be treated as current, or null when they can.
 // `waiting` is the pairing window; `missing` means the pod never reported; `stale`
 // and `offline` mean the last reading must not be shown as live. Notifications use
 // this to add an explicit waiting/no-data entry instead of claiming all is well.
 export function readingAttention(device, now, staleAfterMs) {
-  const readyAt = Number.isFinite(device?.readingsReadyAt) ? device.readingsReadyAt : null;
-  if (readyAt !== null && readyAt > now) return { reason: 'waiting', lastReadingAt: null };
+  if (isReadingsPending(device, now)) return { reason: 'waiting', lastReadingAt: null };
   const lastReadingAt = typeof device?.lastReadingAt === 'number'
     ? device.lastReadingAt
     : Date.parse(device?.lastReadingAt ?? '');

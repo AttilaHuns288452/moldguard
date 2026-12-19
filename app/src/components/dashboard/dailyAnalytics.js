@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Icon, Label, ink } from './ui';
-import { useThemeStyles } from './theme';
+import { useTheme, useThemeStyles } from './theme';
 import { sharedStyles as baseSharedStyles } from './sharedStyles';
 import SwipeableSheet from './swipeableSheet';
 
@@ -10,7 +10,7 @@ export const sampleWeek = '2026-11-16';
 export const sampleMonth = '2026-11-01';
 const monthWeeks = ['W1', 'W2', 'W3', 'W4'];
 const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const muted = '#61778F';
+const muted = '#526A82';
 const modeColors = ['#2D9164', '#328FB9', '#C7444D'];
 const modes = ['Eco', 'Balanced', 'High Power'];
 const hours = ['12 AM', '4 AM', '8 AM', '12 PM', '4 PM', '8 PM'];
@@ -67,9 +67,12 @@ export function localDay(date = new Date()) {
 // same wording and styling.
 export function PreviewNotice({ children, style }) {
   const styles = useThemeStyles(baseStyles);
+  const { dark } = useTheme();
+  const iconColor = dark ? '#FFEFD2' : '#8B5912';
+  const textColor = dark ? '#FFEFD2' : '#7A4E10';
   return <View style={[styles.previewNotice, style]}>
-    <Icon name="Info" size={15} color="#8B5912" />
-    <Label size={10} weight={400} color="#7A4E10" style={styles.previewNoticeText}>{children}</Label>
+    <Icon name="Info" size={15} color={iconColor} />
+    <Label size={10} weight={400} color={textColor} style={styles.previewNoticeText}>{children}</Label>
   </View>;
 }
 
@@ -186,7 +189,7 @@ export function AnalyticsPeriod({ period, onPeriod, day, onDay, week, onWeek, mo
           <Label size={19} weight={700} accessibilityRole="header">Choose a {noun}</Label>
           {pickerOffsets.map(offset => {
             const date = shift(pickerStart, offset);
-            return <Pressable key={date} accessibilityRole="radio" accessibilityState={{ checked: draft === date }}
+            return <Pressable key={date} accessibilityRole="radio" accessibilityState={{ checked: draft === date }} aria-checked={draft === date}
               style={[styles.dateOption, draft === date && styles.dateSelected]} onPress={() => setDraft(date)}>
               <Label size={12} weight={draft === date ? 700 : 500}>{format(date)}</Label>
               <View style={styles.legendItem}>{key !== 'day' && date === latest && <Label size={9} color="#247B50">Current</Label>}{draft === date && <Icon name="CheckCircle" size={16} color="#247B50" />}</View>
@@ -436,7 +439,7 @@ const baseStyles = StyleSheet.create({
   previewNoticeText: { flex: 1, lineHeight: 15 },
   historyNote: { paddingHorizontal: 2 },
   tabs: { flexDirection: 'row', gap: 4 },
-  tab: { flex: 1, minHeight: 36, paddingHorizontal: 2, backgroundColor: '#E8F1F6', borderRadius: 9, justifyContent: 'center', alignItems: 'center' },
+  tab: { flex: 1, minHeight: 44, paddingHorizontal: 2, backgroundColor: '#E8F1F6', borderRadius: 9, justifyContent: 'center', alignItems: 'center' },
   tabText: { textAlign: 'center' },
   card: { borderRadius: 15, borderWidth: 1, borderColor: '#D9E7EF', backgroundColor: '#FFF', padding: 13, gap: 8 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },

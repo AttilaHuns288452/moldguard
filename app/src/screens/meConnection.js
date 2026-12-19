@@ -6,6 +6,8 @@ import { Icon, Label, ink } from '../components/dashboard/ui';
 import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import { sharedStyles } from '../components/dashboard/sharedStyles';
 
+const secondary = '#4F647B';
+
 export default function MeConnection({ mode, devices, selectedId, onSave, onClose }) {
   const styles = useThemeStyles(baseStyles);
   const [choice, setChoice] = useState(mode);
@@ -22,13 +24,13 @@ export default function MeConnection({ mode, devices, selectedId, onSave, onClos
             <View style={styles.icon}><Icon name={pairing ? 'Bluetooth' : 'Wifi'} color="#357DB4" size={22} /></View>
             <View style={styles.fill}>
               <Label size={18} weight={700}>{pairing ? 'Bluetooth preview' : 'Connection mode (preview)'}</Label>
-              <Label size={10} color="#657D96">{pairing ? 'Choose one pod from this preview list' : 'Preview how you connect to your pods'}</Label>
+              <Label size={10} color={secondary}>{pairing ? 'Choose one pod from this preview list' : 'Preview how you connect to your pods'}</Label>
             </View>
           </View>
           <PreviewNotice>Preview only — no Bluetooth scan or online connection is made, and readings come from the sample feed.</PreviewNotice>
-          <Label size={11} color="#657D96">{pairing ? 'Choose a pod below. No Bluetooth scan is performed in this preview.' : 'Preview online or Bluetooth mode. Neither mode connects to physical hardware in this build.'}</Label>
+          <Label size={11} color={secondary}>{pairing ? 'Choose a pod below. No Bluetooth scan is performed in this preview.' : 'Preview online or Bluetooth mode. Neither mode connects to physical hardware in this build.'}</Label>
           {pairing ? <>
-            <Label size={11} color="#237469" style={styles.bluetooth}>● Bluetooth preview</Label>
+            <Label size={11} color="#1D6258" style={styles.bluetooth}>● Bluetooth preview</Label>
             <Label size={10} weight={700}>PODS IN THIS PREVIEW ({devices.length})</Label>
             {devices.map(pod => <Choice key={pod.id} title={pod.name} subtitle={pod.room} selected={selected === pod.id} onPress={() => setSelected(pod.id)} />)}
             {!devices.length && <Label size={11}>No pods are available in this preview.</Label>}
@@ -36,7 +38,7 @@ export default function MeConnection({ mode, devices, selectedId, onSave, onClos
             <Pressable accessibilityRole="button" onPress={() => setShowTip(!showTip)} style={styles.textButton}>
               <Label color="#357DB4" size={11}>Can’t find your pod?</Label>
             </Pressable>
-            {showTip && <Label size={11} color="#657D96">This preview lists pods already in My Devices; it does not scan for nearby hardware.</Label>}
+            {showTip && <Label size={11} color={secondary}>This preview lists pods already in My Devices; it does not scan for nearby hardware.</Label>}
           </> : <>
             <Label size={10} weight={700}>CONNECTION PREFERENCE</Label>
             <Choice title="Online mode" subtitle="Preview managing all pods; history is not synced and weather is sample data."
@@ -53,7 +55,7 @@ export default function MeConnection({ mode, devices, selectedId, onSave, onClos
             }}>
             <Label size={12} color="#FFF" weight={700}>{pairing ? 'Use selected pod (preview)' : choice === 'bluetooth' ? 'Choose a pod (preview)' : 'Save preference'}</Label>
           </Pressable>
-          {pairing && <Pressable accessibilityRole="button" onPress={close} style={styles.textButton}><Label size={11} color="#657D96">Back to connection mode</Label></Pressable>}
+          {pairing && <Pressable accessibilityRole="button" onPress={close} style={styles.textButton}><Label size={11} color={secondary}>Back to connection mode</Label></Pressable>}
         </ScrollView>
       </SwipeableSheet>
     </View>
@@ -62,12 +64,12 @@ export default function MeConnection({ mode, devices, selectedId, onSave, onClos
 
 function Choice({ title, subtitle, selected, onPress }) {
   const styles = useThemeStyles(baseStyles);
-  return <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected }} onPress={onPress}
+  return <Pressable accessibilityRole="radio" accessibilityState={{ checked: selected }} aria-checked={selected} onPress={onPress}
     style={[styles.choice, selected && styles.selected]}>
     <Label size={18} color="#347AB0">{selected ? '◉' : '○'}</Label>
     <View style={styles.fill}>
       <Label size={13} weight={700}>{title}</Label>
-      <Label size={10} color="#657D96">{subtitle}</Label>
+      <Label size={10} color={secondary}>{subtitle}</Label>
     </View>
     {selected && <Label size={9} weight={600} color="#23669B">Selected</Label>}
   </Pressable>;

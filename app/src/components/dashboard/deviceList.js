@@ -74,7 +74,7 @@ export default function DeviceList({ visible, compact = false, bluetoothMode = f
 
   return <>
     <View style={styles.filters}>
-      {!bluetoothMode && filters.map(item => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: filter === item }} hitSlop={{ top: 14, bottom: 14 }} onPress={() => setFilter(item)}>
+      {!bluetoothMode && filters.map(item => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: filter === item }} aria-pressed={filter === item} hitSlop={{ top: 14, bottom: 14 }} onPress={() => setFilter(item)}>
         <Label size={filter === item ? 14 : 12} weight={600} color={filter === item ? ink : muted}>{item}</Label>
       </Pressable>)}
     </View>
@@ -89,11 +89,11 @@ export default function DeviceList({ visible, compact = false, bluetoothMode = f
       </Animated.View>)}
     </View> : filter !== 'Bedroom' ? <View style={styles.emptyFavorites}>
       <Label size={12} style={styles.center}>{filter === 'Favorites' ? 'Add devices and select them as Favorites to access them from Home.' : 'Add a MoldGuard Pod to start monitoring your room.'}</Label>
-      <Label size={10} color={muted} style={styles.center}>Already paired a device? Open All Devices and press and hold its card.</Label>
+      {filter !== 'All Devices' && <Label size={10} color={muted} style={styles.center}>Already paired a device? Open All Devices and press and hold its card.</Label>}
       <Pressable accessibilityRole="button" style={styles.add} onPress={onAdd}>
         <Icon name="Plus" size={15} /><Label size={11} weight={600}>Add devices</Label>
       </Pressable>
-      {onLoadDemo && filter === 'Favorites' && <Pressable accessibilityRole="button" hitSlop={8} onPress={onLoadDemo}>
+      {onLoadDemo && filter === 'Favorites' && <Pressable accessibilityRole="button" hitSlop={{ top: 14, bottom: 14 }} onPress={onLoadDemo}>
         <Label size={11} color={muted} style={styles.center}>or load demo data</Label>
       </Pressable>}
     </View> : <Label color={muted}>No devices in this view.</Label>}
@@ -114,5 +114,5 @@ const baseStyles = StyleSheet.create({
   emptyFavorites: { minHeight: 120, alignItems: 'center', justifyContent: 'center', gap: 7, padding: 13, borderRadius: 18,
     backgroundColor: '#C7D9E5', borderColor: '#66899E', borderWidth: 1, borderStyle: 'dashed' },
   center: { textAlign: 'center' },
-  add: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 35, borderRadius: 18, backgroundColor: '#EEF5F9' },
+  add: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 44, borderRadius: 18, backgroundColor: '#EEF5F9' },
 });

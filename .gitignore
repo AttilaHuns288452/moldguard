@@ -1,5 +1,7 @@
 .codegraph
 .superpowers
+.v2c/
+pr1-body.md
 
 # local build artifacts and runtime logs
 *.apk

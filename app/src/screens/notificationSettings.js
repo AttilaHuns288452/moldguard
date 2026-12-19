@@ -7,6 +7,7 @@ import SwipeableSheet from '../components/dashboard/swipeableSheet';
 import { sharedStyles as baseSharedStyles } from '../components/dashboard/sharedStyles';
 import { Icon, Label, ink } from '../components/dashboard/ui';
 import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
+import { useAnnounce } from '../lib/a11y';
 
 const preferencesKey = 'moldguard.notification-preferences';
 const secondary = '#526A82';
@@ -93,6 +94,7 @@ export function QuietHours({ schedule, onSave, onClose }) {
   const reduceMotion = useReducedMotion();
   const [draft, setDraft] = useState(schedule);
   const [error, setError] = useState('');
+  useAnnounce(error);
   const [errorField, setErrorField] = useState(null);
   const start = timeMinutes(draft.start);
   const end = timeMinutes(draft.end);
@@ -145,7 +147,7 @@ export function QuietHours({ schedule, onSave, onClose }) {
               {row.map(day => {
                 const index = days.indexOf(day);
                 const selected = draft.days.includes(index);
-                return <Pressable key={day} accessibilityRole="checkbox" accessibilityLabel={day} accessibilityState={{ checked: selected }}
+                return <Pressable key={day} accessibilityRole="checkbox" accessibilityLabel={day} accessibilityState={{ checked: selected }} aria-checked={selected}
                   style={[styles.day, selected && styles.daySelected]} onPress={() => {
                     change('days', selected ? draft.days.filter(item => item !== index) : [...draft.days, index].sort((a, b) => a - b));
                   }}>
@@ -191,7 +193,7 @@ export default function NotificationSettings({ preferences, onChange }) {
           <Pressable style={styles.preference} accessibilityRole="button" onPress={() => setQuietOpen(true)}>
             <View style={styles.grow}>
               <Label size={13} weight={700}>Quiet hours</Label>
-              <Label size={11} color={secondary} style={styles.description}>Preview a schedule for silent notifications</Label>
+              <Label size={11} color={secondary} style={styles.description}>Preview schedule · {timeLabel(preferences.quiet.start)}–{timeLabel(preferences.quiet.end)}</Label>
             </View>
             <Label size={11} color={secondary}>{preferences.quiet.enabled ? 'On' : 'Off'}</Label>
             <Label size={18} color={secondary}>›</Label>

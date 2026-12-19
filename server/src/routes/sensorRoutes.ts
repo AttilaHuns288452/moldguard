@@ -1,19 +1,14 @@
 import express from "express"
 import { authenticate } from "../middleware/authenticate.js"
 import { createSensorRateLimiter } from "../lib/rateLimiter.js"
+import { isSimulatorDeviceId } from "../lib/simulatorDeviceId.js"
 import { generateReading } from "../services/sensorSimulator.js"
 
 // The route is a stand-in for a hardware backend. It must not imply that every
 // authenticated id is a real device: only ids created by the app's demo/pairing
 // flow are simulated. Any other id is unknown, exactly as a real backend would
 // answer, instead of fabricating a reading for an arbitrary device.
-const KNOWN_DEMO_DEVICE_IDS = new Set(["demo-pod", "demo-pod-living", "demo-pod-bedroom"])
-const SIMULATOR_DEVICE_ID = /^(?:demo-)?pod-[a-z0-9][a-z0-9-]*$/
-
-export function isSimulatorDeviceId(deviceId: string): boolean {
-  return deviceId.length <= 64
-    && (KNOWN_DEMO_DEVICE_IDS.has(deviceId) || SIMULATOR_DEVICE_ID.test(deviceId))
-}
+export { isSimulatorDeviceId } from "../lib/simulatorDeviceId.js"
 
 export function createSensorRouter() {
   const router = express.Router()

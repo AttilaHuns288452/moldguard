@@ -6,6 +6,7 @@ import { Label, ink, muted } from './ui';
 import { PreviewNotice } from './dailyAnalytics';
 import { sharedStyles as baseSharedStyles } from './sharedStyles';
 import SwipeableSheet from './swipeableSheet';
+import { useAnnounce } from '../../lib/a11y';
 
 export default function AlertSettings({ settings, onChange, onClose }) {
   const styles = useThemeStyles(baseStyles);
@@ -14,20 +15,23 @@ export default function AlertSettings({ settings, onChange, onClose }) {
   const threshold = settings.threshold ?? 60;
   const [draft, setDraft] = useState(String(threshold));
   const [thresholdError, setThresholdError] = useState(false);
+  useAnnounce(thresholdError ? 'Enter a number from 20 to 80.' : '');
 
   function saveThreshold() {
     const value = Number(draft);
-    if (!/^\d{2}$/.test(draft) || value < 20 || value > 80) {
-      setDraft(String(threshold));
+    if (!/^\d{2}$/.test(draft) || !Number.isInteger(value) || value < 20 || value > 80) {
       setThresholdError(true);
-      return;
+      return false;
     }
+    setThresholdError(false);
     if (value !== threshold) onChange('threshold', value);
+    return true;
   }
 
   function close() {
-    saveThreshold();
+    if (!saveThreshold()) return false;
     onClose();
+    return true;
   }
 
   return <Modal transparent animationType="fade" statusBarTranslucent navigationBarTranslucent
@@ -37,8 +41,8 @@ export default function AlertSettings({ settings, onChange, onClose }) {
   <View style={styles.alertViewport} accessibilityViewIsModal onAccessibilityEscape={close}>
     <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button"
       accessibilityLabel="Close alert settings" onPress={close} />
-    <SwipeableSheet style={{ height: Math.round(height * 0.5) }} onDismiss={close}>
-      <ScrollView bounces={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.alertContent}>
+    <SwipeableSheet style={{ height: Math.min(Math.round(height * 0.85), 600) }} onDismiss={close}>
+      <ScrollView bounces={false} keyboardShouldPersistTaps="handled" style={styles.alertScroll} contentContainerStyle={styles.alertContent}>
       <Svg width={66} height={68} viewBox="0 0 72 76" accessible={false}>
         <Path d="M34 13a18 18 0 0 0-17 18v23h-7v7h56v-7h-7V32h-7v22H24V31a11 11 0 0 1 14-11V10a5 5 0 1 0-4 3zM31 65a7 7 0 0 0 14 0z" fill={ink} />
         <Circle cx={55} cy={16} r={11} fill={ink} />
@@ -73,9 +77,14 @@ export default function AlertSettings({ settings, onChange, onClose }) {
             thumbColor="#FFF" />
         </View>
       </View>
-      {thresholdError && <Label size={10} color="#A22E36" accessibilityLiveRegion="polite">Enter a number from 20 to 80. The previous value was kept.</Label>}
-      <Label size={9} weight={400} style={styles.alertFootnote}>Preview preferences are saved on this phone. No physical device or push delivery is connected.</Label>
       </ScrollView>
+      <View style={styles.alertFooter}>
+        {thresholdError && <Label size={10} color="#A22E36" accessibilityLiveRegion="polite">Enter a number from 20 to 80.</Label>}
+        <Label size={9} weight={400} style={styles.alertFootnote}>Preview preferences are saved on this phone. No physical device or push delivery is connected.</Label>
+        <Pressable accessibilityRole="button" style={styles.cancel} onPress={onClose}>
+          <Label size={13} weight={700}>Cancel</Label>
+        </Pressable>
+      </View>
     </SwipeableSheet>
   </View>
   </KeyboardAvoidingView>
@@ -84,10 +93,13 @@ export default function AlertSettings({ settings, onChange, onClose }) {
 
 const baseStyles = StyleSheet.create({
   alertViewport: { flex: 1, justifyContent: 'flex-end', alignItems: 'center' },
+  alertScroll: { flex: 1 },
   alertContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: 8, paddingHorizontal: 24, paddingTop: 5, paddingBottom: 18 },
+  alertFooter: { alignItems: 'center', gap: 4, paddingHorizontal: 24, paddingTop: 4, paddingBottom: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#D7E2E9' },
   alertRows: { alignSelf: 'stretch', marginTop: 8, paddingHorizontal: 11, paddingVertical: 4, borderRadius: 18, backgroundColor: '#F5F5F5' },
   alertRow: { flexDirection: 'row', minHeight: 40, justifyContent: 'space-between', alignItems: 'center', gap: 6 },
   threshold: { width: 94, flexShrink: 0, minHeight: 30, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 7, backgroundColor: '#FFF', borderRadius: 5, borderWidth: StyleSheet.hairlineWidth, borderColor: '#D7DCE0' },
   thresholdInput: { flex: 1, width: 0, minWidth: 24, paddingVertical: 0, paddingHorizontal: 2, fontFamily: 'Poppins_600SemiBold', fontSize: 12, color: ink, textAlign: 'center' },
   alertFootnote: { textAlign: 'center', marginTop: 8, maxWidth: 250 },
+  cancel: { alignSelf: 'stretch', minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
 });

@@ -1,9 +1,10 @@
-import { useThemeStyles, useTheme, LinearGradient, StatusBar } from '../components/dashboard/theme';
+import { useThemeStyles, useTheme, useReducedMotion, LinearGradient, StatusBar } from '../components/dashboard/theme';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, BackHandler, Image, PanResponder, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Icon, Label, ink, muted } from '../components/dashboard/ui';
+import { isReadingsPending, readingsDeadlineDelay, signalBars } from '../lib/sensors';
 import AlertSettings from '../components/dashboard/alertSettings';
 import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import { sharedStyles } from '../components/dashboard/sharedStyles';
@@ -17,12 +18,19 @@ const wifiLevels = {
   3: { color: '#279847', label: 'Good' },
 };
 const wifiArcs = ['M9 15a5 5 0 0 1 6 0', 'M5.5 11.5a10 10 0 0 1 13 0', 'M2 8a15 15 0 0 1 20 0'];
+const riskGaugeColors = {
+  Low: ['#5EDDD1', '#D1FCF2'],
+  Medium: ['#FFCC32', '#FFF2C0'],
+  High: ['#F07901', '#FCE9D5'],
+  Risk: ['#A41D1D', '#F9E4E4'],
+};
 
 function WifiIcon({ signal }) {
-  const { color } = wifiLevels[signal];
+  const bars = signalBars(signal);
+  const color = bars ? wifiLevels[bars].color : muted;
   return <Svg width={24} height={24} viewBox="0 0 24 24">
     {wifiArcs.map((arc, index) => <Path key={arc} d={arc} fill="none"
-      stroke={index < signal ? color : '#D6E0E6'} strokeWidth={2} strokeLinecap="round" />)}
+      stroke={index < (bars ?? 0) ? color : '#D6E0E6'} strokeWidth={2} strokeLinecap="round" />)}
     <Circle cx={12} cy={19} r={1.4} fill={color} />
   </Svg>;
 }
@@ -48,10 +56,14 @@ const travel = trackWidth - knobWidth;
 
 function PodPowerSlider({ on, name, onToggle }) {
   const styles = useThemeStyles(baseStyles);
+  const reduceMotion = useReducedMotion();
   const drag = useRef(new Animated.Value(0)).current;
   const direction = on ? -1 : 1;
   const gesture = useMemo(() => {
-    const reset = () => Animated.spring(drag, { toValue: 0, useNativeDriver: false }).start();
+    const reset = () => {
+      if (reduceMotion) drag.setValue(0);
+      else Animated.spring(drag, { toValue: 0, useNativeDriver: false }).start();
+    };
     return PanResponder.create({
       onMoveShouldSetPanResponderCapture: (_, { dx, dy }) => direction * dx > 8 && Math.abs(dx) > Math.abs(dy),
       onPanResponderGrant: () => drag.stopAnimation(),
@@ -64,7 +76,7 @@ function PodPowerSlider({ on, name, onToggle }) {
       },
       onPanResponderTerminate: reset,
     });
-  }, [direction, drag, onToggle]);
+  }, [direction, drag, onToggle, reduceMotion]);
 
   return <View {...gesture.panHandlers} style={styles.powerGesture}>
     <Pressable accessibilityRole="button" accessibilityLabel={(on ? 'Turn off ' : 'Turn on ') + name}
@@ -83,6 +95,7 @@ function PodPowerSlider({ on, name, onToggle }) {
 export default function DeviceDetails({ device, onClose, onToggle, onAlertChange }) {
   const styles = useThemeStyles(baseStyles);
   const [alertsOpen, setAlertsOpen] = useState(false);
+  const [now, setNow] = useState(Date.now);
   const [{ width: panelWidth, height: panelHeight }, setPanelSize] = useState({ width: 0, height: 0 });
   const imageRatio = device.on ? 1086 / 1448 : 994 / 1583;
   const transparentTop = device.on ? 0.057 : 0.096;
@@ -93,9 +106,18 @@ export default function DeviceDetails({ device, onClose, onToggle, onAlertChange
   const imageLeft = (panelWidth - imageWidth) / 2 - (device.on ? 0 : imageWidth * (22 / 1583));
   const imageHeight = imageWidth * imageRatio;
   const imageTop = -imageWidth * transparentTop;
-  const wifi = wifiLevels[device.signal];
-  const readingsPending = device.readingsReadyAt > Date.now();
+  const signal = signalBars(device.signal);
+  const wifi = signal ? wifiLevels[signal] : null;
+  const readingsPending = isReadingsPending(device, now);
   const closeAlerts = () => setAlertsOpen(false);
+  // Readiness is a one-shot deadline. A mounted screen must stop saying Waiting
+  // when the deadline passes even if no reading arrives; clean up on unmount.
+  useEffect(() => {
+    const delay = readingsDeadlineDelay(device.readingsReadyAt);
+    if (delay === null) return undefined;
+    const timer = setTimeout(() => setNow(Date.now()), delay);
+    return () => clearTimeout(timer);
+  }, [device.readingsReadyAt]);
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
       if (alertsOpen) setAlertsOpen(false);
@@ -117,8 +139,10 @@ export default function DeviceDetails({ device, onClose, onToggle, onAlertChange
         <Label size={12}>{device.room}</Label>
         <PreviewNotice style={styles.detailNotice}>Preview build — readings come from a sample feed. Power controls stay on this phone and do not reach a physical pod.</PreviewNotice>
         <View style={styles.detailActions}>
-          <View style={styles.detailAction} accessible accessibilityLabel={`Sample signal indicator: ${wifi.label}, ${device.signal} of 3 bars. Not a live Wi-Fi reading.`}>
-            <WifiIcon signal={device.signal} />
+          <View style={styles.detailAction} accessible accessibilityLabel={wifi
+            ? `Sample signal indicator: ${wifi.label}, ${signal} of 3 bars. Not a live Wi-Fi reading.`
+            : 'Sample signal indicator: signal not reported. Not a live Wi-Fi reading.'}>
+            <WifiIcon signal={signal} />
           </View>
           <Pressable style={styles.detailAction} accessibilityRole="button" accessibilityLabel="Set Mold Risk Alerts" onPress={() => setAlertsOpen(true)}>
             <Icon name="Bell" size={24} />
@@ -128,7 +152,7 @@ export default function DeviceDetails({ device, onClose, onToggle, onAlertChange
           {device.on && <>
             <Gauge title="Water Level" value={readingsPending ? null : device.water} colors={['#13B9E7', '#85E3FF']} />
             <Gauge title="Mold Risk" value={readingsPending ? null : device.riskPercent}
-              colors={device.risk === 'Medium' ? ['#FFCC32', '#FFF2C0'] : ['#5EDDD1', '#D1FCF2']} />
+              colors={riskGaugeColors[device.risk] ?? riskGaugeColors.Low} />
           </>}
         </View>
         {device.on && !readingsPending && !alertsOpen && <View style={styles.liveStrip}>

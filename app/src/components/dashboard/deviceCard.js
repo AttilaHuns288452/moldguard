@@ -14,8 +14,8 @@ const compactPod = require('../../../assets/moldguard/device-card-icon.png');
 // the card must never claim live hardware telemetry.
 export function feedStatus(device, now = Date.now()) {
   const lastReadingAt = Date.parse(device?.lastReadingAt ?? '');
-  if (!Number.isFinite(lastReadingAt)) return { label: 'No data', color: '#6B7C8C' };
-  if (now - lastReadingAt <= STALE_AFTER_MS) return { label: 'Simulated', color: '#459639' };
+  if (!Number.isFinite(lastReadingAt)) return { label: 'No data', color: '#526A82' };
+  if (now - lastReadingAt <= STALE_AFTER_MS) return { label: 'Simulated', color: '#2E7D32' };
   return { label: 'Stale', color: '#995700' };
 }
 
@@ -23,7 +23,7 @@ function Metric({ title, value, color, icon, small }) {
   const styles = useThemeStyles(baseStyles);
   return <View style={styles.metric}>
     <View style={styles.metricCopy}>
-      <Label size={8} numberOfLines={1}>{title}{small && <Text style={styles.smallTitle}> (Relative Humidity)</Text>}</Label>
+      <Label size={10} numberOfLines={1}>{title}</Label>
       {value != null && <Label size={small ? 14 : 10} color={color} weight={700}>{value}</Label>}
     </View>
     {icon === 'connection' ? <View style={[styles.dot, { backgroundColor: color }]} /> :
@@ -35,6 +35,7 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
   const styles = useThemeStyles(baseStyles);
   const { dark } = useTheme();
   const [now, setNow] = useState(Date.now);
+  const [cardWidth, setCardWidth] = useState(0);
   useEffect(() => {
     if (!device.lastReadingAt) return undefined;
     setNow(Date.now());
@@ -71,6 +72,7 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
     accessibilityLabel: showFavorite ? `${cardLabel}, favorite` : cardLabel,
     accessibilityHint: editing ? undefined : 'Press and hold for device actions',
     accessibilityState: editing ? { checked } : undefined,
+    'aria-checked': editing ? checked : undefined,
     accessibilityActions: editing ? undefined : [{ name: 'manage', label: 'Device actions' }],
     onAccessibilityAction: ({ nativeEvent }) => {
       if (!editing && nativeEvent.actionName === 'manage') onManage();
@@ -106,11 +108,19 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
     {editing ? selection : <ToggleSwitch value={device.on} accessibilityLabel={powerLabel} onPress={onToggle} style={styles.compactPower} />}
   </View>;
   const cardColors = device.on ? ['#F0F8FD', '#C7DAE6', '#EDF5FA'] : ['#DCDDDD', '#D6D8DA'];
-  return <LinearGradient surface colors={cardColors} style={[styles.device, !device.on && styles.deviceOff]}>
+  const effectiveCardWidth = cardWidth || 320;
+  const titleReserve = Math.round(9 + Math.max(0, effectiveCardWidth - 18) * 0.55 + 8);
+  const podWidth = Math.min(220, Math.max(100, effectiveCardWidth - titleReserve));
+  const podHeight = Math.round(podWidth * (device.on ? 165 / 220 : 176 / 280));
+  return <LinearGradient surface colors={cardColors} style={[styles.device, !device.on && styles.deviceOff]}
+    onLayout={event => {
+      const width = event.nativeEvent.layout.width;
+      setCardWidth(prev => Math.abs(prev - width) > 0.5 ? width : prev);
+    }}>
     <Pressable {...cardActions} style={StyleSheet.absoluteFill} />
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <Image source={device.on ? pod : podOff} resizeMode="contain"
-        style={[styles.pod, !device.on && styles.podOff]} accessible={false} />
+        style={[styles.pod, !device.on && styles.podOff, { width: podWidth, height: podHeight, right: 0, top: device.on ? 4 : -4 }]} accessible={false} />
     </View>
     <View pointerEvents="box-none" style={styles.deviceTop}>
       <View pointerEvents="none">
@@ -120,7 +130,7 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
       {editing ? <View style={styles.powerSpace} /> : <ToggleSwitch value={device.on} accessibilityLabel={powerLabel} onPress={onToggle} />}
     </View>
     <View pointerEvents="none" style={styles.deviceBottom}>
-      {device.on && <Label size={10} color={muted} style={styles.mode}>Current Mode: <Label size={10} weight={700} color={modeColor}>{mode}</Label>{device.temperature != null ? ` · ${Number(device.temperature).toFixed(1)}°C` : ''}</Label>}
+      {device.on && <Label size={10} color={ink} style={styles.mode}>Current Mode: <Label size={10} weight={700} color={modeColor}>{mode}</Label>{device.temperature != null ? ` · ${Number(device.temperature).toFixed(1)}°C` : ''}</Label>}
       <View style={styles.metrics}>
         <Metric title="RH" small value={readingsPending ? '—' : device.on ? (device.humidity != null ? `${device.humidity}%` : '—') : null} icon="Drop" />
         <Metric title="Feed" value={connection.label} color={connection.color} icon="connection" />
@@ -136,7 +146,6 @@ const baseStyles = StyleSheet.create({
     backgroundColor: '#FBFCFD', borderRadius: 5, paddingHorizontal: 6, elevation: 2, shadowColor: ink,
     shadowOpacity: 0.16, shadowRadius: 2, shadowOffset: { width: 0, height: 2 } },
   metricCopy: { flexShrink: 1 },
-  smallTitle: { fontSize: 5, fontFamily: 'Poppins_400Regular' },
   dot: { width: 8, height: 8, borderRadius: 4, marginRight: 3 },
   metricIcon: { width: 23, height: 23, borderRadius: 12, borderColor: '#DFE9F0', borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   compact: { minHeight: 150, backgroundColor: '#FFF', borderRadius: 15,

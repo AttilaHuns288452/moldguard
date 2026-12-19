@@ -7,11 +7,12 @@ import { ActivityIndicator, BackHandler, Image, ImageBackground, KeyboardAvoidin
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon, Label, ink } from '../components/dashboard/ui';
 import { sharedStyles } from '../components/dashboard/sharedStyles';
+import { useAnnounce } from '../lib/a11y';
 
 const pairingQr = require('../../assets/moldguard/pairing-qr.png');
 const scannerBackdrop = require('../../assets/moldguard/microclimate.png');
 const podImage = require('../../assets/moldguard/device.png');
-const slate = '#627C94';
+const slate = '#4F637A';
 const maxPairingPasswordLength = 20;
 const demoCode = 'MoldGuard_Pod_8F2A';
 const networks = ['Home_WIFI_5G', 'LivingRoom_WiFi', 'MoldGuard_Guest', 'Home_WIFI_2.4G'];
@@ -67,6 +68,7 @@ export default function Pairing({ onClose, onComplete }) {
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  useAnnounce(error);
   const step = history[history.length - 1];
   const busy = step === 'connecting' || step === 'joining';
 
@@ -77,6 +79,7 @@ export default function Pairing({ onClose, onComplete }) {
   }
 
   function back() {
+    if (step === 'connecting' || step === 'joining' || step === 'confirmed') return;
     if (history.length === 1) onClose();
     else {
       setError('');
@@ -95,7 +98,12 @@ export default function Pairing({ onClose, onComplete }) {
     if (!next) return undefined;
     const timer = setTimeout(() => {
       if (next === 'location') setLocationDenied(false);
-      setHistory(current => [...current.slice(0, -1), next]);
+      setHistory(current => {
+        if (next !== 'found') return [...current.slice(0, -1), next];
+        let base = current.slice(0, -1);
+        while (base[base.length - 1] === 'location') base = base.slice(0, -1);
+        return [...base, 'found'];
+      });
     }, step === 'confirmed' ? 650 : 1200);
     return () => clearTimeout(timer);
   }, [step]);
@@ -217,7 +225,7 @@ export default function Pairing({ onClose, onComplete }) {
             <View style={styles.scanWindow}><Image source={pairingQr} style={styles.qrArtwork} resizeMode="contain" accessibilityLabel="Sample pod QR code" /></View>
             <Label size={13} weight={700}>Check these places first</Label>
             <Label size={12} color={slate}>Look for the setup code on the back or underside of the pod, on the box, or on the setup card.</Label>
-            <TextInput value={code} onChangeText={setCode} autoCapitalize="none" autoCorrect={false}
+            <TextInput value={code} onChangeText={value => { setCode(value); setError(''); }} autoCapitalize="none" autoCorrect={false}
               placeholder="Enter pod code" accessibilityLabel="Pod pairing code" style={styles.input} onSubmitEditing={() => useCode(code)} />
             <Link title="Use entered code" onPress={() => useCode(code)} />
             <Button title="Back to QR setup" onPress={back} />
@@ -250,7 +258,8 @@ export default function Pairing({ onClose, onComplete }) {
             {networks.map(item => <Option key={item} icon="Wifi" title={item} selected={network === item && !manualNetwork}
               onPress={() => { setNetwork(item); setManualNetwork(false); }} />)}
             <Link title="Add network manually" onPress={() => { setManualNetwork(true); setNetwork(''); }} />
-            {manualNetwork && <TextInput value={network} onChangeText={setNetwork} placeholder="Network name" accessibilityLabel="Network name" style={styles.input} />}
+            {manualNetwork && <TextInput value={network} onChangeText={value => { setNetwork(value); setError(''); }} placeholder="Network name" accessibilityLabel="Network name" style={styles.input}
+              returnKeyType="next" onSubmitEditing={() => { if (network.trim()) go('password'); }} />}
             <View style={styles.bottom}><Button title="Next" disabled={!network.trim()} onPress={() => go('password')} /></View>
           </>}
           {step === 'password' && <>
@@ -258,17 +267,19 @@ export default function Pairing({ onClose, onComplete }) {
             <View style={styles.setting}><Label size={12} weight={600} style={styles.fill}>{network.trim()}</Label>
               <Link title="Reselect" onPress={back} /></View>
             <View style={styles.setting}>
-              <TextInput value={password} onChangeText={setPassword} accessibilityLabel="Sample network password"
-                placeholder="Password" maxLength={maxPairingPasswordLength} secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} style={[styles.input, styles.fill]} />
+              <TextInput value={password} onChangeText={value => { setPassword(value); setError(''); }} accessibilityLabel="Sample network password"
+                placeholder="Password" maxLength={maxPairingPasswordLength} secureTextEntry={!showPassword} autoCapitalize="none" autoCorrect={false} style={[styles.input, styles.fill]}
+                returnKeyType="go" onSubmitEditing={join} />
               <Pressable accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-                onPress={() => setShowPassword(!showPassword)}><Icon name="Eye" size={20} /></Pressable>
+                onPress={() => setShowPassword(!showPassword)} style={styles.eye}><Icon name="Eye" size={20} /></Pressable>
             </View>
             <View style={styles.bottom}><Button title="Next" onPress={join} /></View>
           </>}
           {step === 'name' && <>
             <Label size={12} color={slate} style={styles.center}>You can always change the name in Device Settings.</Label>
-            <TextInput value={name} onChangeText={setName} maxLength={40} placeholder="MoldGuard Pod"
-              accessibilityLabel="Device name" style={styles.input} />
+            <TextInput value={name} onChangeText={value => { setName(value); setError(''); }} maxLength={40} placeholder="MoldGuard Pod"
+              accessibilityLabel="Device name" style={styles.input} returnKeyType="done"
+              onSubmitEditing={() => { if (name.trim()) go('complete'); }} />
             <View style={styles.bottom}>
               <Button title="Next" disabled={!name.trim()} onPress={() => go('complete')} />
               <Link title="Skip for now" onPress={() => go('complete')} />
@@ -302,7 +313,8 @@ const baseStyles = StyleSheet.create({
   selected: { borderColor: '#5896C4', backgroundColor: '#E5F2FC' },
   button: { minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 24, backgroundColor: ink, paddingHorizontal: 10 },
   disabled: { opacity: 0.5 },
-  link: { alignItems: 'center', paddingVertical: 5, paddingHorizontal: 3 },
+  link: { minHeight: 44, justifyContent: 'center', alignItems: 'center', paddingVertical: 5, paddingHorizontal: 3 },
+  eye: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   bottom: { marginTop: 'auto', gap: 6, paddingTop: 10 },
   hero: { alignSelf: 'center', width: 211, height: 211, marginVertical: 4 },
   symbol: { width: 92, height: 92, alignSelf: 'center', borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E6F2FB', marginVertical: 12 },
@@ -318,7 +330,7 @@ const baseStyles = StyleSheet.create({
   scannerFrame: { width: '100%', maxWidth: 294, aspectRatio: 1.04, borderRadius: 19,
     backgroundColor: '#FFFFFF', borderWidth: 4, borderColor: '#2A9706', alignItems: 'center', justifyContent: 'center' },
   scannerQr: { width: '86%', height: '86%' },
-  scannerDone: { width: 190, minHeight: 40, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' },
+  scannerDone: { width: 190, minHeight: 44, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' },
   scannerDoneLabel: { color: '#2F4157' },
   scannerHelp: { textDecorationLine: 'underline' },
   foundContent: { paddingTop: 38, gap: 8 },

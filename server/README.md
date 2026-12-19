@@ -45,6 +45,8 @@ Create `server/.env`:
 NODE_ENV=development
 PORT=3000
 CORS_ORIGIN=http://localhost:8081
+# Optional; leave unset when clients connect directly. See "Reverse proxy configuration".
+# TRUST_PROXY=1
 
 DATABASE_URL=postgresql://user:password@host:5432/database?schema=public
 NEON_URI=postgresql://user:password@host:5432/database?schema=public
@@ -103,6 +105,27 @@ npm start
 ```
 
 The server checks the database and Redis connection before accepting requests.
+
+## Reverse proxy configuration
+
+`TRUST_PROXY` is optional and opt-in. When it is unset or `false`, Express keeps its default
+(`trust proxy` disabled), and `X-Forwarded-For` headers are ignored. If the server runs behind a
+reverse proxy, load balancer, or tunnel, set `TRUST_PROXY` so rate limits key on the real client IP
+instead of collapsing every client into the proxy's single IP bucket.
+
+Accepted values:
+
+- Unset or `false`: disabled (default).
+- An integer from `1` to `10`: the number of trusted proxy hops in front of the server. A single
+  tunnel or load balancer is usually `TRUST_PROXY=1`.
+- A comma-separated list of up to 16 trusted proxy entries: IPv4/IPv6 addresses, CIDR ranges
+  (`10.0.0.0/8`, `fc00::/7`), or the presets `loopback`, `linklocal`, and `uniquelocal`. `/0` ranges
+  are rejected because they would trust every address. For example:
+  `TRUST_PROXY=loopback` or `TRUST_PROXY=127.0.0.1,10.0.0.0/8`.
+
+`TRUST_PROXY=true` is rejected: trusting every proxy lets clients spoof `X-Forwarded-For` and bypass
+IP-based rate limits. Invalid values fail startup validation. Only enable this when requests reach
+the server through the trusted proxy and the proxy strips or appends forwarding headers correctly.
 
 ## Authentication API
 

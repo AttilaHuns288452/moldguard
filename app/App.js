@@ -206,10 +206,12 @@ function MoldGuard() {
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (screen === 'verified') return true;
       if (screen === 'intro' && slide > 0 && !leavingIntro) { setSlide(slide - 1); return true; }
       if (screen === 'verify') { navigate('signup'); return true; }
-      if (['forgot', 'reset', 'reset-new'].includes(screen)) { setPassword(''); navigate('signin'); return true; }
-      if (['signup', 'verified'].includes(screen)) {
+      if (['forgot', 'reset'].includes(screen)) { setPassword(''); navigate('signin'); return true; }
+      if (screen === 'reset-new') { setResetPassword(''); navigate('reset'); return true; }
+      if (screen === 'signup') {
         setPassword(''); navigate('signin'); return true;
       }
       return false;
@@ -526,7 +528,7 @@ function MoldGuard() {
               {signup ? <View style={styles.termsBlock}>
                 <View style={styles.termsRow}>
                   <Pressable accessibilityRole="checkbox" accessibilityLabel="Agree to Terms and Conditions"
-                    accessibilityState={{ checked: accepted }} onPress={() => { setAccepted(!accepted); clearError('terms'); }}
+                    accessibilityState={{ checked: accepted }} aria-checked={accepted} onPress={() => { setAccepted(!accepted); clearError('terms'); }}
                     hitSlop={4} style={styles.termsCheck}>
                     <View style={[styles.checkbox, accepted && styles.checkboxChecked]}>{accepted && <Copy color="#FFF" size={13}>✓</Copy>}</View>
                     <Copy color={NAVY} size={13} face="Inter_500Medium">Agree with</Copy>
@@ -639,6 +641,12 @@ function MoldGuard() {
           </>}
 
           {screen === 'reset-new' && <>
+            <View style={styles.topBar}>
+              <Pressable accessibilityRole="button" accessibilityLabel="Back to verification code" hitSlop={8}
+                onPress={() => { setResetPassword(''); navigate('reset'); }} style={styles.backButton}>
+                <Copy size={26} color={NAVY}>‹</Copy>
+              </Pressable>
+            </View>
             <View style={styles.authHeader}>
               <Copy size={26} color={NAVY} face="Poppins_700Bold" accessibilityRole="header" style={styles.centerText}>New Password</Copy>
               <Copy size={14} color={MUTED} style={styles.centerText}>Choose a new password for {email.trim()}.</Copy>

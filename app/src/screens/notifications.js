@@ -8,7 +8,7 @@ import { sharedStyles } from '../components/dashboard/sharedStyles';
 import { STALE_AFTER_MS } from '../hooks/useSensorFeed';
 import { readingAttention } from '../lib/sensors';
 
-const secondary = '#657D96';
+const secondary = '#4F647B';
 const filters = ['All', 'Needs attention', 'Updates'];
 
 // Alert times come from the reading that triggered them, never from render time.
@@ -60,7 +60,7 @@ function buildEntries(devices, preferences, now) {
         title: 'Mold risk is high', time,
         description: `Risk index ${device.riskPercent ?? '—'} in ${device.room}. Dehumidification is recommended.` });
     }
-    if (device.risk === 'Medium' && !device.tankFull && device.faultCode == null && preferences?.mold !== false) {
+    if (device.risk === 'Medium' && !missingReadings && !device.tankFull && device.faultCode == null && preferences?.mold !== false) {
       out.push({ id: `mold-mid-${device.id}`, deviceId: device.id, section: 'Today', icon: 'Risk', color: '#995700',
         title: 'Mold risk is moderate', time,
         description: `Risk index ${device.riskPercent ?? '—'} in ${device.room}. Keep an eye on humidity.` });
@@ -125,6 +125,7 @@ export default function Notifications({ devices, onViewDevice, onClose, preferen
   const attentionCount = new Set(available.filter(entry => entry.section === 'Needs attention').map(entry => entry.deviceId)).size;
   const sections = filter === 'Needs attention' ? ['Needs attention'] :
     filter === 'Updates' ? ['Today', 'Yesterday'] : ['Needs attention', 'Today', 'Yesterday'];
+  const visibleEntries = available.filter(entry => sections.includes(entry.section));
   return <LinearGradient colors={['#C4D7E4', '#FFFFFF']} locations={[0, 0.69]} style={sharedStyles.screen}>
     <StatusBar barStyle="dark-content" />
     <SafeAreaView style={sharedStyles.screen}>
@@ -143,7 +144,7 @@ export default function Notifications({ devices, onViewDevice, onClose, preferen
       <ScrollView key={settingsOpen ? 'settings' : 'inbox'} contentContainerStyle={styles.content}>
         {settingsOpen ? <NotificationSettings preferences={preferences} onChange={onPreferencesChange} /> : <>
           <View style={styles.filters}>
-            {filters.map(item => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: item === filter }}
+            {filters.map(item => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: item === filter }} aria-pressed={item === filter}
               onPress={() => setFilter(item)} style={[styles.filter, item === 'Needs attention' && styles.wideFilter, item === filter && styles.activeFilter]}>
               <Label size={11} weight={item === filter ? 700 : 500} color={item === filter ? '#FFF' : ink}>{item}</Label>
             </Pressable>)}
@@ -173,9 +174,9 @@ export default function Notifications({ devices, onViewDevice, onClose, preferen
                 device={deviceMap.get(entry.deviceId)} onViewDevice={onViewDevice} />)}
             </View>;
           })}
-          {(filter === 'Needs attention' || available.length === 0) &&
+          {visibleEntries.length === 0 &&
             <Label size={11} weight={400} color={secondary} style={styles.empty}>
-              {attentionCount ? 'No other alerts.' : 'You’re all caught up.'}
+              {devices.length === 0 ? 'You’re all caught up.' : filter === 'Updates' ? 'No updates yet.' : 'You’re all caught up.'}
             </Label>}
         </>}
       </ScrollView>
@@ -187,10 +188,10 @@ const baseStyles = StyleSheet.create({
   grow: { flex: 1 },
   toolbar: { alignSelf: 'center', width: '100%', maxWidth: 560, minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 9 },
   heading: { flex: 1, textAlign: 'center' },
-  action: { width: 36, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
+  action: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   content: { alignSelf: 'center', width: '100%', maxWidth: 560, paddingHorizontal: 17, paddingTop: 7, paddingBottom: 22, gap: 12 },
   filters: { flexDirection: 'row', gap: 7 },
-  filter: { flex: 1, minHeight: 35, borderRadius: 18, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  filter: { flex: 1, minHeight: 44, borderRadius: 18, backgroundColor: '#FFF', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   wideFilter: { flex: 1.55 },
   activeFilter: { backgroundColor: ink },
   overview: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 82, borderRadius: 15, padding: 12, backgroundColor: '#E5F2FC' },
@@ -198,13 +199,13 @@ const baseStyles = StyleSheet.create({
   section: { gap: 8, marginTop: 3 },
   sectionHeading: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   sectionCount: { backgroundColor: '#FFE5AD', borderRadius: 10, minWidth: 19, paddingVertical: 2, textAlign: 'center', overflow: 'hidden' },
-  markRead: { marginLeft: 'auto', paddingVertical: 5, paddingHorizontal: 2 },
+  markRead: { marginLeft: 'auto', minHeight: 44, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 2 },
   event: { flexDirection: 'row', gap: 11, borderRadius: 15, padding: 12, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#E1EBF3' },
   eventHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 5 },
   attentionCard: { backgroundColor: '#FFF8E8', borderColor: '#E9AE43' },
   meta: { marginTop: 3 },
   eventCopy: { marginTop: 6, lineHeight: 16 },
   running: { alignSelf: 'flex-start', marginTop: 4, borderRadius: 5, overflow: 'hidden', backgroundColor: '#E6F2FC', paddingHorizontal: 8, paddingVertical: 2 },
-  viewButton: { alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 13, minHeight: 28, borderRadius: 8, backgroundColor: ink, justifyContent: 'center' },
+  viewButton: { alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 13, minHeight: 44, borderRadius: 8, backgroundColor: ink, justifyContent: 'center' },
   empty: { textAlign: 'center', marginTop: 11 },
 });

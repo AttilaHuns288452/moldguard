@@ -28,7 +28,7 @@ export default function PairingLocationPrompt({ onAllow, onDeny }) {
           <Label size={17} weight={700} style={styles.center} accessibilityRole="header">Allow location access for pairing?</Label>
           <View style={styles.choices}>
             {['Precise', 'Approximate'].map(option => <Pressable key={option} accessibilityRole="radio"
-              accessibilityState={{ checked: accuracy === option }} onPress={() => setAccuracy(option)} style={styles.choice}>
+              accessibilityState={{ checked: accuracy === option }} aria-checked={accuracy === option} onPress={() => setAccuracy(option)} style={styles.choice}>
               <View style={[styles.map, accuracy === option && styles.selected]}><MapPreview approximate={option === 'Approximate'} /></View>
               <Label size={12} weight={accuracy === option ? 700 : 500} color={accuracy === option ? '#236BA5' : ink}>{option}</Label>
             </Pressable>)}

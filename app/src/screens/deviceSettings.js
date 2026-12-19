@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { BackHandler, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon, Label, ink, muted } from '../components/dashboard/ui';
+import { deviceModeLabel, signalLabel } from '../lib/sensors';
 import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import { sharedStyles as baseSharedStyles } from '../components/dashboard/sharedStyles';
 import SwipeableSheet from '../components/dashboard/swipeableSheet';
@@ -31,7 +32,7 @@ const sheets = {
   remove: ['Risk', 'Remove Device', 'Are you sure you want to remove this device?'],
 };
 
-function Row({ label, value, onPress, control, danger = false }) {
+function Row({ label, value, onPress, control, danger = false, selected }) {
   const styles = useThemeStyles(baseStyles);
   const contents = <>
     <Label size={13} color={danger ? '#B64B53' : ink} style={styles.rowLabel}>{label}</Label>
@@ -39,7 +40,10 @@ function Row({ label, value, onPress, control, danger = false }) {
     {control}
     {onPress && !danger && <Label size={18} color={muted}>›</Label>}
   </>;
-  return onPress ? <Pressable accessibilityRole="button" onPress={onPress} style={styles.row}>{contents}</Pressable>
+  const accessibilityProps = selected === undefined
+    ? { accessibilityRole: 'button' }
+    : { accessibilityRole: 'radio', accessibilityState: { checked: selected }, 'aria-checked': selected };
+  return onPress ? <Pressable {...accessibilityProps} onPress={onPress} style={styles.row}>{contents}</Pressable>
     : <View style={styles.row}>{contents}</View>;
 }
 
@@ -51,7 +55,7 @@ function Toggle({ label, value, onChange }) {
 function Options({ values, selected, onSelect, descriptions = {} }) {
   const styles = useThemeStyles(baseStyles);
   return values.map(value => <Pressable key={value} accessibilityRole="radio"
-    accessibilityState={{ checked: selected === value }} onPress={() => onSelect(value)}
+    accessibilityState={{ checked: selected === value }} aria-checked={selected === value} onPress={() => onSelect(value)}
     style={[styles.option, selected === value && styles.optionSelected]}>
     <View style={[styles.radio, selected === value && styles.radioSelected]}>
       {selected === value && <View style={styles.radioDot} />}
@@ -149,7 +153,7 @@ function RiskTrigger({ level, protection, onLevelChange, onProtectionChange }) {
       </View>
       <View style={styles.riskLabels}>
         {risks.map((label, ordinal) => <Pressable key={label} accessibilityRole="radio"
-          accessibilityState={{ checked: index === ordinal }} onPress={() => selectIndex(ordinal)}
+          accessibilityState={{ checked: index === ordinal }} aria-checked={index === ordinal} onPress={() => selectIndex(ordinal)}
           style={styles.riskLabel}>
           <Label color={riskColors[ordinal].text} size={11} weight={index === ordinal ? 700 : 400}>{label}</Label>
         </Pressable>)}
@@ -266,6 +270,7 @@ export default function DeviceSettings({ device, onChange, onRemove, onClose }) 
   const settings = { risk: 'Moderate', duration: '4 hours', protection: true, automatic: true,
     turnOn: 60, turnOff: 50, tankProtection: true, led: true, timezone: 'Asia/Hong_Kong', ...device.settings };
   const buzzer = device.alerts?.buzzer ?? true;
+  const signalText = signalLabel(device.signal);
 
   function back() {
     if (page === 'overview') onClose();
@@ -323,7 +328,7 @@ export default function DeviceSettings({ device, onChange, onRemove, onClose }) 
               <View style={styles.rowLabel}>
                 <Label size={13} weight={700}>{device.name}</Label>
                 <Label size={11} color={muted}>{device.room}</Label>
-                <Label size={11} color="#237469" style={styles.status}>{device.on ? device.mode : 'Off'}</Label>
+                <Label size={11} color="#1D6258" style={styles.status}>{deviceModeLabel(device)}</Label>
               </View>
               <Label size={18} color={muted}>›</Label>
             </Pressable>
@@ -354,7 +359,7 @@ export default function DeviceSettings({ device, onChange, onRemove, onClose }) 
             </View>
             <View style={styles.whiteGroup}>
               <Row label="WiFi Network" value="Demo Wi-Fi" />
-              <Row label="Signal Strength (sample)" value={`${device.signal} of 3 bars`} />
+              <Row label="Signal Strength (sample)" value={signalText} />
             </View>
           </>}
           {editing && <>
@@ -369,14 +374,18 @@ export default function DeviceSettings({ device, onChange, onRemove, onClose }) 
               <Pressable accessibilityRole="button" accessibilityLabel="Clear text" style={styles.clearButton} onPress={() => setText('')}><Label size={20}>×</Label></Pressable>
             </View>
           </>}
-          {page === 'location' && <View style={styles.whiteGroup}>
-            <Row label="Bedroom" control={<Icon name="CheckCircle" size={16} color={muted} />} />
-          </View>}
+          {page === 'location' && <>
+            <View style={styles.whiteGroup}>
+              <Row label="Room" value={device.room || 'Room not set'} />
+            </View>
+            <Label size={11} color={muted} style={styles.locationNote}>Room labels are assigned during pairing in this preview.</Label>
+          </>}
           {page === 'timezone' && <View style={styles.whiteGroup}>{timeZones.map(timezone =>
             <Row key={timezone} label={timezone} value={settings.timezone === timezone ? '✓' : undefined}
+              selected={settings.timezone === timezone}
               onPress={() => onChange(() => ({ settings: { ...settings, timezone } }))} />)}</View>}
           {page === 'network' && <View style={styles.whiteGroup}>
-            <Row label="WiFi Network" value="Demo Wi-Fi" /><Row label="Signal Strength (sample)" value={`${device.signal} of 3 bars`} />
+            <Row label="WiFi Network" value="Demo Wi-Fi" /><Row label="Signal Strength (sample)" value={signalText} />
           </View>}
           {page === 'firmware' && <View style={styles.whiteGroup}><Row label="Firmware status" value="Demo mode" /></View>}
           {page === 'support' && <>
@@ -406,6 +415,7 @@ const baseStyles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#C8D7E14D' },
   rowLabel: { flex: 1 },
   rowValue: { flexShrink: 1, textAlign: 'right' },
+  locationNote: { paddingHorizontal: 2 },
   group: { borderRadius: 13, overflow: 'hidden', backgroundColor: '#DFE8EF' },
   whiteGroup: { borderRadius: 13, overflow: 'hidden', backgroundColor: '#FFF' },
   tiles: { flexDirection: 'row', gap: 8 },

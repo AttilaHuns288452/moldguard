@@ -3,7 +3,7 @@ import { Image, Modal, Pressable, ScrollView, StatusBar, StyleSheet, View } from
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon, Label } from '../components/dashboard/ui';
-import { useTheme } from '../components/dashboard/theme';
+import { useReducedMotion, useTheme } from '../components/dashboard/theme';
 
 // "Cumulus cloud -2025.jpg" by Ani Vincent, Wikimedia Commons (CC0).
 const skyPhoto = require('../../assets/moldguard/weather-sky.jpg');
@@ -54,10 +54,11 @@ const modes = [
 
 export default function WeatherForecast({ onClose }) {
   const { dark } = useTheme();
+  const reducedMotion = useReducedMotion();
   const [mode, setMode] = useState(modes[0]);
   const skyBase = dark ? '#142B43' : '#3A78AC';
 
-  return <Modal animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
+  return <Modal animationType={reducedMotion ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
     <LinearGradient colors={[skyBase, skyBase, dark ? '#0E1E34' : '#5C98CA']} locations={[0, 0.5, 1]} style={styles.screen}>
       <StatusBar barStyle="light-content" />
       <View pointerEvents="none" style={styles.sky}>
@@ -89,7 +90,7 @@ export default function WeatherForecast({ onClose }) {
               </View>
               <View style={styles.picker}>
                 {modes.map(option => <Pressable key={option.label} accessibilityRole="button" accessibilityLabel={option.label}
-                  accessibilityState={{ selected: mode === option }} onPress={() => setMode(option)}
+                  accessibilityState={{ selected: mode === option }} aria-pressed={mode === option} onPress={() => setMode(option)}
                   style={[styles.mode, mode === option && styles.selected]}>
                   <Icon name={option.icon} size={17} color="#FFF" />
                 </Pressable>)}
@@ -140,8 +141,8 @@ const styles = StyleSheet.create({
   hourHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 13, paddingTop: 12 },
   heading: { flex: 1 },
   picker: { flexDirection: 'row', backgroundColor: '#103C6655', borderRadius: 19, padding: 3 },
-  mode: { width: 34, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  selected: { backgroundColor: '#B7E1FA40' },
+  mode: { minWidth: 44, minHeight: 44, borderRadius: 22, borderWidth: 1, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
+  selected: { backgroundColor: '#B7E1FA40', borderColor: '#FFF' },
   hours: { minWidth: '100%', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 7 },
   hour: { width: 61, minHeight: 83, alignItems: 'center', justifyContent: 'space-between' },
   dailyTitle: { paddingHorizontal: 13, paddingTop: 12, paddingBottom: 3 },

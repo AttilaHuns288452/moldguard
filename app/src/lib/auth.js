@@ -13,6 +13,13 @@ export const SESSION_EXPIRED_MESSAGE = 'Your session expired. Please sign in aga
 
 const FALLBACK_MESSAGE = 'Something went wrong. Please try again.';
 
+// Only an explicit auth rejection is terminal. Network failures (status 0),
+// 5xx responses and other errors may succeed on a later attempt, so they must
+// preserve the stored refreshable session instead of signing the user out.
+function isTerminalAuthError(error) {
+  return error instanceof AuthError && (error.status === 401 || error.status === 403);
+}
+
 async function request(path, { method = 'GET', body, token, headers = {} } = {}) {
   let response;
   try {
@@ -40,7 +47,22 @@ async function request(path, { method = 'GET', body, token, headers = {} } = {})
   return data;
 }
 
+function requireTokens(tokens) {
+  const accessToken = tokens?.accessToken;
+  const refreshToken = tokens?.refreshToken;
+  if (
+    typeof accessToken !== 'string'
+    || accessToken.length === 0
+    || typeof refreshToken !== 'string'
+    || refreshToken.length === 0
+  ) {
+    throw new AuthError('Authentication service returned an invalid session. Please try again.', 502);
+  }
+  return tokens;
+}
+
 function withExpiry(tokens) {
+  requireTokens(tokens);
   return {
     ...tokens,
     expiresAt: tokenExpiry(tokens.accessToken),
@@ -59,6 +81,7 @@ async function fetchProfile(accessToken) {
 }
 
 async function completeSignIn(tokens) {
+  requireTokens(tokens);
   const profile = await fetchProfile(tokens.accessToken);
   await saveSession({ ...withExpiry(tokens), user: profile });
   return profile;
@@ -106,14 +129,16 @@ export async function failSession() {
 }
 
 // Single entry point for a 401 response: at most one refresh happens (shared by
-// concurrent callers), and a non-stale refresh failure clears the session.
+// concurrent callers). A terminal refresh rejection clears the session; a
+// transient failure keeps it so a later retry can refresh once connectivity returns.
 export async function recoverSessionAfterUnauthorized(session) {
   if (!session?.refreshToken) return failSession();
   let refreshed;
   try {
     refreshed = await refreshTokens(session);
-  } catch {
-    return failSession();
+  } catch (error) {
+    if (isTerminalAuthError(error)) return failSession();
+    throw error;
   }
   // The session was cleared while the refresh was in flight; there is nothing
   // to recover, but do not clear again in case a new session has since landed.
@@ -191,9 +216,12 @@ export async function getSession() {
     if (!session.refreshToken) return failSession();
     try {
       session = await refreshTokens(session);
-    } catch {
-      await clearSession();
-      return null;
+    } catch (error) {
+      if (isTerminalAuthError(error)) {
+        await clearSession();
+        return null;
+      }
+      throw error;
     }
     if (!session) return null;
   }
@@ -211,9 +239,14 @@ export async function restoreSession() {
     }
     try {
       session = await refreshTokens(session);
-    } catch {
-      await clearSession();
-      return null;
+    } catch (error) {
+      if (isTerminalAuthError(error)) {
+        await clearSession();
+        return null;
+      }
+      // Keep a cached profile usable while offline; the next request retries
+      // the refresh and surfaces the transient error instead of signing out.
+      return session.user ? session : null;
     }
     if (!session) return null;
   }
@@ -222,7 +255,7 @@ export async function restoreSession() {
     const profile = await fetchProfile(session.accessToken);
     return saveSession({ ...session, user: profile });
   } catch (error) {
-    if (error.status !== 401) return session.user ? session : null;
+    if (!isTerminalAuthError(error)) return session.user ? session : null;
   }
 
   if (!session.refreshToken) {
@@ -235,8 +268,11 @@ export async function restoreSession() {
     if (!session) return null;
     const profile = await fetchProfile(session.accessToken);
     return saveSession({ ...session, user: profile });
-  } catch {
-    await clearSession();
-    return null;
+  } catch (error) {
+    if (isTerminalAuthError(error)) {
+      await clearSession();
+      return null;
+    }
+    return session.user ? session : null;
   }
 }

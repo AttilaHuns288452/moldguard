@@ -20,7 +20,7 @@ import { useNotificationPreferences } from '../screens/notificationSettings';
 import BottomNavBar from './BottomNavBar';
 import { DeviceEditToolbar } from '../components/dashboard/deviceList';
 import { useSensorFeed } from '../hooks/useSensorFeed';
-import { feedHealthPatch, mergeDemoDevices, serializeAccountState, toDevicePatch, toPersistedDevice } from '../lib/sensors';
+import { feedHealthPatch, mergeDemoDevices, migrateLegacyDeviceId, migratePersistedDevices, serializeAccountState, toDevicePatch, toPersistedDevice } from '../lib/sensors';
 
 export default function MainTabs({ account, onSignOut }) {
   const storageKey = 'moldguard.account.' + account.email;
@@ -44,9 +44,16 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
   const [day, onDay] = useState(today);
   const [week, onWeek] = useState(sampleWeek);
   const [month, onMonth] = useState(sampleMonth);
-  const [filter, setFilter] = useState('Favorites');
+  const [filters, setFilters] = useState({ Home: 'Favorites', Devices: 'Favorites' });
+  const filterTab = tab === 'Home' ? 'Home' : 'Devices';
+  const filter = filters[filterTab];
+  function setFilter(next, target = filterTab) {
+    setFilters(current => (current[target] === next ? current : { ...current, [target]: next }));
+  }
   const [devices, setDevices] = useState(() =>
-    (Array.isArray(saved?.devices) ? saved.devices.map(toPersistedDevice) : []));
+    (Array.isArray(saved?.devices)
+      ? migratePersistedDevices(saved.devices).map(toPersistedDevice)
+      : []));
 
   // Feed health is transient. The card's Simulated/Stale label still comes from
   // lastReadingAt, so a transient failure never hides fresh data or the power state.
@@ -109,12 +116,18 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [updatesRead, setUpdatesRead] = useState(false);
   const [pairingOpen, setPairingOpen] = useState(false);
-  const [connectionRequest, setConnectionRequest] = useState(false);
-  const [profile, setProfile] = useState(() => saved?.profile ?? { name: account.name, email: account.email, mode: 'online' });
+  const [supportDraft, setSupportDraft] = useState('');
+  const [profile, setProfile] = useState(() => {
+    const savedProfile = saved?.profile ?? { name: account.name, email: account.email, mode: 'online' };
+    return savedProfile.pairedPod
+      ? { ...savedProfile, pairedPod: migrateLegacyDeviceId(savedProfile.pairedPod) }
+      : savedProfile;
+  });
   const [tourSeen, setTourSeen] = useState(saved?.tourSeen ?? false);
   const [guideStarted, setGuideStarted] = useState(saved?.guideStarted ?? false);
   const [guideOpen, setGuideOpen] = useState(false);
-  const [firstPodId, setFirstPodId] = useState(saved?.firstPodId ?? devices.find(device => device.pairedDay)?.id);
+  const [firstPodId, setFirstPodId] = useState(() =>
+    migrateLegacyDeviceId(saved?.firstPodId ?? devices.find(device => device.pairedDay)?.id));
   const [tourAnchor, setTourAnchor] = useState(null);
   const dashboardRef = useRef(null);
   const addButtonRef = useRef(null);
@@ -183,7 +196,6 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
   function selectTab(next) {
     setTab(next);
     if (showTour) setTourSeen(true);
-    if (next === 'Home' || next === 'Devices') setFilter('Favorites');
   }
 
   useEffect(() => {
@@ -223,11 +235,6 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
   }
 
   function openPairing() {
-    if (bluetoothMode && activeDevices.length) {
-      setConnectionRequest(true);
-      selectTab('Me');
-      return;
-    }
     setPairingOpen(true);
   }
 
@@ -257,7 +264,7 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
     if (!firstPodId) setFirstPodId(id);
     setPairingOpen(false);
     setTab('Devices');
-    setFilter('All Devices');
+    setFilter('All Devices', 'Devices');
   }} />;
 
   if (guideOpen) return <FirstPodGuide onClose={() => setGuideOpen(false)} />;
@@ -276,7 +283,8 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
   const avatar = profile.photoUri ? { uri: profile.photoUri } : undefined;
   if (tab === 'Me') return <Me profile={profile} onProfileChange={setProfile} avatar={avatar} devices={devices}
     preferences={notificationPreferences} onPreferencesChange={setNotificationPreferences}
-    onSignOut={onSignOut} connectionRequest={connectionRequest} onConnectionRequestHandled={() => setConnectionRequest(false)}
+    onSignOut={onSignOut}
+    supportDraft={supportDraft} onSupportDraftChange={setSupportDraft}
     footer={<BottomNavBar activeTab={tab} onSelect={selectTab} />} />;
 
   const deviceListProps = {
@@ -324,7 +332,7 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
         {tab === 'Home' && <Home {...deviceListProps} onAdd={openPairing} />}
         {tab === 'Devices' && <Devices {...deviceListProps} onAdd={openPairing} onNotifications={openNotifications} />}
         {tab === 'Analytics' && <Analytics controls={analyticsControls} devices={activeDevices} onSelect={openDevice} onAdd={openPairing} onNotifications={openNotifications}
-          onCheckDevices={() => { selectTab('Devices'); setFilter('All Devices'); }} />}
+          onCheckDevices={() => { setFilter('All Devices', 'Devices'); selectTab('Devices'); }} />}
       </ScrollView>
 
       {editing ? <DeviceEditToolbar key={JSON.stringify(editIds)} count={selection.length} allFavorites={allFavorites}

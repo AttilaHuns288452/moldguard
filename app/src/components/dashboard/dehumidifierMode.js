@@ -30,7 +30,7 @@ export default function DehumidifierMode({ value, canBoost, onSave, onClose }) {
           <Label size={12} color={muted}>Balance energy use and drying priority.</Label>
           <View accessibilityRole="radiogroup" style={styles.options}>
             {modes.map(([name, icon, subtitle, description]) => <Pressable key={name} accessibilityRole="radio"
-              accessibilityLabel={name === 'Eco' ? 'Eco, recommended' : name} disabled={name === 'High Power' && !canBoost} accessibilityState={{ checked: draft === name, disabled: name === 'High Power' && !canBoost }} onPress={() => setDraft(name)}
+              accessibilityLabel={name === 'Eco' ? 'Eco, recommended' : name} disabled={name === 'High Power' && !canBoost} accessibilityState={{ checked: draft === name, disabled: name === 'High Power' && !canBoost }} aria-checked={draft === name} onPress={() => setDraft(name)}
               style={[styles.option, draft === name && styles.selected]}>
               <View style={styles.optionTop}>
                 <View style={styles.optionIcon}><Icon name={icon} color="#2E83B7" size={21} /></View>

@@ -1,5 +1,9 @@
 import assert from "node:assert/strict"
+import { spawnSync } from "node:child_process"
+import { randomUUID } from "node:crypto"
+import { dirname, join } from "node:path"
 import { test } from "node:test"
+import { fileURLToPath } from "node:url"
 import {
   AUTH_QUOTA_LIMITS,
   SENSOR_RATE_LIMIT,
@@ -8,7 +12,13 @@ import {
   type AuthQuotaIdentity,
   type AuthQuotaRedisClient,
 } from "./rateLimiter.js"
-import { isSimulatorDeviceId } from "../routes/sensorRoutes.js"
+import {
+  TRUST_PROXY_MAX_ENTRIES,
+  parseEnv,
+  parseTrustProxy,
+  type TrustProxySetting,
+} from "../config/envParser.js"
+import { isSimulatorDeviceId } from "./simulatorDeviceId.js"
 
 class FakeQuotaRedis implements AuthQuotaRedisClient {
   isOpen = true
@@ -114,4 +124,183 @@ test("sensor route only accepts ids created by the demo or pairing flow", () => 
   ]) {
     assert.equal(isSimulatorDeviceId(deviceId), false, `${deviceId} must not be simulated`)
   }
+})
+
+test("TRUST_PROXY is opt-in and accepts only documented values", () => {
+  assert.equal(parseTrustProxy(undefined), undefined)
+  assert.equal(parseTrustProxy("false"), false)
+  assert.equal(parseTrustProxy("  false  "), false)
+  assert.equal(parseTrustProxy("1"), 1)
+  assert.equal(parseTrustProxy("10"), 10)
+
+  const list = "loopback, 10.0.0.0/8, 127.0.0.1, ::1, fc00::/7, linklocal, uniquelocal"
+  assert.deepEqual(parseTrustProxy(list), [
+    "loopback",
+    "10.0.0.0/8",
+    "127.0.0.1",
+    "::1",
+    "fc00::/7",
+    "linklocal",
+    "uniquelocal",
+  ])
+
+  const maxEntries = Array.from(
+    { length: TRUST_PROXY_MAX_ENTRIES },
+    (_, index) => `10.0.0.${index + 1}`,
+  ).join(",")
+  const parsedMaxEntries = parseTrustProxy(maxEntries)
+  assert.ok(Array.isArray(parsedMaxEntries))
+  assert.equal(parsedMaxEntries.length, TRUST_PROXY_MAX_ENTRIES)
+})
+
+test("TRUST_PROXY rejects permissive, malformed, or unbounded values", () => {
+  const tooManyEntries = Array.from(
+    { length: TRUST_PROXY_MAX_ENTRIES + 1 },
+    (_, index) => `10.0.0.${index + 1}`,
+  ).join(",")
+  const invalidValues = [
+    "",
+    " ",
+    "true",
+    "TRUE",
+    "0",
+    "01",
+    "11",
+    "1.5",
+    "-1",
+    "1e2",
+    "false,1",
+    "loopback,",
+    "loopback,,10.0.0.1",
+    "example.com",
+    "127.0.0.1:8080",
+    "10.0.0.0/33",
+    "fc00::/129",
+    "0.0.0.0/0",
+    "::/0",
+    "loopback/8",
+    tooManyEntries,
+  ]
+
+  for (const value of invalidValues) {
+    assert.throws(
+      () => parseTrustProxy(value),
+      /TRUST_PROXY/,
+      `must reject ${JSON.stringify(value)}`,
+    )
+  }
+})
+
+const VALID_ENV = {
+  NODE_ENV: "test",
+  PORT: "3000",
+  CORS_ORIGIN: "http://localhost:8081",
+  REDIS_URL: "redis://localhost:6379",
+  GOOGLE_CLIENT_ID: "client-id",
+  GOOGLE_CLIENT_SECRET: "client-secret",
+  GOOGLE_EMAIL: "user@example.com",
+  GOOGLE_REDIRECT_URI: "http://localhost/callback",
+  AUTH_OTP_SECRET: "auth-secret-".repeat(4),
+  JWT_SECRET: "jwt-secret-".repeat(4),
+}
+
+test("env parsing leaves TRUST_PROXY unset by default", () => {
+  const parsed = parseEnv(VALID_ENV)
+  assert.equal(parsed.TRUST_PROXY, undefined)
+  assert.equal(parsed.PORT, 3000)
+  assert.deepEqual(parsed.CORS_ORIGIN, ["http://localhost:8081"])
+})
+
+test("env parsing accepts configured TRUST_PROXY values", () => {
+  assert.equal(parseEnv({ ...VALID_ENV, TRUST_PROXY: "2" }).TRUST_PROXY, 2)
+  assert.equal(parseEnv({ ...VALID_ENV, TRUST_PROXY: "false" }).TRUST_PROXY, false)
+  assert.deepEqual(
+    parseEnv({ ...VALID_ENV, TRUST_PROXY: "127.0.0.1, loopback" }).TRUST_PROXY,
+    ["127.0.0.1", "loopback"],
+  )
+})
+
+test("env parsing rejects invalid TRUST_PROXY values and identifies the field", () => {
+  for (const value of ["true", "0", "11", "not-an-ip"]) {
+    assert.throws(
+      () => parseEnv({ ...VALID_ENV, TRUST_PROXY: value }),
+      error => {
+        assert.ok(error instanceof Error)
+        assert.match(error.message, /TRUST_PROXY/)
+        return true
+      },
+    )
+  }
+})
+
+const SERVER_DIRECTORY = join(dirname(fileURLToPath(import.meta.url)), "../..")
+
+function probeTrustProxy(trustProxy: string | undefined) {
+  const childEnv = {
+    ...process.env,
+    NODE_ENV: "test",
+    PORT: "3000",
+    CORS_ORIGIN: undefined,
+    REDIS_URL: "redis://localhost:6379",
+    DATABASE_URL: "postgresql://probe:probe@127.0.0.1:5432/probe?schema=public",
+    GOOGLE_CLIENT_ID: "probe-client",
+    GOOGLE_CLIENT_SECRET: "probe-client-secret",
+    GOOGLE_EMAIL: "probe@example.com",
+    GOOGLE_REDIRECT_URI: "http://localhost/callback",
+    GOOGLE_GMAIL_REFRESH_TOKEN: undefined,
+    AUTH_OTP_SECRET: "probe-auth-secret-".repeat(3),
+    JWT_SECRET: "probe-jwt-secret-".repeat(3),
+    JWT_ISSUER: undefined,
+    JWT_AUDIENCE: undefined,
+    TRUST_PROXY: trustProxy,
+    DOTENV_CONFIG_PATH: join(SERVER_DIRECTORY, `.env.test-${randomUUID()}`),
+  }
+  const script = `
+    import express from "express"
+    import { createApp } from "./src/app.ts"
+
+    const app = createApp((request, response) => {
+      response.json({ ip: request.ip })
+    }, express.Router())
+
+    const server = app.listen(0, "127.0.0.1", async () => {
+      try {
+        const address = server.address()
+        const response = await fetch("http://127.0.0.1:" + address.port + "/api/auth/probe", {
+          headers: { "x-forwarded-for": "203.0.113.7" },
+        })
+        const body = await response.json()
+        console.log(JSON.stringify({ trustProxy: app.get("trust proxy"), ip: body.ip }))
+      } finally {
+        server.close()
+      }
+    })
+  `
+  const result = spawnSync(
+    process.execPath,
+    ["--import", "tsx", "--input-type=module", "--eval", script],
+    { cwd: SERVER_DIRECTORY, env: childEnv, encoding: "utf8", windowsHide: true },
+  )
+
+  assert.equal(result.status, 0, `trust proxy probe failed: ${result.stderr}`)
+  const output = result.stdout.trim().split("\n").at(-1) ?? ""
+  return JSON.parse(output) as { trustProxy: TrustProxySetting; ip: string }
+}
+
+test("app leaves trust proxy disabled by default", () => {
+  const result = probeTrustProxy(undefined)
+  assert.equal(result.trustProxy, false)
+  assert.equal(result.ip, "127.0.0.1")
+})
+
+test("app applies a configured TRUST_PROXY hop count to request.ip", () => {
+  const result = probeTrustProxy("1")
+  assert.equal(result.trustProxy, 1)
+  assert.equal(result.ip, "203.0.113.7")
+})
+
+test("app applies a configured TRUST_PROXY list to request.ip", () => {
+  const result = probeTrustProxy("127.0.0.1")
+  assert.deepEqual(result.trustProxy, ["127.0.0.1"])
+  assert.equal(result.ip, "203.0.113.7")
 })

@@ -265,6 +265,257 @@ test("a failed refresh clears the session and throws an honest auth error", asyn
   assert.equal(urls.filter(url => url.endsWith("/api/auth/refresh")).length, 1)
 })
 
+test("a network failure during refresh preserves the session and surfaces a transient error", async () => {
+  const access = accessToken()
+  await session.saveSession({
+    accessToken: access,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() + 600_000,
+    user: { id: "user-1" },
+  })
+
+  let refreshCalls = 0
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      refreshCalls += 1
+      throw new TypeError("Network request failed")
+    }
+    return jsonResponse(401, { error: "Authentication required" })
+  }
+
+  await assert.rejects(
+    api.apiGet("/api/devices/dev-1/reading"),
+    error => error instanceof auth.AuthError
+      && error.status === 0
+      && error.message !== auth.SESSION_EXPIRED_MESSAGE
+      && /cannot reach/i.test(error.message),
+  )
+
+  assert.equal(refreshCalls, 1)
+  const saved = await session.loadSession()
+  assert.equal(saved.accessToken, access)
+  assert.equal(saved.refreshToken, "refresh-1")
+  assert.equal(saved.user.id, "user-1")
+  assert.equal(JSON.parse(storage.__raw(SESSION_KEY)).accessToken, access)
+})
+
+test("a 5xx refresh failure preserves the session and surfaces the server error", async () => {
+  const access = accessToken()
+  await session.saveSession({
+    accessToken: access,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() + 600_000,
+    user: { id: "user-1" },
+  })
+
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      return jsonResponse(503, { error: "Authentication service unavailable" })
+    }
+    return jsonResponse(401, { error: "Authentication required" })
+  }
+
+  await assert.rejects(
+    api.apiGet("/api/devices/dev-1/reading"),
+    error => error instanceof auth.AuthError
+      && error.status === 503
+      && error.message === "Authentication service unavailable",
+  )
+
+  const saved = await session.loadSession()
+  assert.equal(saved.refreshToken, "refresh-1")
+  assert.equal(saved.user.id, "user-1")
+  assert.equal(JSON.parse(storage.__raw(SESSION_KEY)).accessToken, access)
+})
+
+test("a 403 refresh rejection is terminal and clears the session", async () => {
+  await session.saveSession({
+    accessToken: accessToken(),
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() + 600_000,
+    user: { id: "user-1" },
+  })
+
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      return jsonResponse(403, { error: "Refresh token revoked" })
+    }
+    return jsonResponse(401, { error: "Authentication required" })
+  }
+
+  await assert.rejects(
+    api.apiGet("/api/devices/dev-1/reading"),
+    error => error instanceof auth.AuthError
+      && error.status === 401
+      && error.message === auth.SESSION_EXPIRED_MESSAGE,
+  )
+
+  assert.equal(await session.loadSession(), null)
+  assert.equal(storage.__raw(SESSION_KEY), null)
+})
+
+test("a refresh can be retried after a transient failure and persists the rotated tokens", async () => {
+  const oldToken = accessToken()
+  const newToken = accessToken()
+  await session.saveSession({
+    accessToken: oldToken,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() + 600_000,
+    user: { id: "user-1" },
+  })
+
+  let refreshCalls = 0
+  let readingCalls = 0
+  globalThis.fetch = async (url, options = {}) => {
+    if (url.endsWith("/api/auth/refresh")) {
+      refreshCalls += 1
+      if (refreshCalls === 1) return jsonResponse(503, { error: "Temporarily unavailable" })
+      return jsonResponse(200, { accessToken: newToken, refreshToken: "refresh-2" })
+    }
+    readingCalls += 1
+    if (options.headers?.authorization === `Bearer ${oldToken}`) {
+      return jsonResponse(401, { error: "Authentication required" })
+    }
+    if (options.headers?.authorization === `Bearer ${newToken}`) {
+      return jsonResponse(200, { value: 11 })
+    }
+    throw new Error("unexpected authorization header")
+  }
+
+  await assert.rejects(api.apiGet("/api/devices/dev-1/reading"), error => error.status === 503)
+  assert.equal((await session.loadSession()).refreshToken, "refresh-1")
+
+  const data = await api.apiGet("/api/devices/dev-1/reading")
+
+  assert.deepEqual(data, { value: 11 })
+  assert.equal(refreshCalls, 2)
+  assert.equal(readingCalls, 3)
+  const saved = await session.loadSession()
+  assert.equal(saved.accessToken, newToken)
+  assert.equal(saved.refreshToken, "refresh-2")
+})
+
+test("getSession keeps an expired session when a refresh is temporarily unreachable", async () => {
+  await session.saveSession({
+    accessToken: accessToken(),
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() - 1_000,
+    user: { id: "user-1" },
+  })
+
+  let refreshCalls = 0
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      refreshCalls += 1
+      throw new TypeError("Network request failed")
+    }
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  await assert.rejects(
+    auth.getSession(),
+    error => error instanceof auth.AuthError
+      && error.status === 0
+      && error.message !== auth.SESSION_EXPIRED_MESSAGE,
+  )
+
+  assert.equal(refreshCalls, 1)
+  const saved = await session.loadSession()
+  assert.equal(saved.refreshToken, "refresh-1")
+  assert.equal(saved.user.id, "user-1")
+  assert.notEqual(storage.__raw(SESSION_KEY), null)
+})
+
+test("restoreSession keeps a cached session through a transient refresh failure and recovers later", async () => {
+  const user = { id: "user-1", email: "user@example.com", name: "User", avatarUrl: null }
+  const oldToken = accessToken()
+  const newToken = accessToken()
+  await session.saveSession({
+    accessToken: oldToken,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() - 1_000,
+    user,
+  })
+
+  let refreshCalls = 0
+  let online = false
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      refreshCalls += 1
+      if (!online) throw new TypeError("Network request failed")
+      return jsonResponse(200, { accessToken: newToken, refreshToken: "refresh-2" })
+    }
+    if (url.endsWith("/api/auth/me")) {
+      return jsonResponse(200, {
+        user: { id: "user-1", email: "user@example.com", displayName: "User", avatarUrl: null },
+      })
+    }
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  const offline = await auth.restoreSession()
+
+  assert.equal(offline.user.email, "user@example.com")
+  assert.equal((await session.loadSession()).refreshToken, "refresh-1")
+  assert.notEqual(storage.__raw(SESSION_KEY), null)
+
+  online = true
+  const restored = await auth.restoreSession()
+
+  assert.equal(restored.user.email, "user@example.com")
+  assert.equal(restored.accessToken, newToken)
+  assert.equal(restored.refreshToken, "refresh-2")
+  assert.equal(refreshCalls, 2)
+  assert.equal((await session.loadSession()).refreshToken, "refresh-2")
+})
+
+test("restoreSession preserves the session when the post-401 refresh is transiently unavailable", async () => {
+  const user = { id: "user-1", email: "user@example.com", name: "User", avatarUrl: null }
+  await session.saveSession({
+    accessToken: accessToken(),
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() + 600_000,
+    user,
+  })
+
+  let refreshCalls = 0
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/me")) return jsonResponse(401, { error: "Authentication required" })
+    if (url.endsWith("/api/auth/refresh")) {
+      refreshCalls += 1
+      return jsonResponse(503, { error: "Authentication service unavailable" })
+    }
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  const restored = await auth.restoreSession()
+
+  assert.equal(restored.user.email, "user@example.com")
+  assert.equal(refreshCalls, 1)
+  assert.equal((await session.loadSession()).refreshToken, "refresh-1")
+  assert.notEqual(storage.__raw(SESSION_KEY), null)
+})
+
+test("restoreSession clears an expired session when the refresh is terminally rejected", async () => {
+  await session.saveSession({
+    accessToken: accessToken(),
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() - 1_000,
+    user: { id: "user-1" },
+  })
+
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      return jsonResponse(401, { error: "Invalid refresh token" })
+    }
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  assert.equal(await auth.restoreSession(), null)
+  assert.equal(await session.loadSession(), null)
+  assert.equal(storage.__raw(SESSION_KEY), null)
+})
+
 test("a refresh that resolves after sign-out is discarded", async () => {
   const oldToken = accessToken()
   const newToken = accessToken()
@@ -408,6 +659,84 @@ test("a session without a refresh token is cleared instead of looping", async ()
 
   await assert.rejects(api.apiGet("/api/devices/dev-1/reading"), /session expired/i)
   assert.equal(refreshCalls, 0)
+  assert.equal(storage.__raw(SESSION_KEY), null)
+})
+
+test("a malformed 200 refresh response is rejected with a non-terminal 502 and preserves the session", async () => {
+  const access = accessToken()
+  await session.saveSession({
+    accessToken: access,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() - 1_000,
+    user: { id: "user-1" },
+  })
+
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) return jsonResponse(200, {})
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  await assert.rejects(
+    auth.getSession(),
+    error => error instanceof auth.AuthError
+      && error.status === 502
+      && error.message.length > 0,
+  )
+
+  const saved = await session.loadSession()
+  assert.equal(saved.accessToken, access)
+  assert.equal(saved.refreshToken, "refresh-1")
+  assert.equal(saved.user.id, "user-1")
+  assert.equal(JSON.parse(storage.__raw(SESSION_KEY)).accessToken, access)
+})
+
+test("a non-JSON 200 refresh response rejects with AuthError instead of TypeError and preserves the session", async () => {
+  const access = accessToken()
+  await session.saveSession({
+    accessToken: access,
+    refreshToken: "refresh-1",
+    expiresAt: Date.now() - 1_000,
+    user: { id: "user-1" },
+  })
+
+  globalThis.fetch = async url => {
+    if (url.endsWith("/api/auth/refresh")) {
+      return { ok: true, status: 200, text: async () => "<!doctype html>" }
+    }
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  await assert.rejects(
+    auth.getSession(),
+    error => error instanceof auth.AuthError
+      && error.status === 502
+      && !(error instanceof TypeError),
+  )
+
+  const saved = await session.loadSession()
+  assert.equal(saved.accessToken, access)
+  assert.equal(saved.refreshToken, "refresh-1")
+  assert.equal(saved.user.id, "user-1")
+  assert.equal(JSON.parse(storage.__raw(SESSION_KEY)).accessToken, access)
+})
+
+test("a malformed 200 sign-in response does not save a session", async () => {
+  const urls = []
+  globalThis.fetch = async url => {
+    urls.push(url)
+    if (url.endsWith("/api/auth/signin")) return jsonResponse(200, {})
+    throw new Error(`unexpected fetch ${url}`)
+  }
+
+  await assert.rejects(
+    auth.signIn("user@example.com", "password"),
+    error => error instanceof auth.AuthError
+      && error.status === 502
+      && !(error instanceof TypeError),
+  )
+
+  assert.deepEqual(urls, ["https://api.test/api/auth/signin"])
+  assert.equal(await session.loadSession(), null)
   assert.equal(storage.__raw(SESSION_KEY), null)
 })
 

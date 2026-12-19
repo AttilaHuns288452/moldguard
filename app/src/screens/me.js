@@ -10,34 +10,34 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icon, Label, ink } from '../components/dashboard/ui';
 import { sharedStyles } from '../components/dashboard/sharedStyles';
 import { QuietHours } from './notificationSettings';
+import { PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import MeConnection from './meConnection';
 import LegalDocument from './legalDocument';
 import { changePassword } from '../lib/auth';
+import { useAnnounce } from '../lib/a11y';
 
 const product = require('../../assets/moldguard/device.png');
 const slate = '#526A82';
 const titles = {
-  overview: 'Me', profile: 'Profile details', name: 'Name', password: 'Change Password', reset: 'Forgot Password',
+  overview: 'Me', profile: 'Profile details', name: 'Name', password: 'Change Password', reset: 'Password Help',
   notifications: 'Notification Settings', system: 'System Notifications', quiet: 'Do Not Disturb',
   about: 'About', faq: 'Support & User Guide', licenses: 'Licenses',
-  privacySettings: 'Privacy Settings', delete: 'Delete Account', request: 'Request Received', support: 'Contact support',
+  privacySettings: 'Privacy Settings', delete: 'Account Deletion', support: 'Contact support',
 };
 const parent = {
   profile: 'overview', name: 'profile', password: 'profile', reset: 'password', notifications: 'overview',
   system: 'notifications', quiet: 'notifications', about: 'overview', faq: 'overview',
   terms: 'about', privacy: 'about', licenses: 'about', privacySettings: 'about',
-  delete: 'privacySettings', request: 'overview', support: 'faq',
+  delete: 'privacySettings', support: 'faq',
 };
 const faq = [
   ['What is MoldGuard?', 'MoldGuard shows room moisture readings and helps you manage connected pods.'],
   ['How does MoldGuard detect mold risk?', 'It estimates risk using temperature, humidity, and the conditions that favor condensation.'],
   ['How do I pair a new device?', 'Use the + button in My Devices. Connection Mode lets you choose a nearby pod in the Bluetooth preview.'],
   ['What are Auto Protection and Safety Timers?', 'Auto Protection uses your selected thresholds. The safety timer adds a cooldown after continuous operation.'],
-  ['Can I monitor multiple rooms?', 'Use online mode to view your pods together. Each pod can have its own room label.'],
-  ['How do I delete my account or logs?', 'Open About application, then Privacy Settings to see the account and log controls.'],
+  ['Can I monitor multiple rooms?', 'Use online mode to view your pods together. Room labels are assigned during pairing in this preview; custom room editing is not available.'],
+  ['How do I delete my account or logs?', 'Privacy Settings shows preview-only log controls. Account deletion is not available in this preview.'],
 ];
-const reasons = ['I’m not using the app.', 'I found another alternative.', 'The app contains too many ads.',
-  'The app didn’t have the features I needed.', 'I’m not satisfied with the content.', 'The app was difficult to navigate.', 'Other.'];
 const blankPasswords = { current: '', next: '', confirm: '' };
 
 function Copy({ color, ...props }) {
@@ -99,43 +99,38 @@ function Confirmation({ type, onClose, onAccept }) {
   const styles = useThemeStyles(baseStyles);
   const reduceMotion = useReducedMotion();
   const logout = type === 'logout';
-  const remove = type === 'delete';
   return <Modal transparent animationType={reduceMotion ? 'none' : 'fade'} statusBarTranslucent onRequestClose={onClose}>
     <View style={styles.dialogBackdrop}>
       <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close confirmation" />
       <View style={styles.dialog} accessibilityViewIsModal>
         <Icon name={logout ? 'Logout' : 'Risk'} size={44} />
-        <Label size={17} weight={700}>{logout ? 'Log Out' : remove ? 'Delete Account' : 'Clear Sensor & Relay Logs'}</Label>
-        <Label size={13} style={styles.center}>{logout ? 'Are you sure you want to log out?' :
-          remove ? 'Continue with the demo account deletion request?' : 'Clear the sensor and relay log history in this preview?'}</Label>
+        <Label size={17} weight={700}>{logout ? 'Log Out' : 'Clear Sensor & Relay Logs'}</Label>
+        <Label size={13} style={styles.center}>{logout ? 'Are you sure you want to log out?' : 'Clear the sensor and relay log history in this preview?'}</Label>
         <View style={styles.dialogActions}>
-          <View style={styles.fill}><Action secondary={!remove} danger={remove} title={remove ? 'No, Keep It' : 'Cancel'} onPress={onClose} /></View>
-          <View style={styles.fill}><Action secondary={remove} title={remove ? 'Yes, Delete It' : logout ? 'Yes' : 'Clear'} onPress={onAccept} /></View>
+          <View style={styles.fill}><Action secondary title="Cancel" onPress={onClose} /></View>
+          <View style={styles.fill}><Action title={logout ? 'Yes' : 'Clear'} onPress={onAccept} /></View>
         </View>
       </View>
     </View>
   </Modal>;
 }
 
-export default function Me({ profile, onProfileChange, avatar, devices, preferences, onPreferencesChange, onSignOut, connectionRequest, onConnectionRequestHandled, footer }) {
+export default function Me({ profile, onProfileChange, avatar, devices, preferences, onPreferencesChange, onSignOut, supportDraft, onSupportDraftChange, footer }) {
   const styles = useThemeStyles(baseStyles);
   const [page, setPage] = useState('overview');
   const [choosingPhoto, setChoosingPhoto] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [sheet, setSheet] = useState(null);
-  useEffect(() => {
-    if (!connectionRequest) return;
-    setSheet('connection');
-    onConnectionRequestHandled();
-  }, [connectionRequest, onConnectionRequestHandled]);
   const [name, setName] = useState('');
   const [passwords, setPasswords] = useState(blankPasswords);
   const [savingPassword, setSavingPassword] = useState(false);
   const [feedback, setFeedback] = useState('');
+  useAnnounce(feedback);
   const [search, setSearch] = useState('');
   const [expanded, setExpanded] = useState(null);
-  const [checked, setChecked] = useState([]);
-  const [message, setMessage] = useState('');
+  const [localMessage, setLocalMessage] = useState('');
+  const message = supportDraft === undefined ? localMessage : supportDraft;
+  const setMessage = supportDraft === undefined ? setLocalMessage : onSupportDraftChange;
   const nameFieldRef = useRef(null);
   const currentPasswordRef = useRef(null);
   const nextPasswordRef = useRef(null);
@@ -289,11 +284,16 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
             {form && <View style={styles.feedbackSlot} accessibilityLiveRegion="polite">
               {!!feedback && <Copy size={12}>{feedback}</Copy>}
             </View>}
+            {page === 'password' && <Copy size={11} color={slate}>
+              Google-created accounts may not have a local password to change. Sign out and use Forgot Password? on the sign-in screen to set or reset one.
+            </Copy>}
             {page === 'reset' && <>
-              <Copy size={12}>Preview a password reset for {profile.email}.</Copy>
-              <Action title="Request reset" onPress={() => setFeedback('Password reset preview complete.')} />
+              <Copy size={12}>Password reset isn’t available while you’re signed in.</Copy>
+              <Copy size={12}>Sign out, then choose Forgot Password? on the sign-in screen. We’ll email a six-digit code so you can choose a new password.</Copy>
+              <Copy size={11} color={slate}>Google-created accounts may not have a local password yet; the same sign-in reset flow can set one.</Copy>
             </>}
             {page === 'notifications' && <>
+              <PreviewNotice>Preview only — preferences are saved on this phone. Push delivery and sound are not connected.</PreviewNotice>
               <Copy size={11} weight={700} color={slate} style={styles.section}>System Notifications</Copy>
               <Group><Row title="System" subtitle="Official messages, device sharing, new devices" onPress={() => open('system')} /></Group>
               <Copy size={11} weight={700} color={slate} style={styles.section}>Device Notifications</Copy>
@@ -305,6 +305,7 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
               <Group key={key}><Row title={title} toggle={preferences.system?.[key] ?? false}
                 onToggle={value => onPreferencesChange(current => ({ ...current, system: { ...current.system, [key]: value } }))} /></Group>)}
             {page === 'quiet' && <>
+              <PreviewNotice>Preview only — preferences are saved on this phone. Push delivery and sound are not connected.</PreviewNotice>
               <Group><Row title="Do Not Disturb" subtitle={preferences.quiet.enabled ? 'Scheduled quiet hours' : 'None'}
                 toggle={preferences.quiet.enabled} onToggle={enabled => onPreferencesChange(current => ({
                   ...current, quiet: { ...current.quiet, enabled, days: current.quiet.days.length ? current.quiet.days : [0, 1, 2, 3, 4, 5, 6] },
@@ -334,7 +335,7 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
             </>}
             {page === 'support' && <>
               <Field label="Your message" value={message} onChange={setMessage} multiline />
-              <Action title="Save draft" onPress={() => { if (message.trim()) setFeedback('Support draft saved for this session.'); }} />
+              <Action title="Save draft" onPress={() => { setFeedback(message.trim() ? 'Support draft saved for this session.' : 'Write a message before saving a draft.'); }} />
             </>}
             {page === 'licenses' && <Copy size={12}>Third-party app components include React Native, Expo, and the Poppins font family.</Copy>}
             {page === 'privacySettings' && <>
@@ -346,17 +347,9 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
               <Copy size={11}>This prototype uses sample readings.</Copy>
             </>}
             {page === 'delete' && <>
-              <Copy size={16} weight={700}>Are you sure you want to delete your account?</Copy>
-              <Copy size={12}>Account deletion would remove your profile and activity history. You can preview the confirmation and feedback steps here.</Copy>
-            </>}
-            {page === 'request' && <>
-              <Copy size={12}>Your demo deletion request was received.</Copy>
-              <Copy size={16} weight={700}>Why did you decide to leave this app?</Copy>
-              <Copy size={11}>Give optional feedback to help us improve.</Copy>
-              {reasons.map(reason => <Pressable key={reason} accessibilityRole="checkbox" accessibilityState={{ checked: checked.includes(reason) }}
-                style={styles.reason} onPress={() => setChecked(current => current.includes(reason) ? current.filter(item => item !== reason) : [...current, reason])}>
-                <Copy size={17}>{checked.includes(reason) ? '☑' : '☐'}</Copy><Copy size={11} style={styles.fill}>{reason}</Copy>
-              </Pressable>)}
+              <Copy size={16} weight={700}>Account deletion isn’t available in this preview.</Copy>
+              <Copy size={12}>No request was sent and your account and saved app data stay on this device.</Copy>
+              <Copy size={12}>If you need account help, contact support.</Copy>
             </>}
             {!!feedback && !form && <Copy size={12} accessibilityLiveRegion="polite">{feedback}</Copy>}
           </ScrollView>
@@ -365,10 +358,10 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
             {page === 'password' && <Pressable accessibilityRole="button" onPress={() => { setPasswords(blankPasswords); open('reset'); }}>
               <Copy size={12} color={slate} style={styles.link}>Forgot Password?</Copy>
             </Pressable>}
+            {page === 'reset' && <Action title="Sign Out" onPress={() => setSheet('logout')} />}
             {page === 'faq' && <><Copy size={12} weight={700} style={styles.center}>Still stuck?</Copy><Action title="Send a message" onPress={() => open('support')} /></>}
             {page === 'privacySettings' && <Action secondary title="Delete Account" onPress={() => open('delete')} />}
-            {page === 'delete' && <><Action danger title="Delete Account" onPress={() => setSheet('delete')} /><Action secondary title="Go Back" onPress={back} /></>}
-            {page === 'request' && <Action title="Done" onPress={onSignOut} />}
+            {page === 'delete' && <Action secondary title="Go Back" onPress={back} />}
           </View>
         </KeyboardAvoidingView>
         {isOverview && footer}
@@ -381,10 +374,9 @@ export default function Me({ profile, onProfileChange, avatar, devices, preferen
       {sheet === 'quiet' && <QuietHours schedule={preferences.quiet} onClose={() => setSheet(null)}
         onSave={quiet => { updatePreference('quiet', quiet); setSheet(null); }} />}
       {guideOpen && <FirstPodGuide onClose={() => setGuideOpen(false)} />}
-      {['logout', 'delete', 'logs'].includes(sheet) && <Confirmation type={sheet} onClose={() => setSheet(null)} onAccept={() => {
+      {['logout', 'logs'].includes(sheet) && <Confirmation type={sheet} onClose={() => setSheet(null)} onAccept={() => {
         setSheet(null);
         if (sheet === 'logout') onSignOut();
-        else if (sheet === 'delete') { setChecked([]); open('request'); }
         else setFeedback('No locally recorded sensor or relay logs in this preview.');
       }} />}
     </LinearGradient>;

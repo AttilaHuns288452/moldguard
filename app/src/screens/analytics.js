@@ -1,4 +1,4 @@
-import { AnalyticsPeriod, EnergyOverview, PodReport } from '../components/dashboard/dailyAnalytics';
+import { AnalyticsPeriod, EnergyOverview, PodReport, PreviewNotice } from '../components/dashboard/dailyAnalytics';
 import { useTheme, useSurface, TextInput, useThemeStyles, LinearGradient, StatusBar } from '../components/dashboard/theme';
 import React, { useEffect, useState } from 'react';
 import { BackHandler, Image, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,9 +7,10 @@ import SwipeableSheet from '../components/dashboard/swipeableSheet';
 import { Icon, Label, ink } from '../components/dashboard/ui';
 import { sharedStyles as baseSharedStyles } from '../components/dashboard/sharedStyles';
 import { STALE_AFTER_MS } from '../hooks/useSensorFeed';
+import { readingAttention } from '../lib/sensors';
 
 const podImage = require('../../assets/moldguard/device.png');
-const slate = '#61778F';
+const slate = '#526A82';
 const zones = [
   { label: 'Safe', track: '#307807', text: '#287500', tint: '#ECF8ED' },
   { label: 'Moderate', track: '#FCC641', text: '#8E5800', tint: '#FFF3CB' },
@@ -197,21 +198,35 @@ function MoldGrade({ report }) {
 export function AnalyticsReport({ device, onClose, controls }) {
   const styles = useThemeStyles(baseStyles);
   const sharedStyles = useThemeStyles(baseSharedStyles);
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 15000);
+    return () => clearInterval(timer);
+  }, []);
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => { onClose(); return true; });
     return () => subscription.remove();
   }, [onClose]);
+  const attention = readingAttention(device, now, STALE_AFTER_MS);
+  const freshnessNotice = attention?.reason === 'waiting'
+    ? 'Waiting for first readings. Charts update after this pod reports.'
+    : attention?.reason === 'missing'
+      ? 'No readings yet. Charts will appear after this pod reports.'
+      : attention ? 'The last reading is out of date. Treat these values as historical.' : null;
   return <LinearGradient colors={['#C3D6E3', '#FFFFFF']} locations={[0, 0.67]} style={sharedStyles.screen}>
     <StatusBar barStyle="dark-content" />
     <SafeAreaView style={sharedStyles.screen}>
-      <ScrollView contentContainerStyle={styles.reportContent}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Back to Analytics and History" onPress={onClose} style={styles.reportBack}>
+      <View style={styles.reportToolbar}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back to Analytics and History" hitSlop={8} onPress={onClose} style={styles.reportBack}>
           <Icon name="Back" size={20} />
         </Pressable>
+      </View>
+      <ScrollView contentContainerStyle={styles.reportContent}>
         <View style={styles.reportHeading}>
           <Label size={22} weight={700} accessibilityRole="header" style={sharedStyles.centerText}>{device.name}</Label>
           <Label size={14} weight={400}>{device.room}</Label>
         </View>
+        {freshnessNotice && <PreviewNotice>{freshnessNotice}</PreviewNotice>}
         <AnalyticsPeriod {...controls} />
         <PodReport device={device} {...controls} renderGrade={report => <MoldGrade report={report} />} />
       </ScrollView>
@@ -227,7 +242,7 @@ const baseStyles = StyleSheet.create({
   search: { minHeight: 40, marginBottom: 10, borderRadius: 10, paddingHorizontal: 10, backgroundColor: '#FFF', color: ink },
   banner: { flexDirection: 'row', alignItems: 'flex-start', gap: 9, padding: 10, paddingVertical: 15, borderRadius: 11, backgroundColor: '#F2F7FA' },
   rainIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E5F1FA' },
-  tipsButton: { alignSelf: 'flex-start', borderRadius: 5, backgroundColor: '#C3D8E6', paddingHorizontal: 13, paddingVertical: 4, marginTop: 10 },
+  tipsButton: { alignSelf: 'flex-start', minHeight: 44, borderRadius: 5, backgroundColor: '#C3D8E6', paddingHorizontal: 13, justifyContent: 'center', alignItems: 'center', marginTop: 10 },
   deviceCount: { marginLeft: 5, marginTop: 17, marginBottom: 7 },
   deviceList: { gap: 13 },
   deviceCard: { minHeight: 88, borderRadius: 18, backgroundColor: '#FFF', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 12, gap: 12 },
@@ -240,8 +255,9 @@ const baseStyles = StyleSheet.create({
   cardArrow: { alignSelf: 'flex-end', marginBottom: 5 },
   riskDot: { width: 9, height: 9, borderRadius: 5 },
   shadow: { shadowColor: '#587386', shadowOpacity: 0.16, shadowRadius: 4, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  reportToolbar: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center' },
   reportContent: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 18, paddingBottom: 26, gap: 13 },
-  reportBack: { width: 37, height: 43, justifyContent: 'center', alignItems: 'center' },
+  reportBack: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
   reportHeading: { alignItems: 'center', marginTop: 2, marginBottom: 16 },
   gradeCard: { borderRadius: 21, padding: 16, backgroundColor: '#ECF3F7' },
   gradeHeading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
@@ -266,5 +282,5 @@ const baseStyles = StyleSheet.create({
   tipDivider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#C9D6E2' },
   tipDescription: { marginTop: 4, lineHeight: 16 },
   checkButton: { minHeight: 46, borderRadius: 13, justifyContent: 'center', alignItems: 'center', backgroundColor: ink },
-  gotIt: { minHeight: 34, justifyContent: 'center', alignItems: 'center' },
+  gotIt: { minHeight: 44, justifyContent: 'center', alignItems: 'center' },
 });

@@ -13,6 +13,11 @@ export function createApp(
 ) {
   const app = express()
 
+  // Express defaults to false; only opt in when TRUST_PROXY is configured.
+  if (env.TRUST_PROXY !== undefined) {
+    app.set("trust proxy", env.TRUST_PROXY)
+  }
+
   app.disable("x-powered-by")
   app.use(helmet())
   app.use(cors({

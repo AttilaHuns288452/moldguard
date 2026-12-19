@@ -1,0 +1,67 @@
+# MoldGuard Mobile QoL Task Board
+
+Branch: `feat/mobile-qol` from `9238bff`.
+
+Commit state: local checkpoint commit on `feat/mobile-qol`; not pushed. PR #1 still tracks `fork/feat/app-auth-integration` at `9238bff`.
+
+## Baseline evidence
+
+- Server `npm test`: 117 tests passed.
+- App `npm test`: 26 tests passed.
+- App `npm run typecheck`: passed.
+- App `npm run lint`: 0 errors, 26 warnings.
+- App `npx expo-doctor`: 19/20 checks, package-version drift was the open failure.
+- No local API server was listening on port 3001.
+- Native runtime/device testing was not available in this environment.
+
+## Backlog outcomes
+
+| ID | Priority | Area | Outcome and evidence |
+| --- | --- | --- | --- |
+| MG-QoL-01 | P1 | Auth/session | `app/src/lib/auth.js` treats only 401/403 as terminal; network status 0 and 5xx preserve the stored refreshable session. |
+| MG-QoL-02 | P2 | Settings/device state | `deviceModeLabel`, `signalLabel`, and `signalBars` use safe fallbacks; DeviceDetails handles missing signal values. |
+| MG-QoL-03 | P2 | Device readiness | DeviceDetails and SensorDetails clear the waiting deadline with timer cleanup; timeout delay is clamped to the 32-bit maximum. |
+| MG-QoL-04 | P2 | Legacy device data | Old `jessica` and `nads` IDs migrate to `demo-pod-living` and `demo-pod-bedroom` without weakening the server allowlist. |
+| MG-QoL-05 | P2 | Account recovery/deletion | Fake password-reset and account-deletion success states removed; honest unavailable copy added. |
+| MG-QoL-06 | P2 | Reverse proxy | Validated opt-in `TRUST_PROXY` parser added; default Express behavior unchanged. |
+| MG-QoL-07 | P3 | OTP input | Deferred. The 1x1 hidden input avoids the duplicate visible OTP text defect; resizing it is intentionally not done. |
+| MG-QoL-08 | P3 | Release hygiene | Expo, React Native, and related ranges updated; Expo Doctor 20/20 and `npm ls --depth=0` exit 0. Lockfile overrides preserved, including `source-map` 0.5.7. |
+| MG-QoL-09 | P1 | Auth response validation | `requireTokens()` rejects malformed 2xx token responses with a non-terminal status-502 `AuthError` before persistence. Three regression tests cover malformed refresh, non-JSON refresh, and malformed sign-in. |
+| MG-UX-01 | P1 | Navigation and tab state | Verified-screen back is a no-op; `reset-new` has a visible back arrow and returns to `reset`; Pairing ignores back while busy and trims the location/confirmed stack so Back from Found it lands on pod selection; Bluetooth Add opens Pairing; Home and Devices use separate persisted-session filters; dead `connectionRequest` plumbing removed. |
+| MG-UX-02 | P1 | Interaction and data loss | Alert Settings rejects invalid thresholds with a visible error, keeps the sheet open, and pins error, footnote, and Cancel in a footer visible at 390x844 and 320x568; SwipeableSheet has a 44dp tap-to-dismiss handle, reduced-motion handling, and reset after false dismissal; support draft survives tab switches via lifted MainTabs state; Pairing clears errors on edit, supports keyboard submit, and clears stale errors. |
+| MG-UX-03 | P2 | Accessibility, contrast, layout | Touch targets raised to 44dp across pairing, notifications, analytics, SensorDetails, weather, device list, and shared sheets; pairing, notifications, analytics, device-card, DeviceSettings, and dark PreviewNotice contrast values corrected; 5px DeviceCard text removed and metric titles raised to 10px; risk gauge palette maps Low/Medium/High/Risk; reduced motion honored in sheets, weather, and the power slider; SensorDetails adds bottom safe-area inset; ARIA checked/pressed aliases added for radio, checkbox, and filter controls; Time Zone exposes a checked radio; `useAnnounce` announces validation feedback on iOS. |
+| MG-UX-04 | P2 | Data honesty and copy | Notifications suppresses stale Medium-risk alerts and shows a filter-specific empty state for Updates; Analytics report shows waiting, missing, stale, and offline freshness notices; Me Location shows the real room with a pairing note; FAQ, Privacy Policy deletion, Me preview notices, and saved quiet-hours times are consistent with preview limits. |
+| MG-UX-05 | P2 | Final visual geometry | DeviceCard measures its width and scales/anchors the pod image so the title stays clear at 320px and 390px; Alert Settings has bounded height with a fixed footer so error and Cancel are never below the fold. |
+
+## Review record
+
+- Independent DeepSeek QA review of the auth/core diff returned `NO_BLOCKERS`, with one MUST FIX: malformed 2xx token responses could overwrite a stored session. Fixed by OpenCode Go in MG-QoL-09 with three tests. Subsequent UI batches were self-reviewed and verified by the app/server gates, the 68-check Playwright probe, geometry diagnostics, and screenshot inspection; they were not reviewed by a second independent agent.
+- xKCode is blocked by the environment: three headless plan attempts timed out with `could not load the xKiro model list (invalid)`. The DeepSeek QA reviewer is the independent fallback.
+- Three read-only DeepSeek UX lanes completed: navigation/interaction, forms/feedback/error recovery, and accessibility/ergonomics/visual consistency. Findings were re-anchored against the tree before implementation.
+- Visual pass: 19 screenshots captured from the final export. Vision-inspected screens: Home at 390 and 320, SensorDetails for the High-risk pod, Alert Settings error state, Analytics report, Notifications at 320, Weather at 320, and Pairing Found it at 320. The probe's `06-device-details-high-390.png` is actually the High-risk SensorDetails view opened from Devices; DeviceDetails' High-risk gauge mapping is source-verified, not screenshot-captured. The SensorDetails gauge is visually confirmed warm amber, not teal.
+
+## Verification
+
+- App: `npm test` 42 pass (31 auth-lib), `npm run typecheck` pass, `npm run lint` 0 errors / 24 pre-existing warnings, `git diff --check` clean.
+- Server: 125 pass across four suites (91 auth, 10 sensor, 18 security, 6 seed). No server source changed after this run.
+- Expo Doctor: 20/20. `npm ls --depth=0`: exit 0.
+- Web export: `/home/attila/.hermes/cache/scratch/moldguard-qol-web-final5-1797656282`.
+- Headless Playwright probe: 68 checks, 0 failures on that export. Covers Home, devices, filters, SensorDetails, DeviceSettings, Alert Settings, Analytics report, pairing at 320, Bluetooth Add, Me support/notifications/Connection sheet, weather at 390 and 320, stale/waiting states, 320px tab overflow, and dark-mode PreviewNotice contrast.
+- Alert Settings geometry diagnostic: PASS at 390x844 (Cancel bottom 832, error bottom 746) and 320x568 (Cancel bottom 556, error bottom 470).
+- Home title/image geometry diagnostic: PASS at 320 (title right 170, image left 177, image right 300, card right 301) and 390 (title right 170, image left 216, image right 370, card right 371).
+- Screenshots: `/home/attila/.hermes/cache/scratch/moldguard-visual-final5-20261219/` (19 PNGs) plus `/home/attila/.hermes/cache/scratch/alert-diag-390x844.png`, `alert-diag-320x568.png`, `home320-diag.png`, and `home390-diag.png`.
+- Validation scripts: `/home/attila/.hermes/cache/scratch/moldguard_visual_probe_final.js`, `alert_diag.js`, and `home320_diag.js`. These are scratch-only diagnostics, not committed tests.
+
+## Remaining limitations and deferred work
+
+- Native Android/iOS runtime was not exercised: `adb devices` is empty. All rendered checks are headless Chromium against the web export; TalkBack/VoiceOver traversal, native hit-slop clipping, native sheet geometry, iOS bottom inset, and dynamic type remain code-evidence only.
+- xKCode independent review could not be completed because of the provider model-list failure. The DeepSeek reviewer and automated gates are the available review evidence.
+- Analytics search open/query state is still lost when opening a device report and returning (P3).
+- Visual normalization of screen title sizes, header icon sizes, and primary CTA heights/radii was not applied; section 12 of the UX audit remains P3 backlog.
+- Me and standalone NotificationSettings still present overlapping notification surfaces; MeConnection backdrop dismissal and nested back are not fully symmetrical; MainTabs hardware back on non-Home tabs exits the app rather than returning Home (possibly intentional). These remain P3 or product-decision items.
+- Compact device cards and some sensor-detail captions still use 8px secondary labels; they were not raised in this pass.
+- `restoreSession` returning `null` on a transient refresh failure with no cached user preserves the refreshable session on disk but shows sign-in. A legacy short or malformed stored refresh token can receive a server 400 and remain non-terminal; server-issued tokens are 32-512 characters.
+- Support draft survives tab switches only, not an app reload or sign-out, and is intentionally not persisted to storage.
+- `useAnnounce` iOS announcements are code-only and were not exercised on an iOS device.
+- Existing APK artifacts predate this pass and are stale.
+- No push or merge was performed. The next decision is whether to push `feat/mobile-qol` as a new fork branch, or fast-forward `fork/feat/app-auth-integration` so PR #1 picks up this commit without force.
