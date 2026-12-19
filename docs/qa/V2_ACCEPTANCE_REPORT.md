@@ -9,7 +9,7 @@ Date: 2026-12-19. Branch: `feat/mobile-qol`; PR #1. Scope: continue from the nat
 | S-01 reproduced, corrected, passing tests | Complete / Tested | `docs/qa/evidence/s01-rate-limiter-20261219/`; commits `16b16aa`, `81774f1`; 29/29 security, 136/136 full server, real Redis probe 401x5 -> 429; zero `ERR_ERL` in unit and native API logs. |
 | Authentication on device | Partial: Tested for sign-in/session/logout/lockout; Blocked for OTP/Google/recovery | `docs/qa/evidence/moldguard-auth-20261219T1846/`; 91/91 server auth tests pass. |
 | Device settings / QR pairing | Not started | Previous QA covered pairing through location-denied; current run did not exercise settings, QR, cancellation or permission changes. |
-| UX improvements | Review follow-up device-verified | `4cf1c82` was rebuilt as `e235d5dc...` and tested in run `moldguard-fix2-20261219T2023`: off/pending Mold Risk colour muted (pixel counts plus vision) and Alert Settings stage/Cancel/back-commit/invalid paths passed. P3 device settings/QR/location and the full UX campaign are still not started. See `docs/qa/evidence/moldguard-fix2-20261219T2023/`. |
+| UX improvements | Review follow-up device-verified | `4cf1c82` was rebuilt as `e235d5dc...` and tested in run `moldguard-fix2-20261219T2023`: off-state Mold Risk colour muted (pixel counts plus vision; the pending branch was not separately device-exercised) and Alert Settings stage/Cancel/back-commit/invalid paths passed. P3 device settings/QR/location and the full UX campaign are still not started. See `docs/qa/evidence/moldguard-fix2-20261219T2023/`. |
 | CI | Workflow committed and locally proven; hosted run Blocked by GitHub billing | `.github/workflows/ci.yml`; `docs/qa/evidence/ci-20261219/`; run 50475418178 failed with zero steps and billing-lock annotation. Not CI green. |
 | Release readiness | Blocked by missing signing material and production config | Audit below; no release build produced. |
 | Independent review | OpenCode completed; xKCode/Haiku still blocked | OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, reviewed `04d7fb7`/`16b16aa`/`1fd6827` at `19ce61a`: no blockers; 2 SHOULD FIX fixed in `4cf1c82`, 2 OPTIONAL deferred. xKCode/Haiku was unavailable and this is not an xKCode review. Evidence: `docs/qa/evidence/opencode-review-20261219/`. The two fixes are device-verified in `e235d5dc...` (`moldguard-fix2-20261219T2023`). |
@@ -46,7 +46,7 @@ The prior report's visual candidates remain open and unadjudicated: identical ha
 
 ## 6. UX improvements implemented
 
-Review follow-up in `4cf1c82` was rebuilt as `e235d5dc...` (bundle `ffeb23f5...`) and device-verified in `moldguard-fix2-20261219T2023`: the Mold Risk value/icon is muted while a pod is off or pending (Living Room on 1,226 amber px vs off 0 amber/green/red and 495 muted px; Bedroom on control 642 green px; vision confirmed the muted dash), and Alert Settings passed the full state matrix in `alert-settings-result.json`. Typecheck/lint/tests: 0 errors, 24 warnings, 48/48 on Node 24 and 26. The broader P4 UX campaign is still not started.
+Review follow-up in `4cf1c82` was rebuilt as `e235d5dc...` (bundle `ffeb23f5...`) and device-verified in `moldguard-fix2-20261219T2023`: the Mold Risk value/icon is muted when a pod is off (Living Room on 1,226 amber px vs off 0 amber/green/red and 495 muted px; Bedroom on control 642 green px; vision confirmed the muted dash). The pending branch shares the same expression but was not separately device-exercised. Alert Settings passed the full state matrix in `alert-settings-result.json`. Typecheck/lint/tests: 0 errors, 24 warnings, 48/48 on host Node 24 and host Node 26. The broader P4 UX campaign is still not started.
 
 ## 7. Before/after screenshots
 
@@ -77,7 +77,7 @@ OpenCode was not used as the implementer in V2; it was the independent reviewer 
 **Completed review:** OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, from a detached worktree at `19ce61a` covering `04d7fb7`, `16b16aa` and `1fd6827`. Result: **no blocking findings.**
 
 - SHOULD FIX: F-02 had no automated tests. Fixed in `4cf1c82` by extracting `app/src/lib/alertSettingsModel.js` and adding six tests in `app/tests/alert-settings.test.mjs`; it is a pure-model test, not a rendered component test.
-- SHOULD FIX: off-state Mold Risk still used stale `riskColor`; fixed in `4cf1c82` at `deviceCard.js:137` for off and pending states. Not rebuilt or device-recaptured.
+- SHOULD FIX: off-state Mold Risk still used stale `riskColor`; fixed in `4cf1c82` at `deviceCard.js:137` for off and pending states. The off state was rebuilt and device-verified in `e235d5dc...`; the pending branch was not separately device-exercised.
 - OPTIONAL 1: Actions are pinned to mutable major tags. Deferred; no SHA resolution or workflow edit made.
 - OPTIONAL 2: no CI concurrency group. Deferred, for the same reason.
 

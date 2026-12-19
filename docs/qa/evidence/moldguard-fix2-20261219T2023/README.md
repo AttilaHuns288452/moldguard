@@ -12,7 +12,7 @@ Date: 2026-12-19 (Asia/Manila). Device: AVD `Pixel_8_API_34`, serial `emulator-5
 
 Backend: disposable Postgres 16.15 on `127.0.0.1:55432` with `citext`, a local `uuidv7()` shim and `0001_init`; Redis 7 on `127.0.0.1:56379`; API on `127.0.0.1:3001` via `tsx` with scratch env and `DOTENV_CONFIG_PATH=/dev/null`. Seeded synthetic account: `qa.happy@example.com` (`MoldGuard QA`); password was only in the deleted scratch env. Fresh install opened the five-slide intro (Slide 1 through Slide 5, reached with four `Next` presses); I navigated it to Sign In (no intro frames retained in this run), signed in through the real default router, and loaded demo data. `api-server.txt` has 1 line (`Backend successfully started at PORT:  3001`) and zero `ERR_ERL_CREATED_IN_REQUEST_HANDLER`.
 
-## F-01 — off/pending Mold Risk colour (review finding 2)
+## F-01 — off-state Mold Risk colour (review finding 2)
 
 - `03-home-populated.png`: Living Room Pod on. `04-home-power-off.png`: after tapping `Living Room Pod power`; the accessibility label became `Open Living Room Pod details, off, simulated, favorite`, the switch is unchecked, and vision confirmed the Home card shows `Current Mode: Off` with a muted dash and muted warning icon. `05-device-details.png` was captured later, after toggling the pod back on and before opening the alert sheet.
 - Pixel counts within +/-36 per channel (`color-check.json`): Living Room on **1,226 amber** (Medium risk); off **0 amber/green/red** and **495 muted**; Bedroom still-on control **642 green** (Low risk). At capture Living Room was Medium/amber when on and Bedroom was Low/green.
