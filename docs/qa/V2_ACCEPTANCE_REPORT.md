@@ -33,12 +33,12 @@ Open security/product finding **S-02**: five failed sign-ins for an email block 
 ## 3. Authentication coverage
 
 - **Passed on device:** happy sign-in with `qa.happy@example.com`; Home greeting visually confirmed; session persisted across force-stop/relaunch; Me identity; Log Out confirmation; Cancel non-destructive; Yes revoked the DB session and returned to Sign In; relaunch stayed signed out; five wrong attempts advanced `failed_attempts` 1..5 and set `locked_until`; a sixth correct-password attempt stayed on Sign In with the generic message.
-- **Server-covered, not device-exercised:** registration validation and duplicate handling, OTP issue/verify/expiry/resend/rate limits, Google token and account-link logic, password-recovery token flow, session refresh/rotation/replay, authenticate middleware, lockout behavior. See `docs/qa/evidence/s01-rate-limiter-20261219/04-green-full-server-suite.txt`.
+- **Server-covered, not device-exercised:** registration validation and duplicate handling, OTP issue/verify/expiry/resend/rate limits, Google token and account-link logic, password-recovery token flow, session refresh/rotation/replay, and authenticate middleware. See `docs/qa/evidence/s01-rate-limiter-20261219/04-green-full-server-suite.txt`.
 - **Blocked:** sign-up/OTP delivery, Google sign-in and password-recovery completion lacks real provider credentials and a mailbox. **Not tested:** empty/malformed form submit, change password, session-expiry wait, 429-specific copy (the app deliberately shows the same generic message), device settings/QR, rotation, TalkBack, iOS, physical hardware.
 
 ## 4. Device settings and pairing QA
 
-Not started in V2. Earlier native QA covered the pairing wizard through the location-denied path and first-run guide; it did not cover location-allowed pairing, cancellation mid-wizard, duplicate pairing, Me sub-screens, QR scanning, or permission revocation. `app.json` configures no camera permission (the image-picker plugin sets camera/microphone permission false), so QR camera scanning is likely blocked without a configuration change.
+Not started in V2. Earlier native QA covered the pairing wizard through the location-denied path and first-run guide; it did not cover location-allowed pairing, cancellation mid-wizard, duplicate pairing, Me sub-screens, QR scanning, or permission revocation. The source does contain a `Scan QR Code` option in `app/src/screens/pairing.js`: it renders a simulated scanner with bundled sample QR artwork, a `Done` control that advances with the demo code, and a `Can't find the QR code?` help link. There is no `expo-camera` or barcode-scanner dependency, and `app.json` sets camera/microphone permission false, so real camera scanning is not implemented; the QR path was not exercised in V2 and no configuration change was made.
 
 ## 5. UX defects discovered
 
