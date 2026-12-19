@@ -1,0 +1,67 @@
+{
+  "run_id": "opencode-review-20261219",
+  "generated_at": "2026-12-19T20:18:14+08:00",
+  "reviewer": "OpenCode CLI v2.0.29 at /home/attila/.opencode/bin/opencode",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "reviewed_commit": "19ce61ab63d6bb092a8209e13d8eca7330266fc0",
+  "reviewed_commits": [
+    "04d7fb7",
+    "16b16aa",
+    "1fd6827"
+  ],
+  "fix_commit": "4cf1c82a0378b4460b849f2a65947f9cb99d1208",
+  "result": "No blocking findings; 2 SHOULD FIX fixed in 4cf1c82; 2 OPTIONAL deferred",
+  "pinned_manual_report_sha256": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
+  "v2_acceptance_report_sha256": "e3a86e31347737d943339dfb66b322aa70c9846b812233998084e047714e9efe",
+  "indexed_files": 8,
+  "files": [
+    {
+      "name": "README.md",
+      "path": "docs/qa/evidence/opencode-review-20261219/README.md",
+      "bytes": 2650,
+      "sha256": "53f07256b847bd831f428276f10ee80e37685f666bf5263ab5675e84255102d0"
+    },
+    {
+      "name": "gate-host-node26-lint.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-host-node26-lint.txt",
+      "bytes": 17609,
+      "sha256": "7a8e14d2a17d0ab754378168973990f546e411aedfb0ff70124a82d824dd10ad"
+    },
+    {
+      "name": "gate-host-node26-test.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-host-node26-test.txt",
+      "bytes": 4763,
+      "sha256": "fe168cf84486b1df5eda2ee56482b091f8cfdeb394653f5b99acf814d388d937"
+    },
+    {
+      "name": "gate-host-node26-typecheck.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-host-node26-typecheck.txt",
+      "bytes": 52,
+      "sha256": "34e5fa69dec34b192c51992de63ad97b199aa063837d5f118997db417cd629a0"
+    },
+    {
+      "name": "gate-node24-lint.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-node24-lint.txt",
+      "bytes": 17609,
+      "sha256": "7a8e14d2a17d0ab754378168973990f546e411aedfb0ff70124a82d824dd10ad"
+    },
+    {
+      "name": "gate-node24-test.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-node24-test.txt",
+      "bytes": 4186,
+      "sha256": "06fb1aed780807c3286f7a4c72f487786d634729a5b332569440e36dbfa6f8f3"
+    },
+    {
+      "name": "gate-node24-typecheck.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/gate-node24-typecheck.txt",
+      "bytes": 52,
+      "sha256": "34e5fa69dec34b192c51992de63ad97b199aa063837d5f118997db417cd629a0"
+    },
+    {
+      "name": "review-output.txt",
+      "path": "docs/qa/evidence/opencode-review-20261219/review-output.txt",
+      "bytes": 1804,
+      "sha256": "e3c1152329b55bd8cde5c03e18d64badfb4384c33dfd324d239a35cf270e199a"
+    }
+  ]
+}

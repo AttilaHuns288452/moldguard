@@ -9,10 +9,10 @@ Date: 2026-12-19. Branch: `feat/mobile-qol`; PR #1. Scope: continue from the nat
 | S-01 reproduced, corrected, passing tests | Complete / Tested | `docs/qa/evidence/s01-rate-limiter-20261219/`; commits `16b16aa`, `81774f1`; 29/29 security, 136/136 full server, real Redis probe 401x5 -> 429; zero `ERR_ERL` in unit and native API logs. |
 | Authentication on device | Partial: Tested for sign-in/session/logout/lockout; Blocked for OTP/Google/recovery | `docs/qa/evidence/moldguard-auth-20261219T1846/`; 91/91 server auth tests pass. |
 | Device settings / QR pairing | Not started | Previous QA covered pairing through location-denied; current run did not exercise settings, QR, cancellation or permission changes. |
-| UX improvements | Not started | Prior visual candidates remain unadjudicated; no UX code changed in V2. Auth run found one accessibility candidate (below). |
+| UX improvements | Review follow-up only | `4cf1c82`: off/pending Mold Risk colour muted in `deviceCard.js`; Alert Settings validation/staging extracted with six `node:test` cases. Typecheck/lint/unit verified only; QA APK `cacb3726` predates this commit. Full UX campaign and visual before/after not started. |
 | CI | Workflow committed and locally proven; hosted run Blocked by GitHub billing | `.github/workflows/ci.yml`; `docs/qa/evidence/ci-20261219/`; run 50475418178 failed with zero steps and billing-lock annotation. Not CI green. |
 | Release readiness | Blocked by missing signing material and production config | Audit below; no release build produced. |
-| Independent xkCode review | Blocked | xKiro model-list error and 150 s timeout; no independent review completed. |
+| Independent review | OpenCode completed; xKCode/Haiku still blocked | OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, reviewed `04d7fb7`/`16b16aa`/`1fd6827` at `19ce61a`: no blockers; 2 SHOULD FIX fixed in `4cf1c82`, 2 OPTIONAL deferred. xKCode/Haiku was unavailable and this is not an xKCode review. Evidence: `docs/qa/evidence/opencode-review-20261219/`. |
 
 Verdict: **not production-ready**. S-01 and the CI workflow are real, verified progress; native authentication is only partially verified and provider-backed flows remain untested.
 
@@ -42,21 +42,21 @@ Not started in V2. Earlier native QA covered the pairing wizard through the loca
 
 ## 5. UX defects discovered
 
-The prior report's visual candidates remain open and unadjudicated: identical hard-cropped purifier art on multiple pods, `28°C` versus `28°` notation, and a warning icon beside low mold-risk status. V2 additionally observed that the Home greeting was absent from the interactive accessibility snapshot while painted on screen; root cause is unverified (missing label versus snapshot filtering). No UX change was implemented.
+The prior report's visual candidates remain open and unadjudicated: identical hard-cropped purifier art on multiple pods, `28°C` versus `28°` notation, and a warning icon beside low mold-risk status. The earlier "missing greeting" observation came only from `agent-device snapshot -i`, which the tool documents as interactive elements only. A static greeting Text label is filtered out, so this is not established as an accessibility defect; no plain snapshot was taken to test the opposite. No UX campaign was started.
 
 ## 6. UX improvements implemented
 
-None in V2.
+Review follow-up in `4cf1c82`: the Mold Risk value and icon in `deviceCard.js` are muted while a pod is off or readings are pending; Alert Settings threshold validation and diffing moved to `app/src/lib/alertSettingsModel.js` with six `node:test` cases. Both Node 24 and Node 26 pass typecheck, lint (0 errors, 24 warnings) and 48/48 tests. Not rebuilt into the QA APK or recaptured on device; tested APK `cacb3726` predates `4cf1c82`.
 
 ## 7. Before/after screenshots
 
-S-01 device evidence is in `docs/qa/evidence/moldguard-native-20261219T1504/` (fixed Home/Devices/alert frames). V2 auth evidence has 11 frames in `docs/qa/evidence/moldguard-auth-20261219T1846/`, including sign-in, signed-in Home, relaunch persistence, Me, logout confirmation, signed-out state and the lockout rejection. No before/after UX pair was produced because no UX change was implemented.
+S-01 device evidence is in `docs/qa/evidence/moldguard-native-20261219T1504/` (fixed Home/Devices/alert frames). V2 auth evidence has 11 frames in `docs/qa/evidence/moldguard-auth-20261219T1846/`, including sign-in, signed-in Home, relaunch persistence, Me, logout confirmation, signed-out state and the lockout rejection. No device before/after pair exists for the `4cf1c82` review-fix changes; the tested APK `cacb3726` predates them.
 
 ## 8. CI configuration and verification
 
-`.github/workflows/ci.yml` (commit `1fd6827`) defines Node 24 jobs: server installs, generates Prisma, builds, runs 136 tests plus the Redis OTP test with `redis:7-alpine`; app installs, typechecks, lints and runs 42 tests. A tracked `app/expo-types.d.ts` replaces the gitignored generated file, and the app test script uses a quoted glob because Node 24 rejects `node --test tests/`. No untrusted event interpolation is used; env values are non-secret fixtures.
+`.github/workflows/ci.yml` (commit `1fd6827`) defines Node 24 jobs: server installs, generates Prisma, builds, runs 136 tests plus the Redis OTP test with `redis:7-alpine`; app installs, typechecks, lints and runs the app test glob (42 tests at `1fd6827`; 48 after `4cf1c82`). A tracked `app/expo-types.d.ts` replaces the gitignored generated file, and the app test script uses a quoted glob because Node 24 rejects `node --test tests/`. No untrusted event interpolation is used; env values are non-secret fixtures.
 
-Local proof: clean detached worktree at `81774f1` plus CI edits, Node `v24.24.0`, fresh npm caches. Server and app commands all passed; host Node `v26.8.1` app typecheck/tests also passed. Hosted run [50475418178](https://github.com/AttilaHuns288452/moldguard/actions/runs/50475418178) had zero steps in both jobs and the annotation `The job was not started because your account is locked due to a billing issue.` Upstream Actions runs for the SHA were zero and PR #1 shows no checks. The workflow is not green and exists only on the fork branch. Every later fork push creates another billing-locked run.
+Local proof: clean detached worktree at `81774f1` plus CI edits, Node `v24.24.0`, fresh npm caches. Server and app commands all passed; host Node `v26.8.1` app typecheck/tests also passed. That clean-worktree capture ran 42 app tests; after `4cf1c82` the glob collects 48 and both host Node 24 and Node 26 pass typecheck/lint/tests. Hosted run [50475418178](https://github.com/AttilaHuns288452/moldguard/actions/runs/50475418178) had zero steps in both jobs and the annotation `The job was not started because your account is locked due to a billing issue.` Upstream Actions runs for the SHA were zero and PR #1 shows no checks. The workflow is not green and exists only on the fork branch. Every later fork push creates another billing-locked run.
 
 ## 9. Release build configuration
 
@@ -66,13 +66,22 @@ Local proof: clean detached worktree at `81774f1` plus CI edits, Node `v24.24.0`
 
 Blocked by missing production signing material, production API/Google configuration and an intentional release env policy. Required before release: versionCode/versionName strategy, release signing, real API URL validation that refuses localhost placeholders on native release, real Google client IDs/redirect URIs, explicit permissions/network-security review, and a release build test on a production-signed artifact. Do not invent credentials or URLs.
 
-## 11. OpenCode implementation report
+## 11. OpenCode usage (reviewer, not implementer)
 
-OpenCode was not used to implement this V2 delta. `/usr/bin/opencode` is `opencode-rune 2.6.3` (an unrelated GUI tool); the actual OpenCode CLI exists at `/home/attila/.opencode/bin/opencode` v2.0.29. Hermes implemented S-01 and the CI workflow directly, and all changes were verified with tests and device runs. No OpenCode implementation claim is made.
+OpenCode was not used as the implementer in V2; it was the independent reviewer for the S-01, F-01/F-02 and CI changes on `opencode-go/deepseek-v4.1-flash`. `/usr/bin/opencode` is `opencode-rune 2.6.3` (an unrelated GUI tool); the actual CLI is `/home/attila/.opencode/bin/opencode` v2.0.29. Hermes implemented the review follow-up in `4cf1c82`; see section 12.
 
-## 12. xkCode independent review
+## 12. Independent review (OpenCode; xKCode blocked)
 
-Blocked. `/usr/bin/xkcode` is the Electron app and requires a display; the bounded xKiro smoke returned `OK` after `could not load the xKiro model list (invalid)`, and the later 150 s review timed out with model-list warnings. Its configured shim is `deepseek-v4.1-flash`, not Haiku 5.5. No independent review findings exist and none are claimed.
+**xKCode/Haiku was unavailable.** `/usr/bin/xkcode` is the Electron app and needs a display; the xKiro attempt was abandoned and is not used. The user directed the reviewer switch to the OpenCode CLI.
+
+**Completed review:** OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, from a detached worktree at `19ce61a` covering `04d7fb7`, `16b16aa` and `1fd6827`. Result: **no blocking findings.**
+
+- SHOULD FIX: F-02 had no automated tests. Fixed in `4cf1c82` by extracting `app/src/lib/alertSettingsModel.js` and adding six tests in `app/tests/alert-settings.test.mjs`; it is a pure-model test, not a rendered component test.
+- SHOULD FIX: off-state Mold Risk still used stale `riskColor`; fixed in `4cf1c82` at `deviceCard.js:137` for off and pending states. Not rebuilt or device-recaptured.
+- OPTIONAL 1: Actions are pinned to mutable major tags. Deferred; no SHA resolution or workflow edit made.
+- OPTIONAL 2: no CI concurrency group. Deferred, for the same reason.
+
+Raw output: `docs/qa/evidence/opencode-review-20261219/review-output.txt`; metadata and dispositions in that folder's `README.md`. The fixes themselves were not re-reviewed by OpenCode in this pass.
 
 ## 13. Manual regression results
 
@@ -81,11 +90,11 @@ S-01/Home regression evidence remains in `docs/qa/evidence/moldguard-native-2026
 ## 14. Remaining bugs and technical debt
 
 1. S-02 per-email lockout denial-of-service surface (product decision).
-2. Home greeting missing from interactive accessibility tree (observed, root cause unverified).
+2. `4cf1c82` app fixes are not rebuilt into the QA APK or re-captured on device; tested APK `cacb3726` predates them, and the Home-greeting "a11y finding" is withdrawn as a `snapshot -i` filtering artifact.
 3. Fail-closed Redis behavior for sign-in limiter versus fail-open quota consumer (documented trade-off).
 4. No real-provider auth verification on device (OTP/Google/recovery); no signup/password-change/session-expiry device coverage.
 5. Device settings, QR pairing and permission QA not started.
-6. No UX fixes implemented; prior visual defects remain open.
+6. Full UX campaign not started; prior visual candidates remain open. Review follow-up in `4cf1c82` is typecheck/lint/unit verified only.
 7. Hosted CI blocked on GitHub billing; no upstream check on PR #1; no Android APK/release job in CI.
 8. No release signing/config; localhost fallback risk in `app/src/lib/config.js`; QA APK is not shippable.
-9. No independent review.
+9. Two OPTIONAL review items deferred (Actions pinned to mutable major tags; no CI concurrency group); no second OpenCode pass over `4cf1c82`.

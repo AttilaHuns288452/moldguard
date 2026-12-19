@@ -1,0 +1,18 @@
+No blocking findings.
+
+**SHOULD FIX**
+
+1. `app/src/components/dashboard/alertSettings.js:32-40,89` — No automated regression tests cover the F-02 Cancel/commit semantics. The 42 app tests (`app/tests/auth-lib.test.mjs`, `app/tests/sensors.test.mjs`) do not render `AlertSettings`; a future change that commits on blur or Cancel could regress silently while CI stays green. Add tests covering: Cancel discards threshold/buzzer/tank; valid backdrop/back/dismiss commits all three; invalid threshold keeps the sheet open.
+
+2. `app/src/components/dashboard/deviceCard.js:60,137` — Off-state Mold Risk still uses stale `riskColor`. `riskColor` is derived from `device.risk`, and line 137 passes it even when `device.on` is false; `Metric` also colors the Risk icon from it. A pod switched off while previously `High` therefore renders a red dash and risk icon, implying an active risk reading despite the off-state fix. Pass `muted` (or neutral color) when `!device.on`.
+
+**OPTIONAL**
+
+3. `.github/workflows/ci.yml:44-45,72-73` — Actions are pinned to mutable major tags (`actions/checkout@v4`, `actions/setup-node@v4`). Pin full commit SHAs for supply-chain hardening.
+
+4. `.github/workflows/ci.yml:3-6` — Every branch push plus its PR triggers duplicate runs. Add a `concurrency` group with `cancel-in-progress: true` to reduce queue cost and duplicate failures.
+
+**Notes**
+
+- `16b16aa`: No defect found. IP, email, and Google-link limiters are now built at router setup; the IP→email chain, fail-closed store-error behavior, and distinct Redis prefixes are preserved. Tests exercise setup construction, throttling windows, concurrency, shared stores, and store failure.
+- `1fd6827`: CI steps align with the verified Node 24 commands; tracked `expo-types.d.ts` and the quoted test glob are sound.

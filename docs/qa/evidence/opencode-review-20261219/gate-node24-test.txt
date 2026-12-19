@@ -1,0 +1,60 @@
+
+> moldguard-mobile@1.0.0 test
+> node --test "tests/*.test.*"
+
+✔ alert threshold accepts 20, 60 and 80 (0.810785ms)
+✔ alert threshold rejects missing, non-numeric, short and out-of-range values (0.144675ms)
+✔ alert settings changes only contains fields that differ (0.695059ms)
+✔ alert settings defaults are 60, buzzer on and tank on (0.146702ms)
+✔ alert settings changes stays in threshold, buzzer, tank order (0.145252ms)
+✔ invalid alert draft returns null instead of a partial commit (0.070719ms)
+✔ web sign-in stores a cryptographic nonce and state before redirecting (7.750155ms)
+✔ sign-in refuses to redirect when browser storage is unavailable (0.794087ms)
+✔ a redirect with matching state and ID-token nonce is accepted and consumed (0.928946ms)
+✔ a redirect without a stored nonce is rejected (0.991674ms)
+✔ a redirect with mismatched state is rejected (0.663327ms)
+✔ a redirect whose ID token carries the wrong nonce is rejected (0.346117ms)
+✔ a redirect older than the nonce lifetime is rejected (0.25868ms)
+✔ web sessions persist no refresh token in storage (0.328579ms)
+✔ legacy persisted refresh tokens are discarded and scrubbed from storage (0.178433ms)
+✔ clearing the session removes both the memory cache and stored copy (0.164611ms)
+✔ apiGet refreshes once on 401 and retries with the new access token (0.577673ms)
+✔ a failed refresh clears the session and throws an honest auth error (0.27688ms)
+✔ a network failure during refresh preserves the session and surfaces a transient error (0.280107ms)
+✔ a 5xx refresh failure preserves the session and surfaces the server error (0.208104ms)
+✔ a 403 refresh rejection is terminal and clears the session (0.195782ms)
+✔ a refresh can be retried after a transient failure and persists the rotated tokens (0.291978ms)
+✔ getSession keeps an expired session when a refresh is temporarily unreachable (0.226882ms)
+✔ restoreSession keeps a cached session through a transient refresh failure and recovers later (0.356675ms)
+✔ restoreSession preserves the session when the post-401 refresh is transiently unavailable (0.182556ms)
+✔ restoreSession clears an expired session when the refresh is terminally rejected (0.147766ms)
+✔ a refresh that resolves after sign-out is discarded (0.277786ms)
+✔ a normal refresh still persists rotated tokens (0.186126ms)
+✔ a 401 after a successful refresh stops after one retry (0.226183ms)
+✔ concurrent 401s share a single refresh request (19.98199ms)
+✔ a session without a refresh token is cleared instead of looping (0.40777ms)
+✔ a malformed 200 refresh response is rejected with a non-terminal 502 and preserves the session (0.197426ms)
+✔ a non-JSON 200 refresh response rejects with AuthError instead of TypeError and preserves the session (0.197464ms)
+✔ a malformed 200 sign-in response does not save a session (0.187213ms)
+✔ changePassword sends the current and new passwords with the bearer token (0.208ms)
+✔ changePassword surfaces a wrong current password without clearing the session (0.144482ms)
+✔ changePassword fails honestly without a session and makes no request (0.090365ms)
+✔ toPersistedDevice keeps user-owned state and drops volatile readings (1.162036ms)
+✔ demo data appends only missing pods and preserves paired devices (0.477626ms)
+✔ saved legacy device ids migrate to canonical demo pods without mutating input (0.266698ms)
+✔ legacy migration dedupes resulting ids and keeps the first entry (0.165649ms)
+✔ signal bars only accept 1-3 and missing signal values fall back to null (0.15933ms)
+✔ cold-start settings label falls back instead of rendering a blank mode (0.087035ms)
+✔ readiness is pending only until the readingsReadyAt deadline (0.142064ms)
+✔ readingAttention separates waiting, missing, stale and offline feeds (0.634228ms)
+✔ serialized account state is stable while only readings change (0.344532ms)
+✔ feedHealthPatch only calls a pod offline once its reading is stale (0.269819ms)
+✔ a reading never overwrites the local power switch (0.111155ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.818203
