@@ -7,6 +7,7 @@ import { PreviewNotice } from './dailyAnalytics';
 import { sharedStyles as baseSharedStyles } from './sharedStyles';
 import SwipeableSheet from './swipeableSheet';
 import { useAnnounce } from '../../lib/a11y';
+import { alertSettingsChanges, parseAlertThreshold } from '../../lib/alertSettingsModel';
 
 export default function AlertSettings({ settings, onChange, onClose }) {
   const styles = useThemeStyles(baseStyles);
@@ -20,8 +21,7 @@ export default function AlertSettings({ settings, onChange, onClose }) {
   useAnnounce(thresholdError ? 'Enter a number from 20 to 80.' : '');
 
   function saveThreshold() {
-    const value = Number(draft);
-    if (!/^\d{2}$/.test(draft) || !Number.isInteger(value) || value < 20 || value > 80) {
+    if (parseAlertThreshold(draft) === null) {
       setThresholdError(true);
       return false;
     }
@@ -30,11 +30,13 @@ export default function AlertSettings({ settings, onChange, onClose }) {
   }
 
   function close() {
-    if (!saveThreshold()) return false;
-    const value = Number(draft);
-    if (value !== threshold) onChange('threshold', value);
-    if (buzzer !== (settings.buzzer ?? true)) onChange('buzzer', buzzer);
-    if (tank !== (settings.tank ?? true)) onChange('tank', tank);
+    const changes = alertSettingsChanges(settings, { draft, buzzer, tank });
+    if (changes === null) {
+      setThresholdError(true);
+      return false;
+    }
+    setThresholdError(false);
+    for (const [key, value] of changes) onChange(key, value);
     onClose();
     return true;
   }

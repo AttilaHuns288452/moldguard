@@ -134,7 +134,7 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
       <View style={styles.metrics}>
         <Metric title="RH" small value={readingsPending ? '—' : device.on ? (device.humidity != null ? `${device.humidity}%` : '—') : '—'} icon="Drop" />
         <Metric title="Feed" value={connection.label} color={device.on ? connection.color : muted} icon="connection" />
-        <Metric title="Mold Risk" value={readingsPending ? '—' : device.on ? (device.risk ?? '—') : '—'} color={riskColor} icon="Risk" />
+        <Metric title="Mold Risk" value={readingsPending ? '—' : device.on ? (device.risk ?? '—') : '—'} color={device.on && !readingsPending ? riskColor : muted} icon="Risk" />
       </View>
     </View>
     {selection}
