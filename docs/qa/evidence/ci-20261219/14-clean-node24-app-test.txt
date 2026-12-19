@@ -1,0 +1,54 @@
+
+> moldguard-mobile@1.0.0 test
+> node --test "tests/*.test.*"
+
+✔ web sign-in stores a cryptographic nonce and state before redirecting (9.438549ms)
+✔ sign-in refuses to redirect when browser storage is unavailable (1.313759ms)
+✔ a redirect with matching state and ID-token nonce is accepted and consumed (1.401883ms)
+✔ a redirect without a stored nonce is rejected (1.034277ms)
+✔ a redirect with mismatched state is rejected (0.593867ms)
+✔ a redirect whose ID token carries the wrong nonce is rejected (0.506042ms)
+✔ a redirect older than the nonce lifetime is rejected (0.324688ms)
+✔ web sessions persist no refresh token in storage (0.313671ms)
+✔ legacy persisted refresh tokens are discarded and scrubbed from storage (0.184917ms)
+✔ clearing the session removes both the memory cache and stored copy (0.171471ms)
+✔ apiGet refreshes once on 401 and retries with the new access token (0.69113ms)
+✔ a failed refresh clears the session and throws an honest auth error (0.409868ms)
+✔ a network failure during refresh preserves the session and surfaces a transient error (0.549291ms)
+✔ a 5xx refresh failure preserves the session and surfaces the server error (0.253071ms)
+✔ a 403 refresh rejection is terminal and clears the session (0.282989ms)
+✔ a refresh can be retried after a transient failure and persists the rotated tokens (0.424321ms)
+✔ getSession keeps an expired session when a refresh is temporarily unreachable (0.303897ms)
+✔ restoreSession keeps a cached session through a transient refresh failure and recovers later (0.392442ms)
+✔ restoreSession preserves the session when the post-401 refresh is transiently unavailable (0.32963ms)
+✔ restoreSession clears an expired session when the refresh is terminally rejected (0.198305ms)
+✔ a refresh that resolves after sign-out is discarded (0.303616ms)
+✔ a normal refresh still persists rotated tokens (0.653263ms)
+✔ a 401 after a successful refresh stops after one retry (0.339559ms)
+✔ concurrent 401s share a single refresh request (21.313748ms)
+✔ a session without a refresh token is cleared instead of looping (0.914536ms)
+✔ a malformed 200 refresh response is rejected with a non-terminal 502 and preserves the session (0.427424ms)
+✔ a non-JSON 200 refresh response rejects with AuthError instead of TypeError and preserves the session (0.411594ms)
+✔ a malformed 200 sign-in response does not save a session (0.283245ms)
+✔ changePassword sends the current and new passwords with the bearer token (0.310019ms)
+✔ changePassword surfaces a wrong current password without clearing the session (0.27067ms)
+✔ changePassword fails honestly without a session and makes no request (0.191338ms)
+✔ toPersistedDevice keeps user-owned state and drops volatile readings (1.741309ms)
+✔ demo data appends only missing pods and preserves paired devices (1.67787ms)
+✔ saved legacy device ids migrate to canonical demo pods without mutating input (0.402484ms)
+✔ legacy migration dedupes resulting ids and keeps the first entry (0.297634ms)
+✔ signal bars only accept 1-3 and missing signal values fall back to null (0.302481ms)
+✔ cold-start settings label falls back instead of rendering a blank mode (0.103349ms)
+✔ readiness is pending only until the readingsReadyAt deadline (0.477888ms)
+✔ readingAttention separates waiting, missing, stale and offline feeds (1.03553ms)
+✔ serialized account state is stable while only readings change (0.770967ms)
+✔ feedHealthPatch only calls a pod offline once its reading is stale (0.421204ms)
+✔ a reading never overwrites the local power switch (0.172191ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.961825

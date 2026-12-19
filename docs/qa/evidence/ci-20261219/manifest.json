@@ -1,0 +1,120 @@
+{
+  "run_id": "ci-20261219",
+  "scope": "Clean Node 24 CI proof and GitHub Actions billing-blocker record",
+  "source_commit": "1fd6827d527c2af03df4ffa8d2ab6fb36e59c1c3",
+  "workflow_run": 50475418178,
+  "upstream_actions_runs_at_sha": 0,
+  "pinned_report_sha256_unchanged": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
+  "indexed_files": 18,
+  "generated_at": "2026-12-19T18:33:57+08:00",
+  "files": [
+    {
+      "name": "01-ci-run-metadata.json",
+      "path": "docs/qa/evidence/ci-20261219/01-ci-run-metadata.json",
+      "bytes": 15613,
+      "sha256": "2a3e3e077562f656fd52a5c02ca174d59c027073e505301be3dac033a3962964"
+    },
+    {
+      "name": "02-ci-run-jobs.json",
+      "path": "docs/qa/evidence/ci-20261219/02-ci-run-jobs.json",
+      "bytes": 1795,
+      "sha256": "893a74492db57507ee451d382bf5cfc3f47189faec1480811236ade9e8661998"
+    },
+    {
+      "name": "03-ci-run-annotations-app.json",
+      "path": "docs/qa/evidence/ci-20261219/03-ci-run-annotations-app.json",
+      "bytes": 348,
+      "sha256": "3dcc33ad652140f04ab19f27d7bb736fac90622babfa5ea9c9c1dcedf47c8d23"
+    },
+    {
+      "name": "04-ci-run-annotations-server.json",
+      "path": "docs/qa/evidence/ci-20261219/04-ci-run-annotations-server.json",
+      "bytes": 348,
+      "sha256": "3dcc33ad652140f04ab19f27d7bb736fac90622babfa5ea9c9c1dcedf47c8d23"
+    },
+    {
+      "name": "05-upstream-actions-runs.json",
+      "path": "docs/qa/evidence/ci-20261219/05-upstream-actions-runs.json",
+      "bytes": 36,
+      "sha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915"
+    },
+    {
+      "name": "06-clean-node24-server-npm-ci.txt",
+      "path": "docs/qa/evidence/ci-20261219/06-clean-node24-server-npm-ci.txt",
+      "bytes": 970,
+      "sha256": "d154734d9fb530cd455e4fcb557264b5bbeea86822ee2b666654fdbf6ac24ae0"
+    },
+    {
+      "name": "07-clean-node24-server-prisma.txt",
+      "path": "docs/qa/evidence/ci-20261219/07-clean-node24-server-prisma.txt",
+      "bytes": 221,
+      "sha256": "dc0beaf4561d8a04a187e24870271fd326fe12aaa1131d9056e3374e47bf0e74"
+    },
+    {
+      "name": "08-clean-node24-server-build.txt",
+      "path": "docs/qa/evidence/ci-20261219/08-clean-node24-server-build.txt",
+      "bytes": 39,
+      "sha256": "df706b21e76ca8d0c39599fba4ab43e328ada8697f1c14cdd742c153e273e8e3"
+    },
+    {
+      "name": "09-clean-node24-server-test.txt",
+      "path": "docs/qa/evidence/ci-20261219/09-clean-node24-server-test.txt",
+      "bytes": 12346,
+      "sha256": "55737655c137921f2a6f7a3241c9b0ca77ac80134845bd587c84eaba29402313"
+    },
+    {
+      "name": "10-clean-node24-server-otp-redis.txt",
+      "path": "docs/qa/evidence/ci-20261219/10-clean-node24-server-otp-redis.txt",
+      "bytes": 192,
+      "sha256": "875ef5d38de4abb6eaf7b2aa9d66ff35e6f79a697eefc0295ac07e6f9e787739"
+    },
+    {
+      "name": "11-clean-node24-app-npm-ci.txt",
+      "path": "docs/qa/evidence/ci-20261219/11-clean-node24-app-npm-ci.txt",
+      "bytes": 373,
+      "sha256": "ee6154dec4e94fa6310c14513fa67a7888e5d72e8f035d5eddba1705884b6e3b"
+    },
+    {
+      "name": "12-clean-node24-app-typecheck.txt",
+      "path": "docs/qa/evidence/ci-20261219/12-clean-node24-app-typecheck.txt",
+      "bytes": 52,
+      "sha256": "34e5fa69dec34b192c51992de63ad97b199aa063837d5f118997db417cd629a0"
+    },
+    {
+      "name": "13-clean-node24-app-lint.txt",
+      "path": "docs/qa/evidence/ci-20261219/13-clean-node24-app-lint.txt",
+      "bytes": 17495,
+      "sha256": "560f58752b6c73c951f447bb6b3b8e88ac8eb57276614767bf146a5df20cc57f"
+    },
+    {
+      "name": "14-clean-node24-app-test.txt",
+      "path": "docs/qa/evidence/ci-20261219/14-clean-node24-app-test.txt",
+      "bytes": 3740,
+      "sha256": "3dc1b80d5b95c1a94e71c3c6c9b7068638cf942b241c86a165291ff2dba5d0e2"
+    },
+    {
+      "name": "15-host-node26-app-typecheck.txt",
+      "path": "docs/qa/evidence/ci-20261219/15-host-node26-app-typecheck.txt",
+      "bytes": 52,
+      "sha256": "34e5fa69dec34b192c51992de63ad97b199aa063837d5f118997db417cd629a0"
+    },
+    {
+      "name": "16-host-node26-app-test.txt",
+      "path": "docs/qa/evidence/ci-20261219/16-host-node26-app-test.txt",
+      "bytes": 4127,
+      "sha256": "b534a75323ce0244a33b9f9808f6ba778376521828333ef38f1488d06440e764"
+    },
+    {
+      "name": "17-ci-workflow.yml",
+      "path": "docs/qa/evidence/ci-20261219/17-ci-workflow.yml",
+      "bytes": 2280,
+      "sha256": "e598cdd2aec70d16e0b9cf825e151a4004cafd542b8ea6ca4868c415a8219eee"
+    },
+    {
+      "name": "README.md",
+      "path": "docs/qa/evidence/ci-20261219/README.md",
+      "bytes": 3579,
+      "sha256": "340e19cfcdfd51bdc9f334982f39c8dbceaa47815ce3208ff8eb5e5e0d862d90"
+    }
+  ]
+}

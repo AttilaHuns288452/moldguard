@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Server (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: server
+    env:
+      NODE_ENV: test
+      PORT: "3000"
+      CORS_ORIGIN: http://localhost:8081
+      REDIS_URL: redis://127.0.0.1:6379
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/moldguard_ci?schema=public
+      GOOGLE_CLIENT_ID: ci-client-id
+      GOOGLE_CLIENT_SECRET: ci-client-secret
+      GOOGLE_EMAIL: ci@example.com
+      GOOGLE_REDIRECT_URI: http://localhost/callback
+      AUTH_OTP_SECRET: ci-only-auth-otp-secret-0123456789abcdef
+      JWT_SECRET: ci-only-jwt-secret-0123456789abcdef0123
+      DOTENV_CONFIG_PATH: /dev/null
+      TEST_REDIS_URL: redis://127.0.0.1:6379/1
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Generate Prisma client
+        run: npm run prisma:generate
+      - name: Type check
+        run: npm run build
+      - name: Unit and integration tests
+        run: npm test
+      - name: Redis-backed OTP Lua test
+        run: ./node_modules/.bin/tsx --test src/services/auth/otpService.redis.test.ts
+
+  app:
+    name: App (Node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    env:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Tests
+        run: npm test
