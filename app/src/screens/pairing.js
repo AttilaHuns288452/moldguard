@@ -124,7 +124,7 @@ export default function Pairing({ onClose, onComplete }) {
       return;
     }
     if (password.length < 8) {
-      setError('Enter a sample password of at least 8 characters.');
+      setError('Enter a sample password with 8 to 20 characters.');
       return;
     }
     setPassword('');

@@ -81,6 +81,32 @@ export function mergeDemoDevices(current = [], demoDevices = []) {
   return additions.length ? [...current, ...additions] : current;
 }
 
+const PAIRED_READY_DELAY_MS = 10 * 60 * 1000;
+
+// ponytail: duplicated rather than importing dailyAnalytics.localDay, because that
+// module pulls React Native styling into plain `node --test` imports.
+function localDayKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+// A newly paired preview pod has no readings until the feed supplies one and
+// stamps lastReadingAt. Do not seed display values or a fabricated timestamp.
+export function createPairedPod({ name, now = new Date() }) {
+  const pairedAt = now instanceof Date ? now : new Date(now);
+  return {
+    id: 'demo-pod-' + pairedAt.getTime(),
+    name,
+    room: 'Bedroom',
+    pairedDay: localDayKey(pairedAt),
+    pairedHour: pairedAt.getHours(),
+    readingsReadyAt: pairedAt.getTime() + PAIRED_READY_DELAY_MS,
+    signal: 3,
+    mode: 'Standby',
+    on: true,
+    favorite: false,
+  };
+}
+
 // Early builds persisted two seeded pod ids that the simulator no longer accepts.
 // Map them to the canonical demo pods in app state; the server allowlist stays
 // strict and unknown ids are left untouched rather than guessed.

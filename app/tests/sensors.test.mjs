@@ -9,6 +9,7 @@ import { test } from "node:test";
 register("./support/loader.mjs", import.meta.url);
 
 const {
+  createPairedPod,
   deviceModeLabel,
   feedHealthPatch,
   isReadingsPending,
@@ -255,4 +256,18 @@ test("a reading never overwrites the local power switch", () => {
   const merged = { ...device, ...patch };
   assert.equal(merged.on, false, "device power stays under local UI control");
   assert.equal(merged.mode, "Dehumidifying", "observed mode still follows the reading");
+});
+
+test("new paired pod carries no fabricated readings and waits 10 minutes", () => {
+  const now = new Date("2026-12-19T13:59:00.000Z");
+  const pod = createPairedPod({ name: "QA P4 Pod", now });
+  assert.equal(pod.id, "demo-pod-" + now.getTime());
+  assert.equal(pod.name, "QA P4 Pod");
+  assert.equal(pod.readingsReadyAt, now.getTime() + 10 * 60 * 1000);
+  assert.equal(pod.favorite, false);
+  assert.equal(pod.on, true);
+  assert.equal(pod.mode, "Standby");
+  for (const key of ["humidity", "water", "riskPercent", "risk", "lastReadingAt"]) {
+    assert.equal(Object.hasOwn(pod, key), false, `${key} must not be seeded`);
+  }
 });

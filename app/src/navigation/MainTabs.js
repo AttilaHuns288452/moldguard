@@ -20,7 +20,7 @@ import { useNotificationPreferences } from '../screens/notificationSettings';
 import BottomNavBar from './BottomNavBar';
 import { DeviceEditToolbar } from '../components/dashboard/deviceList';
 import { useSensorFeed } from '../hooks/useSensorFeed';
-import { feedHealthPatch, mergeDemoDevices, migrateLegacyDeviceId, migratePersistedDevices, serializeAccountState, toDevicePatch, toPersistedDevice } from '../lib/sensors';
+import { createPairedPod, feedHealthPatch, mergeDemoDevices, migrateLegacyDeviceId, migratePersistedDevices, serializeAccountState, toDevicePatch, toPersistedDevice } from '../lib/sensors';
 
 export default function MainTabs({ account, onSignOut }) {
   const storageKey = 'moldguard.account.' + account.email;
@@ -240,7 +240,7 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
 
   function loadDemoData() {
     const now = new Date();
-    const stamp = { pairedDay: localDay(now), pairedHour: now.getHours(), readingsReadyAt: now.getTime() };
+    const stamp = { pairedDay: localDay(now), pairedHour: now.getHours(), readingsReadyAt: now.getTime(), lastReadingAt: now.toISOString() };
     const demoDevices = [
       { id: 'demo-pod-living', name: 'Living Room Pod', room: 'Living Room', ...stamp, humidity: 58, water: 41, riskPercent: 22, risk: 'Low', signal: 3, mode: 'Standby', on: true, favorite: true },
       { id: 'demo-pod-bedroom', name: 'Bedroom Pod', room: 'Bedroom', ...stamp, humidity: 72, water: 18, riskPercent: 68, risk: 'High', signal: 2, mode: 'Dehumidifying', on: true, favorite: true },
@@ -252,19 +252,15 @@ function MainTabsContent({ account, saved, storageKey, onSignOut }) {
     setFilter('Favorites');
   }
   if (pairingOpen) return <Pairing onClose={() => setPairingOpen(false)} onComplete={({ name }) => {
-    const pairedAt = new Date();
-    const readingsReadyAt = pairedAt.getTime() + 10 * 60 * 1000;
-    const id = 'demo-pod-' + pairedAt.getTime();
-    setDevices(current => [...current, {
-      id, name, room: 'Bedroom', pairedDay: localDay(pairedAt), pairedHour: pairedAt.getHours(), readingsReadyAt, humidity: 52, water: 0,
-      riskPercent: 15, risk: 'Low', signal: 3, mode: 'Standby', on: true, favorite: false,
-    }]);
-    if (bluetoothMode) setProfile(current => ({ ...current, pairedPod: id }));
+    const pod = createPairedPod({ name, now: new Date() });
+    setDevices(current => [...current, pod]);
+    if (bluetoothMode) setProfile(current => ({ ...current, pairedPod: pod.id }));
     setTourSeen(true);
-    if (!firstPodId) setFirstPodId(id);
+    if (!firstPodId) setFirstPodId(pod.id);
     setPairingOpen(false);
     setTab('Devices');
     setFilter('All Devices', 'Devices');
+    setFilter('All Devices', 'Home');
   }} />;
 
   if (guideOpen) return <FirstPodGuide onClose={() => setGuideOpen(false)} />;
