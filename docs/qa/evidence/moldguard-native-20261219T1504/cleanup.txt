@@ -1,0 +1,14 @@
+cleanup_completed_at=2026-12-19T16:31:55+08:00
+adb_devices:
+List of devices attached
+
+api_service=inactive
+emulator_scope=inactive
+listeners_on_3001:
+none
+listeners_on_55432:
+none
+listeners_on_56379:
+none
+qa_containers:
+none

@@ -1,6 +1,6 @@
 # MoldGuard Mobile QoL Task Board
 
-Branch: `feat/mobile-qol` from `9238bff`.
+Branch: `feat/mobile-qol`; current native-QA base is `05cc96f` (this board's earlier web-pass baseline was `9238bff`).
 
 Commit state: local checkpoint commit on `feat/mobile-qol`; not pushed. PR #1 still tracks `fork/feat/app-auth-integration` at `9238bff`.
 
@@ -12,7 +12,7 @@ Commit state: local checkpoint commit on `feat/mobile-qol`; not pushed. PR #1 st
 - App `npm run lint`: 0 errors, 26 warnings.
 - App `npx expo-doctor`: 19/20 checks, package-version drift was the open failure.
 - No local API server was listening on port 3001.
-- Native runtime/device testing was not available in this environment.
+- Native runtime/device testing was not available at that web-pass baseline; see the 2026-12-19 native QA entry below.
 
 ## Backlog outcomes
 
@@ -54,7 +54,7 @@ Commit state: local checkpoint commit on `feat/mobile-qol`; not pushed. PR #1 st
 
 ## Remaining limitations and deferred work
 
-- Native Android/iOS runtime was not exercised: `adb devices` is empty. All rendered checks are headless Chromium against the web export; TalkBack/VoiceOver traversal, native hit-slop clipping, native sheet geometry, iOS bottom inset, and dynamic type remain code-evidence only.
+- At the web-pass baseline, native Android/iOS runtime was not exercised: `adb devices` was empty and all rendered checks were headless Chromium against the web export; TalkBack/VoiceOver traversal, native hit-slop clipping, native sheet geometry, iOS bottom inset, and dynamic type remained code-evidence only.
 - xKCode independent review could not be completed because of the provider model-list failure. The DeepSeek reviewer and automated gates are the available review evidence.
 - Analytics search open/query state is still lost when opening a device report and returning (P3).
 - Visual normalization of screen title sizes, header icon sizes, and primary CTA heights/radii was not applied; section 12 of the UX audit remains P3 backlog.
@@ -63,5 +63,20 @@ Commit state: local checkpoint commit on `feat/mobile-qol`; not pushed. PR #1 st
 - `restoreSession` returning `null` on a transient refresh failure with no cached user preserves the refreshable session on disk but shows sign-in. A legacy short or malformed stored refresh token can receive a server 400 and remain non-terminal; server-issued tokens are 32-512 characters.
 - Support draft survives tab switches only, not an app reload or sign-out, and is intentionally not persisted to storage.
 - `useAnnounce` iOS announcements are code-only and were not exercised on an iOS device.
-- Existing APK artifacts predate this pass and are stale.
+- At the web-pass baseline, the existing APK artifacts predated that pass and were stale; the 2026-12-19 native run built and tested a fresh APK (see the entry below).
 - No push or merge was performed. The next decision is whether to push `feat/mobile-qol` as a new fork branch, or fast-forward `fork/feat/app-auth-integration` so PR #1 picks up this commit without force.
+
+## Native Android QA pass (2026-12-19)
+
+- Run `moldguard-native-20261219T1504`; report at `docs/MANUAL_MOBILE_QA_REPORT.md`; evidence at `docs/qa/evidence/moldguard-native-20261219T1504/` (76 PNGs, `manifest.json`, `api-server.log`, `cleanup.txt`). This entry is part of the native QA docs commit on top of `05cc96f`; the earlier text above remains the web-pass record.
+- Environment: AVD `Pixel_8_API_34`, Android 14 / API 34, 1080x2400 at 420 dpi, x86_64, serial `emulator-5554`, `agent-device 0.22.4`, `adb 1.0.41`.
+- Hands-on coverage: 5-slide intro, empty and seeded sign-in, Home empty/populated/power off-on, device detail, alert settings, My Devices filters and compact cards, the full pairing wizard through a denied-location fallback, first-run guide and readings tour, Analytics tabs/day stepper, Me, dark mode, Me notifications, Quiet Hours, Home notifications filters, Weather, force-stop lifecycle, and a 48 second local API outage with recovery.
+- Fixes verified on the rebuilt APK (installed base APK SHA-256 matched the build):
+  - F-01, P2: powered-off device card left orphaned RH/Mold Risk labels and a green feed indicator. `app/src/components/dashboard/deviceCard.js` now shows `Current Mode: Off`, em-dash placeholders, and a muted feed style while off.
+  - F-02, P2: alert settings Cancel kept switch changes and discarded only the threshold draft. `app/src/components/dashboard/alertSettings.js` now stages buzzer, tank, and threshold together; Cancel discards all three, while a valid back/backdrop/sheet-close commits all three. Invalid `19` still blocks back with the painted error.
+- Open, not fixed: S-01, P3 server log warning `ERR_ERL_CREATED_IN_REQUEST_HANDLER` from `createSigninIpLimiter` and `createSigninEmailLimiter` at `server/src/lib/rateLimiter.ts:108,121`. Server tests were not rerun in this pass.
+- Gates after fixes: app `tsc --noEmit` exit 0; ESLint 0 errors and 24 warnings; app `npm test` 42/42; incremental release `BUILD SUCCESSFUL` in 1m 03s; new bundle SHA `151bb9f4...`; fixed APK SHA `cacb3726...`.
+- QA-only setup: `EXPO_PUBLIC_API_URL=http://10.0.2.2:3001`, temporary cleartext entry in the gitignored generated manifest (reverted after testing), debug keystore, x86_64-only ABI, minify off, local `uuidv7()` shim. The tested APK is therefore not reproducible from the committed manifest; do not treat it as a release build.
+- Not exercised (full list in report section 9): sign-up/OTP, Google auth, forgot/change password, sign out, Me profile/password/connection/about/support, Device settings, QR pairing and location-allowed paths, Analytics search, Weather tabs, notification actions, rotation, TalkBack, iOS, physical hardware. Keyboard-up screenshots were not obtainable because the test IME reported `visible=false`.
+- Independent review: not run; the xKCode/Haiku provider was unavailable. The two-file, 14-insertion/9-deletion diff was self-reviewed and device-retested only.
+- Cleanup recorded in `cleanup.txt`: adb device list empty, emulator scope inactive, API service inactive, no listeners on 3001/55432/56379, no `mg-qa-*` containers, seeded env file deleted. No push or merge performed.

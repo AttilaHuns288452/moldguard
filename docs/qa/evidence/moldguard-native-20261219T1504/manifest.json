@@ -1,0 +1,768 @@
+{
+  "run_id": "moldguard-native-20261219T1504",
+  "generated_at": "2026-12-19T16:38:59+08:00",
+  "branch": "feat/mobile-qol",
+  "base_commit": "05cc96f",
+  "working_tree": "committed fixes and QA documentation are layered on the base commit",
+  "device": {
+    "avd": "Pixel_8_API_34",
+    "serial": "emulator-5554",
+    "model": "sdk_gphone64_x86_64",
+    "android": "14",
+    "api": 34,
+    "abi": "x86_64",
+    "display": "1080x2400 @ 420dpi"
+  },
+  "tools": {
+    "agent_device": "0.22.4",
+    "adb": "1.0.41"
+  },
+  "app": {
+    "package": "com.moldguard.mobile",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "target_sdk": 36
+  },
+  "apk": {
+    "pre_fix_sha256": "fbe7a5f9dd642687a42c63f275f30c5b7f67c1ed89228d0490ab4041f00fa161",
+    "pre_fix_bytes": 63813037,
+    "fixed_sha256": "cacb37260e8ca916facf967fba8356d7f70c16b13053e41fdb880fefa78b5edb",
+    "fixed_bytes": 63813205,
+    "installed_base_apk_sha256": "cacb37260e8ca916facf967fba8356d7f70c16b13053e41fdb880fefa78b5edb",
+    "build_type": "release, debug keystore, x86_64 only, minify off (QA build, not release candidate)"
+  },
+  "js_bundle": {
+    "pre_fix_sha256": "5f7c25aef1ea33f4183d9da55cd3fa7d0ce5a04baae27dfd118e900a6c225ed6",
+    "pre_fix_bytes": 1823368,
+    "fixed_sha256": "151bb9f4f68fed52b7abc0dffb54cf496c7d1e94596c20204b10433f3e16adc1",
+    "fixed_bytes": 1823536
+  },
+  "test_gates": {
+    "typecheck": "exit 0",
+    "lint": "0 errors, 24 warnings",
+    "app_tests": "42 passed, 0 failed",
+    "incremental_build": "BUILD SUCCESSFUL in 1m 03s"
+  },
+  "report": {
+    "path": "docs/MANUAL_MOBILE_QA_REPORT.md",
+    "bytes": 25888,
+    "sha256": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d"
+  },
+  "cleanup": {
+    "record": "cleanup.txt",
+    "status": "complete"
+  },
+  "index": {
+    "indexed_files": 78,
+    "screenshots": 76,
+    "other_files": [
+      "api-server.log",
+      "cleanup.txt"
+    ],
+    "manifest_not_self_indexed": true
+  },
+  "intentional_removed_duplicates": [
+    "36-pairing-joining.png",
+    "51-analytics-report-bottom.png"
+  ],
+  "files": [
+    {
+      "name": "01-intro-slide1.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/01-intro-slide1.png",
+      "kind": "screenshot",
+      "bytes": 181344,
+      "sha256": "a79604a82104cedb1ec0f87e785132cfb7c02cb80b0f58752d93418ff72de3d1",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "02-intro-slide2.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/02-intro-slide2.png",
+      "kind": "screenshot",
+      "bytes": 1378388,
+      "sha256": "0961bb8181482eaeb5fb89637d3a4e665ce701eadc4a47ee51255e7b4d734903",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "03-intro-slide3.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/03-intro-slide3.png",
+      "kind": "screenshot",
+      "bytes": 1461807,
+      "sha256": "6ea53e0ea65f7e23e21d2174b9fbf0b1a807d01b328c8f0201557eecd4ac553e",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "04-intro-slide4.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/04-intro-slide4.png",
+      "kind": "screenshot",
+      "bytes": 1264297,
+      "sha256": "15096f21a00483b88b982edef3be97a53439a0317fc881a15f88d3f36a754e7e",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "05-intro-slide5.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/05-intro-slide5.png",
+      "kind": "screenshot",
+      "bytes": 1288267,
+      "sha256": "0a48a2fd112ead2eaab6e4934539d0c7e22fd4ab1b6092015ec85c7aa00fed7f",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "06-signin.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/06-signin.png",
+      "kind": "screenshot",
+      "bytes": 125186,
+      "sha256": "036063467739b5680ad218e1b2f65d6855e3c3b91c20e9ca6cf01b6c305d867c",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "07-signin-empty-error.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/07-signin-empty-error.png",
+      "kind": "screenshot",
+      "bytes": 133207,
+      "sha256": "b8c8cf8b3b09da422d8d5aea51971ca9bfc50d5fa2cc3a39ad1caee934f4c7c5",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "08-signin-filled.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/08-signin-filled.png",
+      "kind": "screenshot",
+      "bytes": 136581,
+      "sha256": "4eace64497ca3e62e4ddc9354ab51dd10556aaf370ae2fdaaef41ff00bf52821",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "10-post-signin.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/10-post-signin.png",
+      "kind": "screenshot",
+      "bytes": 219850,
+      "sha256": "0f3004277a633b3febac2756d93a513c87a20e14c00eafc3833f413df193ecd5",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "11-home-populated.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/11-home-populated.png",
+      "kind": "screenshot",
+      "bytes": 512090,
+      "sha256": "9cf8907ddd2ccd18cd11542485fdfa9f0b360eeaea313c76c72db6f4d813d94f",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "12-home-power-off.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/12-home-power-off.png",
+      "kind": "screenshot",
+      "bytes": 448408,
+      "sha256": "911d355b0990b668ff8e04ff4c2587d20ad4cb74c147918352b88a1719016cd0",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "13-device-details.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/13-device-details.png",
+      "kind": "screenshot",
+      "bytes": 1107568,
+      "sha256": "3c034110f6ebe5d7bf48342c0f82d75a9ce9362187fcfaf9acb7c2b178ce840e",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "14-alert-settings.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/14-alert-settings.png",
+      "kind": "screenshot",
+      "bytes": 191876,
+      "sha256": "c51e31e8fd6730fe2fad59dcb84abd8bd34929546faf0152235e9860abce90ee",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "15-alert-settings-bottom.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/15-alert-settings-bottom.png",
+      "kind": "screenshot",
+      "bytes": 191327,
+      "sha256": "e61fe3ab2dd69246af06c9408f0037882c9754b4328c125caef90b39bab72ec3",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "16-alert-invalid.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/16-alert-invalid.png",
+      "kind": "screenshot",
+      "bytes": 1105235,
+      "sha256": "e2c4eaeb34849d17806a066cfe795d7322a6ed385f24f2ca58b6ab34d2d24c4c",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "17-alert-reopened.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/17-alert-reopened.png",
+      "kind": "screenshot",
+      "bytes": 190577,
+      "sha256": "0f8f058eb394219740fd87a79c0b36fb9a9e71eef364668292669651304e0d6d",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "18-alert-threshold-19.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/18-alert-threshold-19.png",
+      "kind": "screenshot",
+      "bytes": 190395,
+      "sha256": "b85993f9e3f6b6b92f50befeee8fa993fe99298cb1d1e6fa6745719306dd030d",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "19-alert-invalid-after-back.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/19-alert-invalid-after-back.png",
+      "kind": "screenshot",
+      "bytes": 197358,
+      "sha256": "82a2f9b0f5534b07fcebd6d12488ba398bf95b05a38204857bb35b5a56443b6a",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "20-alert-invalid-second-back.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/20-alert-invalid-second-back.png",
+      "kind": "screenshot",
+      "bytes": 197474,
+      "sha256": "8fdd0e09bb99e0ea775c848044f4fde1a282eb93fba67c1fc7c1670d19837a00",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "21-alert-reopened-after-cancel.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/21-alert-reopened-after-cancel.png",
+      "kind": "screenshot",
+      "bytes": 190812,
+      "sha256": "7bd9602d3c81b9e3b10ff2bb635dacddcc008ca8fd09f79b46e8f2eeb475b191",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "22-alert-65-persisted.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/22-alert-65-persisted.png",
+      "kind": "screenshot",
+      "bytes": 191154,
+      "sha256": "05df52ef071a209e7aedc847f8d0b8b1f5237c014c0192ce8b4da484dc9bde00",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "23-alert-after-cancel.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/23-alert-after-cancel.png",
+      "kind": "screenshot",
+      "bytes": 190389,
+      "sha256": "1a7641bf1c5a1706aae51aba58f1d09a5b82aa9f6b0ccc861e30a353f5b351ff",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "24-devices-tab.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/24-devices-tab.png",
+      "kind": "screenshot",
+      "bytes": 120761,
+      "sha256": "9bab7989dcb0009f50ab38587a28b4ca18d87e7be61516fe8de7e9987ea74f63",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "25-pairing-start.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/25-pairing-start.png",
+      "kind": "screenshot",
+      "bytes": 113234,
+      "sha256": "b4e873c8bddd72d425915421d64c945fd579f4f4ed9a2aa38c0934a13ece3007",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "26-pairing-wireless.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/26-pairing-wireless.png",
+      "kind": "screenshot",
+      "bytes": 116926,
+      "sha256": "143cb4749cf55d6458244c73d5455da1f5ebfbbe5a52990ee9fc313953b3a053",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "27-pairing-power.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/27-pairing-power.png",
+      "kind": "screenshot",
+      "bytes": 144763,
+      "sha256": "bb5d2877bdd2ad48145ef327fa9d7b001e9d94d805f9e8e90a394143709402c5",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "28-pairing-bluetooth.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/28-pairing-bluetooth.png",
+      "kind": "screenshot",
+      "bytes": 72808,
+      "sha256": "00fc3c8c082ac230a5d9171fa908a1f2456431e3ff5c1747e11c2abb3731c6a8",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "29-pairing-location.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/29-pairing-location.png",
+      "kind": "screenshot",
+      "bytes": 119798,
+      "sha256": "233c0c71af9903a20370c9cb2e8f2058a2b838e23e74cc07ae5b14e514a79962",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "30-pairing-location-denied.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/30-pairing-location-denied.png",
+      "kind": "screenshot",
+      "bytes": 52098,
+      "sha256": "36d7a6b270f889f27c38b60603d6405b0b628a166c44e10c7b75522cd8ca3d67",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "31-pairing-connecting.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/31-pairing-connecting.png",
+      "kind": "screenshot",
+      "bytes": 45252,
+      "sha256": "5ce47a456aa54cbacd8cc7bae21b72540453278401e30ef87c265cc7f8510d08",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "32-pairing-found.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/32-pairing-found.png",
+      "kind": "screenshot",
+      "bytes": 106483,
+      "sha256": "822c59337e6fdf3634a239915cb0002a3688e7332e4811b7f708a5e5fa67c1e4",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "33-pairing-network.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/33-pairing-network.png",
+      "kind": "screenshot",
+      "bytes": 97790,
+      "sha256": "efa2f7885cc37e1360f93510ffa70cd6abcadef5e507f82f3fa73f1584675471",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "34-pairing-password.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/34-pairing-password.png",
+      "kind": "screenshot",
+      "bytes": 79174,
+      "sha256": "be8a32b48164e3ea3d1e9035f3b595643d00b826ec8cc0e43ade861939a8e8da",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "35-pairing-password-error.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/35-pairing-password-error.png",
+      "kind": "screenshot",
+      "bytes": 93524,
+      "sha256": "bd49062f89c6c2799424262113be1077aa1b968456ef0d0e2169fdec2dbb3f2b",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "37-pairing-name.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/37-pairing-name.png",
+      "kind": "screenshot",
+      "bytes": 68240,
+      "sha256": "e669c732485074e67367a0384db46a251f13e608045e1c4fdbca0b03e6869d32",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "38-pairing-complete.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/38-pairing-complete.png",
+      "kind": "screenshot",
+      "bytes": 172428,
+      "sha256": "cf02274f8aa7d058a662d02df1f04bd74c4376a25527dfe351bfd3cd73cfb503",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "39-devices-after-pairing.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/39-devices-after-pairing.png",
+      "kind": "screenshot",
+      "bytes": 151993,
+      "sha256": "f71539b18a7560b60316a1c4761a81121cba9774bc07de2b4bc3111a4605c9ec",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "40-first-run-guide-p1.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/40-first-run-guide-p1.png",
+      "kind": "screenshot",
+      "bytes": 115483,
+      "sha256": "f95a0307811d7f425605217e35155e86ab00c21e2872e7d77797f9e9e0805467",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "41-readings-tour-first-open.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/41-readings-tour-first-open.png",
+      "kind": "screenshot",
+      "bytes": 213937,
+      "sha256": "9a9b8884c7f7354ac73667b7a196661cad70ec78c1cde152c21497d246a0aadc",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "42-readings-tour-first-open-stable.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/42-readings-tour-first-open-stable.png",
+      "kind": "screenshot",
+      "bytes": 214451,
+      "sha256": "e3c45f72bc5630bc0e18d8d06c1a85bac473ff63fd0140db1f7d3b62c9d2e26d",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "43-moldguard-pod-waiting-details.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/43-moldguard-pod-waiting-details.png",
+      "kind": "screenshot",
+      "bytes": 248663,
+      "sha256": "104ae72413e170d65161fb7d2110ecdde8c26c036cecf9c98d5398da3ce2bed5",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "44-analytics-tab.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/44-analytics-tab.png",
+      "kind": "screenshot",
+      "bytes": 232263,
+      "sha256": "4dd147405a39b4c62df701caaf2e7dc3f287b6894c6cd96de826a40914d42405",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "45-analytics-report.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/45-analytics-report.png",
+      "kind": "screenshot",
+      "bytes": 186420,
+      "sha256": "61b03ed859ebef59ace9674db8636515b544f4df57a29d77871803aef2594427",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "46-analytics-dehumidifier.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/46-analytics-dehumidifier.png",
+      "kind": "screenshot",
+      "bytes": 110271,
+      "sha256": "496342fb44ce8968375d5594edb40c48037d5958080d3949ca60de94d3020259",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "47-analytics-water-tank.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/47-analytics-water-tank.png",
+      "kind": "screenshot",
+      "bytes": 110233,
+      "sha256": "e31252ec44f365c1b5731a386e1536f14ecd59bdb8edb6744eb1d34da466c4e7",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "48-analytics-power-saved.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/48-analytics-power-saved.png",
+      "kind": "screenshot",
+      "bytes": 111280,
+      "sha256": "b655b7b0593180a91f02b20d8262aff8d3aed30f48e59228baaae3495852126f",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "49-analytics-previous-day.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/49-analytics-previous-day.png",
+      "kind": "screenshot",
+      "bytes": 90600,
+      "sha256": "73d4b0588c64e75226792332ebfe20d914c391ec43e85c519ed93ef5f9091edc",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "50-analytics-next-day.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/50-analytics-next-day.png",
+      "kind": "screenshot",
+      "bytes": 189632,
+      "sha256": "782926da9b2eedb75c1d3a529361f03cc2bf6d3fd46a3ff57558c013139df1cb",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "52-me-tab.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/52-me-tab.png",
+      "kind": "screenshot",
+      "bytes": 151606,
+      "sha256": "043ee2b810869a0d04f4f72a6ec857a6f315591c3158a67ec1d39746b43d27de",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "53-me-dark-mode.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/53-me-dark-mode.png",
+      "kind": "screenshot",
+      "bytes": 146368,
+      "sha256": "8475d0bd71c138c3ad185b7c10a506b9a2ac8337bf564ea1f236ac48d6cabe6c",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "54-me-light-restored.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/54-me-light-restored.png",
+      "kind": "screenshot",
+      "bytes": 151445,
+      "sha256": "1ec66061a6bd13bd96aef1d67a19175f5ffd8f18e83ad4ec0b8fcaf08a30bb1a",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "55-me-notifications.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/55-me-notifications.png",
+      "kind": "screenshot",
+      "bytes": 133031,
+      "sha256": "c0b3a59bfb5aa04457693203c0a8d0ea70dcc77f943363248fa803f6afe486f5",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "56-notifications-system.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/56-notifications-system.png",
+      "kind": "screenshot",
+      "bytes": 85657,
+      "sha256": "9b8c484e72aa5c40fae8f07fddc3fae52a637587eaf5b27b7ab789e313298b42",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "57-notifications-dnd.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/57-notifications-dnd.png",
+      "kind": "screenshot",
+      "bytes": 109011,
+      "sha256": "1ed9097bed34f4011af9746e0f2a2101563e8ed1f1fd2eb669c8284e1475c84c",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "58-quiet-hours.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/58-quiet-hours.png",
+      "kind": "screenshot",
+      "bytes": 184520,
+      "sha256": "26e65ec1eb4a17b9e81431443deaecea84b4acbb5bcdcc02a7422db482ca4eba",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "59-after-quiet-hours-back.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/59-after-quiet-hours-back.png",
+      "kind": "screenshot",
+      "bytes": 108891,
+      "sha256": "73926e9f2324a92ddd5bdb8193bc1545c2e4c22d439dabb113838d6e2691c440",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "60-home-notifications.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/60-home-notifications.png",
+      "kind": "screenshot",
+      "bytes": 206275,
+      "sha256": "6c9215921214044db4c7f3924d29f870694612c6981fb48024f8d74b35393392",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "61-notifications-needs-attention.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/61-notifications-needs-attention.png",
+      "kind": "screenshot",
+      "bytes": 97335,
+      "sha256": "7fd2ab997fa425d7dcc5ab0068cebac3b68b5627161acf123c9dc16dfabf729c",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "62-notifications-updates.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/62-notifications-updates.png",
+      "kind": "screenshot",
+      "bytes": 201620,
+      "sha256": "27dad63306580910c4eec727012c8422661c8f90a8d359255fb984b79e8393de",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "63-devices-after-ready.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/63-devices-after-ready.png",
+      "kind": "screenshot",
+      "bytes": 149301,
+      "sha256": "bb6cb04dab005070ab9605703dacb314103e56c39f5ddd75d24f103de33d0c90",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "64-living-room-tour-overlay.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/64-living-room-tour-overlay.png",
+      "kind": "screenshot",
+      "bytes": 233885,
+      "sha256": "193dfbf8639cebc7b778e3394d39cb30f4c59c667a4f565181a10436b92a0bb4",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "65-living-room-sensor-details.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/65-living-room-sensor-details.png",
+      "kind": "screenshot",
+      "bytes": 256303,
+      "sha256": "db119c70481595e2e68519b1ce51432c4a6fb67e3c76909f3e2fa7ecd33febdb",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "66-weather.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/66-weather.png",
+      "kind": "screenshot",
+      "bytes": 974344,
+      "sha256": "a00bd7eab4782e524d1dd69012e95a3c4cf4cd2e2f628dadfd57f69dac471a4b",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "67-lifecycle-relaunch.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/67-lifecycle-relaunch.png",
+      "kind": "screenshot",
+      "bytes": 514693,
+      "sha256": "33d59898d74980ddf90c5115c7fcbb830de38bb3db21d2a629d2b85cdacb7da0",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "68-fixed-home.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/68-fixed-home.png",
+      "kind": "screenshot",
+      "bytes": 513813,
+      "sha256": "ce52291539e37f6dde8f9112f711dd4d61d25e9c25b41533b246bb0400bad24e",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "69-fixed-home-power-off.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/69-fixed-home-power-off.png",
+      "kind": "screenshot",
+      "bytes": 454415,
+      "sha256": "0fa41073ba791a7eb9e07bd6d452324066d832ed3bca9106f9b3b1e2fa8639f6",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "70-fixed-devices-power-off.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/70-fixed-devices-power-off.png",
+      "kind": "screenshot",
+      "bytes": 125205,
+      "sha256": "b479a08b35f2e344a6845d10738b9a531cd731d28bf4517a32803b3e0497ac97",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "71-fixed-alert-staged.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/71-fixed-alert-staged.png",
+      "kind": "screenshot",
+      "bytes": 189711,
+      "sha256": "6734ec4baf1817d141bfab2bb54821a435c8e05b9ff5116b4c9127e5e534a583",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "72-fixed-alert-cancel-discarded.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/72-fixed-alert-cancel-discarded.png",
+      "kind": "screenshot",
+      "bytes": 191567,
+      "sha256": "38be482d8af253e70b54a4e395a329925af7532a8ef1c00a41b5e7ae83fdd2aa",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "73-fixed-alert-back-commits.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/73-fixed-alert-back-commits.png",
+      "kind": "screenshot",
+      "bytes": 190758,
+      "sha256": "b163af3ff0271fb225c809fa143a3f5970c79fa43807dc229934a2faff5519cd",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "74-fixed-alert-invalid.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/74-fixed-alert-invalid.png",
+      "kind": "screenshot",
+      "bytes": 197491,
+      "sha256": "7a7355863e34c41ac46cf406cfb11b6f7f18aafca178d3c147c036c458dc0323",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "75-final-home.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/75-final-home.png",
+      "kind": "screenshot",
+      "bytes": 513608,
+      "sha256": "ecade0f9cbe7defffa4633ddeadf17b3012ea9802227d72239d3a9913f90641a",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "76-fixed-devices-three-pods.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/76-fixed-devices-three-pods.png",
+      "kind": "screenshot",
+      "bytes": 148734,
+      "sha256": "676d301ae158c7c62a1c5b2a0257a2771cc43ea97223e77151ebbfb3ba7bc905",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "77-pre-network-loss.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/77-pre-network-loss.png",
+      "kind": "screenshot",
+      "bytes": 256465,
+      "sha256": "4ee08f6c4a51c5986c70486a7eac01385ce9703c6d052d68d0901573cb638244",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "78-api-unreachable.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/78-api-unreachable.png",
+      "kind": "screenshot",
+      "bytes": 262740,
+      "sha256": "d43e176046a53c472bab0aea803bafcf3d12eabc0f00ba9d88547a540ee2c4d8",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "79-api-recovered.png",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/79-api-recovered.png",
+      "kind": "screenshot",
+      "bytes": 257077,
+      "sha256": "fd8e886119dd1c37a8d2f1af8b4c4509297e5785cf2b67ba8a67e264e04f2fcf",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "name": "api-server.log",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/api-server.log",
+      "kind": "server_log",
+      "bytes": 3403,
+      "sha256": "48469c3c53b017435152ddb668bf6491a58cfced96c82a84133ba1716e74e62e"
+    },
+    {
+      "name": "cleanup.txt",
+      "path": "docs/qa/evidence/moldguard-native-20261219T1504/cleanup.txt",
+      "kind": "cleanup_record",
+      "bytes": 225,
+      "sha256": "2b88b1d96192c18e49643be1e18eeea76e6766fa547786ed2190f5bd927e843c"
+    }
+  ]
+}
