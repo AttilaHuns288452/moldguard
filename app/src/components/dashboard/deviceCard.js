@@ -130,11 +130,11 @@ export default function DeviceCard({ device, onToggle, compact, onDetails, onMan
       {editing ? <View style={styles.powerSpace} /> : <ToggleSwitch value={device.on} accessibilityLabel={powerLabel} onPress={onToggle} />}
     </View>
     <View pointerEvents="none" style={styles.deviceBottom}>
-      {device.on && <Label size={10} color={ink} style={styles.mode}>Current Mode: <Label size={10} weight={700} color={modeColor}>{mode}</Label>{device.temperature != null ? ` · ${Number(device.temperature).toFixed(1)}°C` : ''}</Label>}
+      <Label size={10} color={ink} style={styles.mode}>Current Mode: <Label size={10} weight={700} color={modeColor}>{device.on ? mode : 'Off'}</Label>{device.on && device.temperature != null ? ` · ${Number(device.temperature).toFixed(1)}°C` : ''}</Label>
       <View style={styles.metrics}>
-        <Metric title="RH" small value={readingsPending ? '—' : device.on ? (device.humidity != null ? `${device.humidity}%` : '—') : null} icon="Drop" />
-        <Metric title="Feed" value={connection.label} color={connection.color} icon="connection" />
-        <Metric title="Mold Risk" value={readingsPending ? '—' : device.on ? (device.risk ?? '—') : null} color={riskColor} icon="Risk" />
+        <Metric title="RH" small value={readingsPending ? '—' : device.on ? (device.humidity != null ? `${device.humidity}%` : '—') : '—'} icon="Drop" />
+        <Metric title="Feed" value={connection.label} color={device.on ? connection.color : muted} icon="connection" />
+        <Metric title="Mold Risk" value={readingsPending ? '—' : device.on ? (device.risk ?? '—') : '—'} color={riskColor} icon="Risk" />
       </View>
     </View>
     {selection}

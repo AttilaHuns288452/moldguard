@@ -14,6 +14,8 @@ export default function AlertSettings({ settings, onChange, onClose }) {
   const { height } = useWindowDimensions();
   const threshold = settings.threshold ?? 60;
   const [draft, setDraft] = useState(String(threshold));
+  const [buzzer, setBuzzer] = useState(settings.buzzer ?? true);
+  const [tank, setTank] = useState(settings.tank ?? true);
   const [thresholdError, setThresholdError] = useState(false);
   useAnnounce(thresholdError ? 'Enter a number from 20 to 80.' : '');
 
@@ -24,12 +26,15 @@ export default function AlertSettings({ settings, onChange, onClose }) {
       return false;
     }
     setThresholdError(false);
-    if (value !== threshold) onChange('threshold', value);
     return true;
   }
 
   function close() {
     if (!saveThreshold()) return false;
+    const value = Number(draft);
+    if (value !== threshold) onChange('threshold', value);
+    if (buzzer !== (settings.buzzer ?? true)) onChange('buzzer', buzzer);
+    if (tank !== (settings.tank ?? true)) onChange('tank', tank);
     onClose();
     return true;
   }
@@ -53,8 +58,8 @@ export default function AlertSettings({ settings, onChange, onClose }) {
       <View style={styles.alertRows}>
         <View style={styles.alertRow}>
           <Label size={11}>Pod Buzzer (preview)</Label>
-          <Switch accessibilityLabel="Pod Buzzer (preview)" value={settings.buzzer}
-            onValueChange={value => onChange('buzzer', value)} trackColor={{ false: '#CBD6DD', true: ink }}
+          <Switch accessibilityLabel="Pod Buzzer (preview)" value={buzzer}
+            onValueChange={setBuzzer} trackColor={{ false: '#CBD6DD', true: ink }}
             thumbColor="#FFF" />
         </View>
         <View style={[styles.alertRow, sharedStyles.alertDivider]}>
@@ -72,8 +77,8 @@ export default function AlertSettings({ settings, onChange, onClose }) {
         </View>
         <View style={styles.alertRow}>
           <Label size={11}>Water Tank Full Alert (preview)</Label>
-          <Switch accessibilityLabel="Water Tank Full Alert (preview)" value={settings.tank}
-            onValueChange={value => onChange('tank', value)} trackColor={{ false: '#CBD6DD', true: ink }}
+          <Switch accessibilityLabel="Water Tank Full Alert (preview)" value={tank}
+            onValueChange={setTank} trackColor={{ false: '#CBD6DD', true: ink }}
             thumbColor="#FFF" />
         </View>
       </View>
