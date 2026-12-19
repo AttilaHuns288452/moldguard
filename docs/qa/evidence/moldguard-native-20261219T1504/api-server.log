@@ -1,0 +1,32 @@
+===== API LOG 1 (mg-qa-api-05cc96f, initial run) =====
+Backend successfully started at PORT:  3001
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninIpLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:108:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:140:19)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/middleware/validate.ts:13:5)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+ValidationError: express-rate-limit instance should *usually* be created at app initialization, not when responding to a request. See https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/ for more information.
+    at Object.creationStack (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:597:15)
+    at wrappedValidations.<computed> [as creationStack] (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:685:22)
+    at rateLimit (file:///home/attila/Documents/Projects/moldguard-main/server/node_modules/express-rate-limit/dist/index.mjs:852:22)
+    at createSigninEmailLimiter (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:121:10)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/lib/rateLimiter.ts:141:22)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13)
+    at <anonymous> (/home/attila/Documents/Projects/moldguard-main/server/src/middleware/validate.ts:13:5)
+    at Layer.handleRequest (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/layer.js:169:33)
+    at next (/home/attila/Documents/Projects/moldguard-main/server/node_modules/router/lib/route.js:163:13) {
+  code: 'ERR_ERL_CREATED_IN_REQUEST_HANDLER',
+  help: 'https://express-rate-limit.github.io/ERR_ERL_CREATED_IN_REQUEST_HANDLER/'
+}
+===== API LOG 2 (mg-qa-api-r2, recovery run) =====
+Backend successfully started at PORT:  3001
