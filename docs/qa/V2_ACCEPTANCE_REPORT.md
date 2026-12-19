@@ -9,10 +9,10 @@ Date: 2026-12-19. Branch: `feat/mobile-qol`; PR #1. Scope: continue from the nat
 | S-01 reproduced, corrected, passing tests | Complete / Tested | `docs/qa/evidence/s01-rate-limiter-20261219/`; commits `16b16aa`, `81774f1`; 29/29 security, 136/136 full server, real Redis probe 401x5 -> 429; zero `ERR_ERL` in unit and native API logs. |
 | Authentication on device | Partial: Tested for sign-in/session/logout/lockout; Blocked for OTP/Google/recovery | `docs/qa/evidence/moldguard-auth-20261219T1846/`; 91/91 server auth tests pass. |
 | Device settings / QR pairing | Not started | Previous QA covered pairing through location-denied; current run did not exercise settings, QR, cancellation or permission changes. |
-| UX improvements | Review follow-up only | `4cf1c82`: off/pending Mold Risk colour muted in `deviceCard.js`; Alert Settings validation/staging extracted with six `node:test` cases. Typecheck/lint/unit verified only; QA APK `cacb3726` predates this commit. Full UX campaign and visual before/after not started. |
+| UX improvements | Review follow-up device-verified | `4cf1c82` was rebuilt as `e235d5dc...` and tested in run `moldguard-fix2-20261219T2023`: off/pending Mold Risk colour muted (pixel counts plus vision) and Alert Settings stage/Cancel/back-commit/invalid paths passed. P3 device settings/QR/location and the full UX campaign are still not started. See `docs/qa/evidence/moldguard-fix2-20261219T2023/`. |
 | CI | Workflow committed and locally proven; hosted run Blocked by GitHub billing | `.github/workflows/ci.yml`; `docs/qa/evidence/ci-20261219/`; run 50475418178 failed with zero steps and billing-lock annotation. Not CI green. |
 | Release readiness | Blocked by missing signing material and production config | Audit below; no release build produced. |
-| Independent review | OpenCode completed; xKCode/Haiku still blocked | OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, reviewed `04d7fb7`/`16b16aa`/`1fd6827` at `19ce61a`: no blockers; 2 SHOULD FIX fixed in `4cf1c82`, 2 OPTIONAL deferred. xKCode/Haiku was unavailable and this is not an xKCode review. Evidence: `docs/qa/evidence/opencode-review-20261219/`. |
+| Independent review | OpenCode completed; xKCode/Haiku still blocked | OpenCode CLI v2.0.29 at `/home/attila/.opencode/bin/opencode`, model `opencode-go/deepseek-v4.1-flash`, reviewed `04d7fb7`/`16b16aa`/`1fd6827` at `19ce61a`: no blockers; 2 SHOULD FIX fixed in `4cf1c82`, 2 OPTIONAL deferred. xKCode/Haiku was unavailable and this is not an xKCode review. Evidence: `docs/qa/evidence/opencode-review-20261219/`. The two fixes are device-verified in `e235d5dc...` (`moldguard-fix2-20261219T2023`). |
 
 Verdict: **not production-ready**. S-01 and the CI workflow are real, verified progress; native authentication is only partially verified and provider-backed flows remain untested.
 
@@ -42,15 +42,15 @@ Not started in V2. Earlier native QA covered the pairing wizard through the loca
 
 ## 5. UX defects discovered
 
-The prior report's visual candidates remain open and unadjudicated: identical hard-cropped purifier art on multiple pods, `28°C` versus `28°` notation, and a warning icon beside low mold-risk status. The earlier "missing greeting" observation came only from `agent-device snapshot -i`, which the tool documents as interactive elements only. A static greeting Text label is filtered out, so this is not established as an accessibility defect; no plain snapshot was taken to test the opposite. No UX campaign was started.
+The prior report's visual candidates remain open and unadjudicated: identical hard-cropped purifier art on multiple pods, `28°C` versus `28°` notation, and a warning icon beside low mold-risk status. The earlier "missing greeting" observation came from an interactive-only snapshot in the auth run; in the fix2 run the greeting appeared in the interactive tree after demo data loaded (while a static validation error was omitted by `-i` but visible in a full snapshot). The auth-run absence is treated as a tree/loading artifact, not an accessibility defect; no dedicated full-tree audit was done. No UX campaign was started.
 
 ## 6. UX improvements implemented
 
-Review follow-up in `4cf1c82`: the Mold Risk value and icon in `deviceCard.js` are muted while a pod is off or readings are pending; Alert Settings threshold validation and diffing moved to `app/src/lib/alertSettingsModel.js` with six `node:test` cases. Both Node 24 and Node 26 pass typecheck, lint (0 errors, 24 warnings) and 48/48 tests. Not rebuilt into the QA APK or recaptured on device; tested APK `cacb3726` predates `4cf1c82`.
+Review follow-up in `4cf1c82` was rebuilt as `e235d5dc...` (bundle `ffeb23f5...`) and device-verified in `moldguard-fix2-20261219T2023`: the Mold Risk value/icon is muted while a pod is off or pending (Living Room on 1,226 amber px vs off 0 amber/green/red and 495 muted px; Bedroom on control 642 green px; vision confirmed the muted dash), and Alert Settings passed the full state matrix in `alert-settings-result.json`. Typecheck/lint/tests: 0 errors, 24 warnings, 48/48 on Node 24 and 26. The broader P4 UX campaign is still not started.
 
 ## 7. Before/after screenshots
 
-S-01 device evidence is in `docs/qa/evidence/moldguard-native-20261219T1504/` (fixed Home/Devices/alert frames). V2 auth evidence has 11 frames in `docs/qa/evidence/moldguard-auth-20261219T1846/`, including sign-in, signed-in Home, relaunch persistence, Me, logout confirmation, signed-out state and the lockout rejection. No device before/after pair exists for the `4cf1c82` review-fix changes; the tested APK `cacb3726` predates them.
+S-01 device evidence is in `docs/qa/evidence/moldguard-native-20261219T1504/` (fixed Home/Devices/alert frames). V2 auth evidence has 11 frames in `docs/qa/evidence/moldguard-auth-20261219T1846/`, including sign-in, signed-in Home, relaunch persistence, Me, logout confirmation, signed-out state and the lockout rejection. The `4cf1c82` fixes were rebuilt as `e235d5dc...` and recaptured in `docs/qa/evidence/moldguard-fix2-20261219T2023/` (`03-home-populated` vs `04-home-power-off`, plus `06`-`11` for Alert Settings). The older `12-home-power-off.png` in the pinned manual-report evidence is from the `cacb3726` APK and is not a matched recapture.
 
 ## 8. CI configuration and verification
 
@@ -60,7 +60,7 @@ Local proof: clean detached worktree at `81774f1` plus CI edits, Node `v24.24.0`
 
 ## 9. Release build configuration
 
-`app/app.json` has package `com.moldguard.mobile`, version `1.0.0`, and no `android.versionCode`; it has no `android.permissions` entry, no `ios.bundleIdentifier`, and no signing configuration. No `eas.json`, keystore or Play signing file is present. `app/src/lib/config.js` resolves `EXPO_PUBLIC_API_URL` first, then falls back to `http://localhost:3001` or `http://<devHost>:3001`; unset `EXPO_PUBLIC_GOOGLE_CLIENT_ID` becomes empty. The example env points at localhost and a placeholder Google client ID. The tested APK is a QA build: debug keystore, x86_64-only, minify off, cleartext allowed only in the gitignored generated manifest; the committed manifest does not have cleartext enabled. No production-signed release APK was produced.
+`app/app.json` has package `com.moldguard.mobile`, version `1.0.0`, and no `android.versionCode`; it has no `android.permissions` entry, no `ios.bundleIdentifier`, and no signing configuration. No `eas.json`, keystore or Play signing file is present. `app/src/lib/config.js` resolves `EXPO_PUBLIC_API_URL` first, then falls back to `http://localhost:3001` or `http://<devHost>:3001`; unset `EXPO_PUBLIC_GOOGLE_CLIENT_ID` becomes empty. The example env points at localhost and a placeholder Google client ID. The current QA artifact is `e235d5dc1214601bf5cdda367ba632ed0bf8cda4dedca65702c5ab92272c6d18` (built from `4cf1c82`, bundle `ffeb23f5...`); the pinned manual report and auth/review evidence pin the earlier `cacb3726...` APK. Both are QA builds: debug keystore, x86_64-only, minify off; the fix2 build temporarily set `usesCleartextTraffic="true"` only in the gitignored generated manifest for `http://10.0.2.2:3001`, and that override was reverted after testing. The committed manifest has no cleartext enabled. No production-signed release APK was produced.
 
 ## 10. Release limitations
 
@@ -81,20 +81,20 @@ OpenCode was not used as the implementer in V2; it was the independent reviewer 
 - OPTIONAL 1: Actions are pinned to mutable major tags. Deferred; no SHA resolution or workflow edit made.
 - OPTIONAL 2: no CI concurrency group. Deferred, for the same reason.
 
-Raw output: `docs/qa/evidence/opencode-review-20261219/review-output.txt`; metadata and dispositions in that folder's `README.md`. The fixes themselves were not re-reviewed by OpenCode in this pass.
+Raw output: `docs/qa/evidence/opencode-review-20261219/review-output.txt`; metadata and dispositions in that folder's `README.md`. The fixes were later rebuilt as `e235d5dc...` and device-verified in `moldguard-fix2-20261219T2023`; OpenCode did not re-review them.
 
 ## 13. Manual regression results
 
-S-01/Home regression evidence remains in `docs/qa/evidence/moldguard-native-20261219T1504/`. V2 native auth: `docs/qa/evidence/moldguard-auth-20261219T1846/` with 11 screenshots, API log, DB-lock probe, lockout result, README, cleanup and manifest. API log: 1 line, zero `ERR_ERL`; DB session lifecycle measured active 1 -> 0 with `revoked_at` set; lockout measured `failed_attempts` 1..5 and `locked_until` set. Teardown verified no emulator, API, listeners or QA containers.
+S-01/Home regression evidence remains in `docs/qa/evidence/moldguard-native-20261219T1504/`. V2 native auth: `docs/qa/evidence/moldguard-auth-20261219T1846/` with 11 screenshots, API log, DB-lock probe, lockout result, README, cleanup and manifest. API log: 1 line, zero `ERR_ERL`; DB session lifecycle measured active 1 -> 0 with `revoked_at` set; lockout measured `failed_attempts` 1..5 and `locked_until` set. Teardown verified no emulator, API, listeners or QA containers. Review-fix device run: `docs/qa/evidence/moldguard-fix2-20261219T2023/` (12 frames, 3 derived colour crops, `color-check.json`, `alert-settings-result.json`).
 
 ## 14. Remaining bugs and technical debt
 
 1. S-02 per-email lockout denial-of-service surface (product decision).
-2. `4cf1c82` app fixes are not rebuilt into the QA APK or re-captured on device; tested APK `cacb3726` predates them, and the Home-greeting "a11y finding" is withdrawn as a `snapshot -i` filtering artifact.
+2. `4cf1c82` is rebuilt and device-verified in `e235d5dc...` (`moldguard-fix2-20261219T2023`); no matched old-APK recapture exists, and no dedicated full-tree accessibility audit was done.
 3. Fail-closed Redis behavior for sign-in limiter versus fail-open quota consumer (documented trade-off).
 4. No real-provider auth verification on device (OTP/Google/recovery); no signup/password-change/session-expiry device coverage.
-5. Device settings, QR pairing and permission QA not started.
-6. Full UX campaign not started; prior visual candidates remain open. Review follow-up in `4cf1c82` is typecheck/lint/unit verified only.
+5. P3 not started. Code map: `deviceSettings.js` is rendered from `sensorDetails.js:140` when `settingsOpen` is true, not from the Devices tab. QR is a simulated scanner in `pairing.js` (sample artwork, `Done` -> demo code, help link) with no camera permission/scanner dependency; real camera scanning is not implemented. Location-allowed pairing, QR and permission revocation remain untested.
+6. Full UX campaign not started; prior visual candidates remain open. The `4cf1c82` review follow-up is device-verified; the broader UX campaign is still open.
 7. Hosted CI blocked on GitHub billing; no upstream check on PR #1; no Android APK/release job in CI.
 8. No release signing/config; localhost fallback risk in `app/src/lib/config.js`; QA APK is not shippable.
 9. Two OPTIONAL review items deferred (Actions pinned to mutable major tags; no CI concurrency group); no second OpenCode pass over `4cf1c82`.

@@ -1,6 +1,6 @@
 # Native auth QA run — moldguard-auth-20261219T1846
 
-Date: 2026-12-19 (Asia/Manila). Device: AVD `Pixel_8_API_34`, `emulator-5554`, Android 14 / API 34, x86_64, 1080x2400 at 420 dpi. App: `com.moldguard.mobile` 1.0.0; tested APK SHA-256 `cacb37260e8ca916facf967fba8356d7f70c16b13053e41fdb880fefa78b5edb` (the QA build from the prior run; at the time of this run no app runtime code had changed since cacb3726. The later review fix `4cf1c82` postdates this run and is not in the APK).
+Date: 2026-12-19 (Asia/Manila). Device: AVD `Pixel_8_API_34`, `emulator-5554`, Android 14 / API 34, x86_64, 1080x2400 at 420 dpi. App: `com.moldguard.mobile` 1.0.0; tested APK SHA-256 `cacb37260e8ca916facf967fba8356d7f70c16b13053e41fdb880fefa78b5edb` (the QA build from the prior run; at the time of this run no app runtime code had changed since cacb3726. The later review fix `4cf1c82` postdates this run and was rebuilt as `e235d5dc...` and device-verified in `moldguard-fix2-20261219T2023`; this auth run's pinned APK remains `cacb3726`).
 
 Backend: disposable Postgres 16.15 on `127.0.0.1:55432` with `citext`, a local `uuidv7()` shim, and the real `0001_init` migration; Redis 7 on `127.0.0.1:56379`; API on `127.0.0.1:3001` via `tsx` with a scratch env file and `DOTENV_CONFIG_PATH=/dev/null`. Seeded synthetic accounts: `qa.happy@example.com` (`MoldGuard QA`) and `qa.lock@example.com` (`Lockout QA`). Passwords were only in the deleted scratch env and are not recorded here.
 
@@ -25,7 +25,7 @@ Backend: disposable Postgres 16.15 on `127.0.0.1:55432` with `citext`, a local `
 
 ## Findings and harness notes
 
-- **Accessibility candidate withdrawn:** the Home greeting `Hi, MoldGuard QA!` is visibly painted, and it was absent from the interactive snapshots because every snapshot used `agent-device snapshot -i` (interactive elements only). A static Text label is filtered out by design, so this is not established as a missing accessibility label. No plain non-`-i` snapshot was taken; do not treat this as an app defect.
+- **Accessibility candidate not claimed:** the Home greeting `Hi, MoldGuard QA!` is visibly painted; it was absent from this auth run's interactive snapshot, but in the later fix2 run it appeared in the interactive tree after demo data loaded. A static validation error was omitted by `-i` but visible in a full snapshot. Treat the earlier absence as a tree/loading artifact, not an established accessibility defect; a dedicated full-tree audit was not done.
 - **S-02 confirmed:** five failed attempts for an email block even a correct password for the 15-minute window from any IP. Tests assert this cross-IP bucket and the run reproduced it; the direct probe separately proved DB lockout. Thresholds were not changed; this remains a product decision.
 - **Discarded first lockout attempt:** an earlier script targeted `label="Email"` after the field's label had changed to its value; it made only two valid attempts according to the DB and was reset and discarded. The retained lockout sequence used snapshot refs, verified value lengths, and started from a clean DB/Redis reset. The invalid attempt is not evidence and no frame from it remains.
 - **No secrets in evidence:** the raw lockout result contains synthetic `@example.com` addresses and hash-prefixed Redis key labels only. The scratch env and Postgres initializer were deleted at cleanup.

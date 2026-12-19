@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/attila/.hermes/cache/scratch/mg_fix2_alert.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "/home/attila/.hermes/cache/scratch/mg_fix2_alert.py", line 204, in main
+    assert result["invalid_after_back"]["error"] is True, result["invalid_after_back"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'threshold': '19', 'buzzer': False, 'tank': False, 'error': False}

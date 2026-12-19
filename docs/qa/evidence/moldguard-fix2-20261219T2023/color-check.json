@@ -1,0 +1,29 @@
+{
+  "note": "Pixel counts within +/-36 per channel from the e235d5dc build. On-frame: Living Room Mold Risk is Medium/amber (1226 px) and Bedroom is Low/green; off-frame: Living Room has 0 amber/green/red and 495 muted px while the Bedroom still-on control has 642 green px. The demo pods were not both Low risk at capture.",
+  "checks": {
+    "on": {
+      "muted": 160,
+      "low_green": 0,
+      "medium_amber": 1226,
+      "high_red": 0,
+      "near_white": 29809,
+      "pixels": 35650
+    },
+    "off": {
+      "muted": 495,
+      "low_green": 0,
+      "medium_amber": 0,
+      "high_red": 0,
+      "near_white": 27900,
+      "pixels": 35650
+    },
+    "bedroom_control": {
+      "muted": 160,
+      "low_green": 642,
+      "medium_amber": 0,
+      "high_red": 0,
+      "near_white": 29912,
+      "pixels": 35650
+    }
+  }
+}

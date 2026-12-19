@@ -1,0 +1,17 @@
+cleanup_completed_at=2026-12-19T20:40:02+08:00
+agent_device_close=ok
+adb_devices=none
+api_service=inactive (mg-fix2-api)
+emulator_scope=inactive (qa-emu-fix2)
+listeners_3001=none
+listeners_55432=none
+listeners_56379=none
+qa_containers=none (mg-fix2-pg, mg-fix2-redis removed)
+scratch_env_removed=true (mg-fix2-server.env)
+scratch_pg_init_removed=true (mg-fix2-pg-init.mjs)
+scratch_temp_apks_removed=true (qa-apk-cacb3726-before.apk, mg-fix2-installed-base.apk)
+android_cleartext_override=reverted
+credential_literal_scan=0 across scratch, run dir and docs
+api_log_lines=1
+api_err_erl_count=0
+note=The disposable Postgres and Redis containers were removed; the QA database and seeded synthetic account were deleted with them. The review-fix APK and this evidence folder were preserved.

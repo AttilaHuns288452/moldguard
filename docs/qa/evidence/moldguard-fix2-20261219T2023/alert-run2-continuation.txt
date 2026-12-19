@@ -1,0 +1,84 @@
+{
+  "run_id": "moldguard-fix2-20261219T2023",
+  "steps": {
+    "reset_shot": 192211,
+    "home_shot": 517776
+  },
+  "invalid_after_back": {
+    "threshold": "19",
+    "buzzer": false,
+    "tank": false,
+    "sheet_open": true,
+    "error_visible_full": true,
+    "in_note": "back was pressed twice by the aborted first script; full snapshot still shows draft 19 and the error"
+  },
+  "after_invalid_cancel": {
+    "threshold": "65",
+    "buzzer": false,
+    "tank": false,
+    "error_visible_full": false
+  },
+  "staged_reset": {
+    "threshold": "60",
+    "buzzer": true,
+    "tank": true
+  },
+  "after_reset": {
+    "threshold": "60",
+    "buzzer": true,
+    "tank": true,
+    "error_visible_full": false
+  },
+  "closed_after_reset": true,
+  "final_labels": [
+    "",
+    "M",
+    "Hi, MoldGuard QA!",
+    "Add a device",
+    "Notifications",
+    "Open sample weather forecast",
+    "Saturday, December 19, 2026",
+    "Sample forecast",
+    "28\u00b0",
+    "C",
+    "Feels like 28\u00b0",
+    "32\u00b0",
+    "23\u00b0",
+    "Partly Sunny",
+    "Humidity",
+    "65%",
+    "Precipitation",
+    "Wind",
+    "2 mm",
+    "12 km/h"
+  ],
+  "prior_sequence": {
+    "baseline": {
+      "threshold": "60",
+      "buzzer": true,
+      "tank": true
+    },
+    "staged_for_cancel": {
+      "threshold": "65",
+      "buzzer": false,
+      "tank": false
+    },
+    "after_cancel": {
+      "threshold": "60",
+      "buzzer": true,
+      "tank": true
+    },
+    "back_commit": {
+      "threshold": "65",
+      "buzzer": false,
+      "tank": false
+    },
+    "frames": [
+      "06-alert-baseline.png",
+      "07-alert-staged.png",
+      "08-alert-cancel-discarded.png",
+      "09-alert-committed.png",
+      "10-alert-invalid-blocked.png"
+    ]
+  }
+}
