@@ -1,0 +1,45 @@
+{
+  "password_screen_title": [
+    "Back"
+  ],
+  "short_next_enabled": true,
+  "short_password_messages": [
+    "Enter Your Network Password",
+    "Use a sample password with 8 to 20 characters.",
+    "Show password",
+    "Enter a sample password of at least 8 characters."
+  ],
+  "complete_epoch": 1797688797.2582839,
+  "devices_after_complete": {
+    "qa_visible": true,
+    "waiting_label": true,
+    "labels": [
+      "Open QA P3 Pod details, waiting",
+      "QA P3 Pod",
+      "QA P3 Pod power"
+    ]
+  },
+  "home_pending": {
+    "qa_visible": true,
+    "waiting_label": true,
+    "labels": [
+      "Open QA P3 Pod details, waiting",
+      "QA P3 Pod",
+      "QA P3 Pod power",
+      "Waiting"
+    ],
+    "card_nodes": [
+      {
+        "ref": "e45",
+        "type": "android.widget.Button",
+        "label": "Open QA P3 Pod details, waiting",
+        "rect": {
+          "x": 35,
+          "y": 1647,
+          "width": 994,
+          "height": 464
+        }
+      }
+    ]
+  }
+}

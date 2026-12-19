@@ -1,0 +1,48 @@
+{
+  "qr_screen": {
+    "reached": true,
+    "labels": [
+      "Back",
+      "Scan QR Code",
+      "The setup code is usually located on the back of the device.",
+      "Sample pod QR code",
+      "Done",
+      "Done",
+      "Can't find the QR code?",
+      "Can't find the QR code?"
+    ],
+    "done_button": true,
+    "camera_permission_declared": false
+  },
+  "qr_done_next": {
+    "reached_bluetooth": true,
+    "labels": [
+      "Back",
+      "Bluetooth",
+      "Connect to your MoldGuard Pod to continue setup.",
+      "Bluetooth",
+      "Bluetooth preview",
+      "Nearby Devices",
+      "MoldGuard_Pod_8F2A, Tap to connect",
+      "MoldGuard_Pod_8F2A",
+      "Tap to connect"
+    ]
+  },
+  "qr_back_to_devices": true,
+  "no_location": {
+    "continue_link_tapped": true,
+    "found_it_reached": true,
+    "labels": [
+      "Back",
+      "Found it!",
+      "Continue to set up your device.",
+      "MoldGuard_Pod_8F2A",
+      "ADD THIS DEVICE",
+      "ADD THIS DEVICE",
+      "By proceeding, you\u2019ll need to choose a Wi-Fi network for the pod to connect to.",
+      "Learn more",
+      "Learn more"
+    ]
+  },
+  "back_at_end": true
+}

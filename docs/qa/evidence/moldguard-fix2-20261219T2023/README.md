@@ -33,7 +33,7 @@ Harness notes: the first script (`alert-run1-aborted.txt`) staged and cancelled 
 
 ## Not done / limits
 
-- P3 device settings, QR, location-allowed pairing and permission revocation were **not exercised**. Code map: `deviceSettings.js` is rendered from `sensorDetails.js:140` when `settingsOpen` is true, not from the Devices tab. QR is a simulated scanner in `pairing.js` (sample artwork, `Done` -> demo code, help link) with no camera permission or scanner dependency; real camera scanning is not implemented.
+- P3 was not exercised in this fix2 run; it was exercised in the separate offline `moldguard-p3-20261219T2146` run on the same `e235d5dc...` build (no backend/rebuild). That run covered Device Settings entry/back, QR simulator, full Wireless pairing, location prompt Deny/Allow/Continue without location, and removed the pending-branch caveat. Still untested there: Device Settings sub-sheets/edits, Remove Device, duplicate pairing, QR help/code entry, guide pages 2-5 and Me sub-screens. Permission revocation is not applicable: the package declares no location/camera permission; real camera scanning is not implemented.
 - P4 UX campaign not started; prior visual candidates remain open. The greeting `Hi, MoldGuard QA!` did appear in the fix2 interactive snapshot after demo data loaded, while static validation error labels are omitted by `-i` and visible in a full snapshot; the earlier auth-run absence is treated as a tree/loading artifact, not an accessibility defect.
 - The two review fixes were **not re-reviewed** by OpenCode. `e235d5dc` is QA-only (debug keystore, x86_64, minify off) and not shippable. S-02, release signing/config, hosted CI billing lock and the two OPTIONAL review items remain open.
 

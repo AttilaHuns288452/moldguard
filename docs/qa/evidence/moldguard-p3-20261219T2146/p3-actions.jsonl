@@ -1,0 +1,80 @@
+{"ts": "2026-12-19T21:50:43+0800", "action": "tap", "target": "@e11", "why": "open Living Room pod", "ok": true}
+{"ts": "2026-12-19T21:50:45+0800", "action": "shot", "name": "01-open-pod.png", "ok": true, "bytes": 123489}
+{"ts": "2026-12-19T21:52:00+0800", "action": "shot", "name": "02-guide-page1.png", "ok": true, "bytes": 123516}
+{"ts": "2026-12-19T21:52:03+0800", "action": "tap", "target": "@e1", "why": "Close guide on page 1", "ok": true}
+{"ts": "2026-12-19T21:52:05+0800", "action": "shot", "name": "03-after-close-guide.png", "ok": true, "bytes": 216249}
+{"ts": "2026-12-19T21:52:05+0800", "action": "shot", "name": "03-readings-tour.png", "ok": true, "bytes": 216249}
+{"ts": "2026-12-19T21:52:05+0800", "action": "tap", "target": "@e23", "why": "Skip tour", "ok": false}
+{"ts": "2026-12-19T21:52:06+0800", "action": "shot", "name": "04-after-skip-tour.png", "ok": true, "bytes": 216249}
+{"ts": "2026-12-19T21:52:07+0800", "action": "shot", "name": "04-sensor-details.png", "ok": true, "bytes": 216249}
+{"ts": "2026-12-19T21:53:08+0800", "action": "tap", "target": "@e3", "why": "Skip tour from interactive snapshot", "ok": true}
+{"ts": "2026-12-19T21:53:10+0800", "action": "shot", "name": "04-sensor-details.png", "ok": true, "bytes": 235671}
+{"ts": "2026-12-19T21:53:12+0800", "action": "tap", "target": "@e5", "why": "open Device settings", "ok": true}
+{"ts": "2026-12-19T21:53:14+0800", "action": "shot", "name": "05-device-settings.png", "ok": true, "bytes": 200692}
+{"ts": "2026-12-19T21:53:58+0800", "action": "back", "why": "hardware back from Device Settings", "ok": true}
+{"ts": "2026-12-19T21:53:59+0800", "action": "shot", "name": "06-sensor-details-return.png", "ok": true, "bytes": 235679}
+{"ts": "2026-12-19T21:54:01+0800", "action": "tap", "target": "@e2", "why": "leave SensorDetails", "ok": true}
+{"ts": "2026-12-19T21:54:04+0800", "action": "tap", "target": "@e3", "why": "open pairing", "ok": true}
+{"ts": "2026-12-19T21:54:06+0800", "action": "shot", "name": "07-pairing-method.png", "ok": true, "bytes": 114148}
+{"ts": "2026-12-19T21:55:52+0800", "action": "tap", "target": "@e5", "why": "select Wireless", "ok": true}
+{"ts": "2026-12-19T21:55:54+0800", "action": "shot", "name": "08-pairing-method-wireless.png", "ok": true, "bytes": 117062}
+{"ts": "2026-12-19T21:55:55+0800", "action": "tap", "target": "@e11", "why": "method Next", "ok": true}
+{"ts": "2026-12-19T21:55:57+0800", "action": "shot", "name": "08b-pairing-power.png", "ok": true, "bytes": 145310}
+{"ts": "2026-12-19T21:55:58+0800", "action": "tap", "target": "@e6", "why": "power Next", "ok": true}
+{"ts": "2026-12-19T21:56:00+0800", "action": "shot", "name": "09-pairing-bluetooth.png", "ok": true, "bytes": 73733}
+{"ts": "2026-12-19T21:56:02+0800", "action": "tap", "target": "@e8", "why": "select nearby pod", "ok": true}
+{"ts": "2026-12-19T21:56:04+0800", "action": "shot", "name": "10-location-prompt.png", "ok": true, "bytes": 120321}
+{"ts": "2026-12-19T21:56:05+0800", "action": "tap", "target": "@e12", "why": "deny in-app location prompt", "ok": true}
+{"ts": "2026-12-19T21:56:07+0800", "action": "shot", "name": "11-location-denied.png", "ok": true, "bytes": 52621}
+{"ts": "2026-12-19T21:56:09+0800", "action": "tap", "target": "@e5", "why": "reopen in-app prompt", "ok": true}
+{"ts": "2026-12-19T21:56:12+0800", "action": "tap", "target": "@e10", "why": "allow once in-app prompt", "ok": true}
+{"ts": "2026-12-19T21:56:13+0800", "action": "shot", "name": "12-connecting-after-allow.png", "ok": true, "bytes": 45719}
+{"ts": "2026-12-19T21:56:13+0800", "action": "shot", "name": "13-pairing-found.png", "ok": true, "bytes": 106954}
+{"ts": "2026-12-19T21:56:15+0800", "action": "tap", "target": "@e6", "why": "found -> network", "ok": true}
+{"ts": "2026-12-19T21:56:16+0800", "action": "shot", "name": "14-network.png", "ok": true, "bytes": 98158}
+{"ts": "2026-12-19T21:56:18+0800", "action": "tap", "target": "@e5", "why": "select network", "ok": true}
+{"ts": "2026-12-19T21:56:20+0800", "action": "tap", "target": "@e15", "why": "network Next", "ok": true}
+{"ts": "2026-12-19T21:56:21+0800", "action": "shot", "name": "15-password.png", "ok": true, "bytes": 79680}
+{"ts": "2026-12-19T21:59:39+0800", "action": "fill", "why": "password", "ok": true, "value_len": 5}
+{"ts": "2026-12-19T21:59:42+0800", "action": "tap", "target": "@e10", "why": "short password Next", "ok": true}
+{"ts": "2026-12-19T21:59:43+0800", "action": "shot", "name": "16-password-error.png", "ok": true, "bytes": 89280}
+{"ts": "2026-12-19T21:59:45+0800", "action": "fill", "why": "password", "ok": true, "value_len": 13}
+{"ts": "2026-12-19T21:59:47+0800", "action": "tap", "target": "@e10", "why": "valid sample password Next", "ok": true}
+{"ts": "2026-12-19T21:59:48+0800", "action": "shot", "name": "17-name.png", "ok": true, "bytes": 68174}
+{"ts": "2026-12-19T21:59:51+0800", "action": "fill", "why": "device name", "ok": true, "value_len": 9}
+{"ts": "2026-12-19T21:59:53+0800", "action": "tap", "target": "@e6", "why": "name Next", "ok": true}
+{"ts": "2026-12-19T21:59:54+0800", "action": "shot", "name": "18-complete.png", "ok": true, "bytes": 172380}
+{"ts": "2026-12-19T21:59:56+0800", "action": "tap", "target": "@e5", "why": "complete pairing Continue", "ok": true}
+{"ts": "2026-12-19T21:59:58+0800", "action": "shot", "name": "19-devices-pending.png", "ok": true, "bytes": 149063}
+{"ts": "2026-12-19T22:00:00+0800", "action": "tap", "target": "@e31", "why": "Home tab", "ok": true}
+{"ts": "2026-12-19T22:00:03+0800", "action": "tap", "target": "@e24", "why": "All Devices button", "ok": true}
+{"ts": "2026-12-19T22:00:10+0800", "action": "shot", "name": "20-home-pending.png", "ok": true, "bytes": 599197}
+{"ts": "2026-12-19T22:05:52+0800", "action": "shot", "name": "21-home-after-window.png", "ok": true, "bytes": 599327}
+{"ts": "2026-12-19T22:10:23+0800", "action": "tap", "target": "@e56", "why": "Home tab nudge", "ok": true}
+{"ts": "2026-12-19T22:10:26+0800", "action": "shot", "name": "22-home-resolved.png", "ok": true, "bytes": 602890}
+{"ts": "2026-12-19T22:11:49+0800", "action": "tap", "target": "@e58", "why": "Devices tab", "ok": true}
+{"ts": "2026-12-19T22:11:51+0800", "action": "tap", "target": "@e3", "why": "add device", "ok": true}
+{"ts": "2026-12-19T22:11:54+0800", "action": "tap", "target": "@e8", "why": "select QR", "ok": true}
+{"ts": "2026-12-19T22:11:56+0800", "action": "tap", "target": "@e11", "why": "QR method Next", "ok": true}
+{"ts": "2026-12-19T22:11:59+0800", "action": "tap", "target": "@e6", "why": "power Next", "ok": true}
+{"ts": "2026-12-19T22:12:02+0800", "action": "shot", "name": "23-qr-scanner.png", "ok": true, "bytes": 838017}
+{"ts": "2026-12-19T22:12:03+0800", "action": "tap", "target": "@e6", "why": "QR Done", "ok": true}
+{"ts": "2026-12-19T22:12:05+0800", "action": "shot", "name": "24-qr-done-bluetooth.png", "ok": true, "bytes": 72903}
+{"ts": "2026-12-19T22:12:06+0800", "action": "back", "why": "back QR", "ok": true}
+{"ts": "2026-12-19T22:12:08+0800", "action": "back", "why": "back QR", "ok": true}
+{"ts": "2026-12-19T22:12:11+0800", "action": "back", "why": "back QR", "ok": true}
+{"ts": "2026-12-19T22:12:13+0800", "action": "back", "why": "back QR", "ok": true}
+{"ts": "2026-12-19T22:12:16+0800", "action": "tap", "target": "@e3", "why": "add device", "ok": true}
+{"ts": "2026-12-19T22:12:18+0800", "action": "tap", "target": "@e5", "why": "select Wireless", "ok": true}
+{"ts": "2026-12-19T22:12:20+0800", "action": "tap", "target": "@e11", "why": "method Next", "ok": true}
+{"ts": "2026-12-19T22:12:23+0800", "action": "tap", "target": "@e6", "why": "power Next", "ok": true}
+{"ts": "2026-12-19T22:12:25+0800", "action": "tap", "target": "@e8", "why": "pick pod", "ok": true}
+{"ts": "2026-12-19T22:12:28+0800", "action": "tap", "target": "@e12", "why": "Deny prompt", "ok": true}
+{"ts": "2026-12-19T22:12:29+0800", "action": "shot", "name": "25-location-denied.png", "ok": true, "bytes": 51908}
+{"ts": "2026-12-19T22:12:30+0800", "action": "tap", "target": "@e7", "why": "Continue without location", "ok": true}
+{"ts": "2026-12-19T22:12:33+0800", "action": "shot", "name": "26-no-location-found.png", "ok": true, "bytes": 106266}
+{"ts": "2026-12-19T22:12:34+0800", "action": "back", "why": "back no-location", "ok": true}
+{"ts": "2026-12-19T22:12:37+0800", "action": "back", "why": "back no-location", "ok": true}
+{"ts": "2026-12-19T22:12:39+0800", "action": "back", "why": "back no-location", "ok": true}
+{"ts": "2026-12-19T22:12:41+0800", "action": "back", "why": "back no-location", "ok": true}
+{"ts": "2026-12-19T22:14:14+0800", "action": "shot", "name": "27-devices-resolved.png", "ok": true, "bytes": 147565}

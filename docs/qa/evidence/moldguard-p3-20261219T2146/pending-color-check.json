@@ -1,0 +1,188 @@
+{
+  "note": "State-first pending proof: 20-home-pending.png was captured 13.4 s after pairing with card label '..., waiting', Feed 'Waiting' and power switch checked; the Mold Risk dash should match muted #5F7386. Pixel statistics corroborate and cover only the dash glyph. The Waiting label and sibling no-data dash are #6B7C8C fallback; the control frame was renamed from 00-home-pending.png to 00-home-no-data.png after code inspection showed it was no-data, not pending. Frame mtime fields refer to the original scratch files, copied byte-for-byte.",
+  "build": "e235d5dc1214601bf5cdda367ba632ed0bf8cda4dedca65702c5ab92272c6d18",
+  "color_map": {
+    "muted": "#5F7386",
+    "fallback_no_data": "#6B7C8C",
+    "low": "#237A2A",
+    "amber": "#995700",
+    "red": "#B3261E",
+    "ink": "#2F4156"
+  },
+  "complete_epoch": 1797688797.2582839,
+  "pending_frame_mtime_epoch": 1797688810.635898,
+  "pending_age_sec": 13.377614259719849,
+  "pending_pod_on": true,
+  "pending_switch": {
+    "ref": "e90",
+    "checked": true
+  },
+  "frames": {
+    "no_data_control": {
+      "file": "00-home-no-data.png",
+      "sha256": "7016fc134d510e2d3ffe6550c32d9c11f58be3fa8473fd2e0137d8f4987d7b19",
+      "note": "Home at 21:45; Living Room Pod on, readingsPending false, risk null; No data."
+    },
+    "pending": {
+      "file": "20-home-pending.png",
+      "sha256": "b5ba15d7c5fe3deb38a8407bc3496b268a963c9aa7236f7792b6259a541c1927",
+      "note": "Home after pairing; QA P3 Pod, readingsPending true, Feed Waiting; capture inside the 10-minute window."
+    }
+  },
+  "regions": {
+    "pending_dash": {
+      "box": [
+        708,
+        2032,
+        848,
+        2081
+      ],
+      "non_bg_px": 108,
+      "exact": {
+        "muted": 63,
+        "fallback": 0,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "within2": {
+        "muted": 63,
+        "fallback": 0,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "mode_rgb": "#5F7386",
+      "mode_count": 63,
+      "darkest_decile_n": 10,
+      "darkest_decile_median": "#5F7386",
+      "median_dist_to_muted": 0.0,
+      "median_dist_to_fallback": 16.16,
+      "median_nearest": "muted"
+    },
+    "pending_label_waiting": {
+      "box": [
+        388,
+        2032,
+        511,
+        2081
+      ],
+      "non_bg_px": 1325,
+      "exact": {
+        "muted": 0,
+        "fallback": 893,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "within2": {
+        "muted": 0,
+        "fallback": 909,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "mode_rgb": "#6B7C8C",
+      "mode_count": 893,
+      "darkest_decile_n": 132,
+      "darkest_decile_median": "#6B7C8C",
+      "median_dist_to_muted": 16.16,
+      "median_dist_to_fallback": 0.0,
+      "median_nearest": "fallback"
+    },
+    "same_frame_sibling_dash_no_data": {
+      "box": [
+        708,
+        1029,
+        848,
+        1078
+      ],
+      "non_bg_px": 108,
+      "exact": {
+        "muted": 0,
+        "fallback": 63,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "within2": {
+        "muted": 0,
+        "fallback": 63,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "mode_rgb": "#6B7C8C",
+      "mode_count": 63,
+      "darkest_decile_n": 10,
+      "darkest_decile_median": "#6B7C8C",
+      "median_dist_to_muted": 16.16,
+      "median_dist_to_fallback": 0.0,
+      "median_nearest": "fallback"
+    },
+    "control_dash_no_data": {
+      "box": [
+        708,
+        1352,
+        848,
+        1401
+      ],
+      "non_bg_px": 108,
+      "exact": {
+        "muted": 0,
+        "fallback": 63,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "within2": {
+        "muted": 0,
+        "fallback": 63,
+        "low": 0,
+        "amber": 0,
+        "red": 0,
+        "ink": 0
+      },
+      "mode_rgb": "#6B7C8C",
+      "mode_count": 63,
+      "darkest_decile_n": 10,
+      "darkest_decile_median": "#6B7C8C",
+      "median_dist_to_muted": 16.16,
+      "median_dist_to_fallback": 0.0,
+      "median_nearest": "fallback"
+    }
+  },
+  "rects": {
+    "pending_dash": {
+      "x": 714,
+      "y": 2038,
+      "width": 128,
+      "height": 37
+    },
+    "pending_waiting": {
+      "x": 394,
+      "y": 2038,
+      "width": 111,
+      "height": 37
+    },
+    "sibling_dash": {
+      "x": 714,
+      "y": 1035,
+      "width": 128,
+      "height": 37
+    },
+    "control_dash": {
+      "x": 714,
+      "y": 1358,
+      "width": 128,
+      "height": 37
+    }
+  }
+}

@@ -12,14 +12,14 @@
   "fix_commit": "4cf1c82a0378b4460b849f2a65947f9cb99d1208",
   "result": "No blocking findings; 2 SHOULD FIX fixed in 4cf1c82; 2 OPTIONAL deferred",
   "pinned_manual_report_sha256": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
-  "v2_acceptance_report_sha256": "d6c18fe63b2f0a6293c2ec883c48ae3b47843036e8949e4b7906ff851e018d52",
+  "v2_acceptance_report_sha256": "ac55efc04f378c220d7926e0d8a21489f33e33ed49c3699770ab9d8f2b07288b",
   "indexed_files": 8,
   "files": [
     {
       "name": "README.md",
       "path": "docs/qa/evidence/opencode-review-20261219/README.md",
-      "bytes": 3035,
-      "sha256": "37eba4b2937389a52d5930aac6543fe6c87068abc8f7072113dc062f0d728246"
+      "bytes": 3225,
+      "sha256": "3e1150c811ee5a52efd1d40d3bbd8031c4dd9f0fa14a5993982befaa422726c8"
     },
     {
       "name": "gate-host-node26-lint.txt",

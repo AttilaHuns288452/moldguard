@@ -1,0 +1,21 @@
+Source: adb -s emulator-5554 shell dumpsys package com.moldguard.mobile (2026-12-19, P3 run)
+Package: com.moldguard.mobile (versionCode=1, versionName=1.0.0, targetSdk=36)
+
+requested permissions:
+  android.permission.INTERNET
+  android.permission.SYSTEM_ALERT_WINDOW
+  android.permission.VIBRATE
+  android.permission.ACCESS_NETWORK_STATE
+  android.permission.USE_BIOMETRIC
+  android.permission.USE_FINGERPRINT
+  com.moldguard.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+Observed consequences:
+- No CAMERA, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, BLUETOOTH or POST_NOTIFICATIONS permission is declared.
+- The pairing location prompt is an in-app modal preview, not an OS permission dialog.
+- OS permission revocation is not applicable (nothing to revoke).
+- The QR screen uses bundled sample artwork, not the camera.
+- SYSTEM_ALERT_WINDOW is declared and is worth release-review attention; it was not exercised in P3.
+
+install permissions:
+  (dumpsys printed the requested block followed by the install permissions heading; no additional install-time grant was captured for this evidence record.)

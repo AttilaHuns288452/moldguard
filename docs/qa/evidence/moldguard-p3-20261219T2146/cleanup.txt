@@ -1,0 +1,12 @@
+cleanup_completed_at=2026-12-19T22:15:56+08:00
+agent_device_close=ok
+adb_devices=none
+emulator_scope=inactive (qa-emu-p3)
+timers=stopped (qa-p3-teardown-90, qa-p3-teardown)
+backend=not started this run (offline P3)
+listeners_3001_55432_56379=none
+containers=none
+avd_state=not wiped; app data retains QA P3 Pod (third pod) and P3 test mutations
+qa_cleartext_overlay=not applied this run; source has 0 usesCleartextTraffic
+frame_set=29 PNGs, 29 unique hashes (verified after copy)
+evidence_count=38 indexed files plus manifest.json

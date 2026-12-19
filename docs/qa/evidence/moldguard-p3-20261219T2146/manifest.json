@@ -1,0 +1,284 @@
+{
+  "run_id": "moldguard-p3-20261219T2146",
+  "generated_at": "2026-12-19T22:27:38+08:00",
+  "device": "Pixel_8_API_34 / emulator-5554 / Android 14 API 34 / x86_64 / 1080x2400@420dpi",
+  "app": "com.moldguard.mobile 1.0.0",
+  "apk_sha256": "e235d5dc1214601bf5cdda367ba632ed0bf8cda4dedca65702c5ab92272c6d18",
+  "apk_bytes": 63813925,
+  "first_install_time": "2026-12-19 20:24:38",
+  "build_base_commit": "4cf1c82a0378b4460b849f2a65947f9cb99d1208",
+  "at_commit": "676339910dab97f687ae2ebb67ec3ddfd412b453",
+  "backend": "none (offline P3; signed-in state resumed from fix2 AVD data)",
+  "cleanup_completed_at": "2026-12-19T22:15:56+08:00",
+  "pinned_manual_report_sha256": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
+  "v2_acceptance_report_sha256": "ac55efc04f378c220d7926e0d8a21489f33e33ed49c3699770ab9d8f2b07288b",
+  "indexed_files": 38,
+  "files": [
+    {
+      "name": "00-home-no-data.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/00-home-no-data.png",
+      "kind": "screenshot",
+      "bytes": 491702,
+      "sha256": "7016fc134d510e2d3ffe6550c32d9c11f58be3fa8473fd2e0137d8f4987d7b19"
+    },
+    {
+      "name": "01-open-pod.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/01-open-pod.png",
+      "kind": "screenshot",
+      "bytes": 123489,
+      "sha256": "f3016eeae96b994a0fba5f6df429194a7a65f4fa8c91dfe1a6a5bcfc4e0cc1c6"
+    },
+    {
+      "name": "03-readings-tour.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/03-readings-tour.png",
+      "kind": "screenshot",
+      "bytes": 216249,
+      "sha256": "9cf545d27c2f65bb35e9532bd59abb1712b54f59c97621d6f18c51514e17b4fe"
+    },
+    {
+      "name": "04-sensor-details.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/04-sensor-details.png",
+      "kind": "screenshot",
+      "bytes": 235671,
+      "sha256": "9e0b746428de14e19c9d30532f027110c10307bb833c20d678565cacbd442017"
+    },
+    {
+      "name": "05-device-settings.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/05-device-settings.png",
+      "kind": "screenshot",
+      "bytes": 200692,
+      "sha256": "61fd5d9969b3fafef52640ea0aa1df0189bd65333cc4f5a8998f1039eeab2237"
+    },
+    {
+      "name": "06-sensor-details-return.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/06-sensor-details-return.png",
+      "kind": "screenshot",
+      "bytes": 235679,
+      "sha256": "08a2828479207dc0188ffda4bdca47df65b818836437c9ee6d95db9b544998e0"
+    },
+    {
+      "name": "07-pairing-method.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/07-pairing-method.png",
+      "kind": "screenshot",
+      "bytes": 114148,
+      "sha256": "cff4530d94dc659b2ecd61c26866119abb0820887ba41a0de7aec086d1fea102"
+    },
+    {
+      "name": "08-pairing-method-wireless.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/08-pairing-method-wireless.png",
+      "kind": "screenshot",
+      "bytes": 117062,
+      "sha256": "dce50f504dd01c5cd3a4a8b0d9742678f99e964e6decdcb697eada842238b1ae"
+    },
+    {
+      "name": "08b-pairing-power.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/08b-pairing-power.png",
+      "kind": "screenshot",
+      "bytes": 145310,
+      "sha256": "78b36c02ec8709e5c1a6e27c41a3c1e1759617935224fd20dc1f9f7355a8c982"
+    },
+    {
+      "name": "09-pairing-bluetooth.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/09-pairing-bluetooth.png",
+      "kind": "screenshot",
+      "bytes": 73733,
+      "sha256": "ba7268ec6847e1e5b5159c0be4d2a2a71da2cf8239f8c6bd3103539f95c29ae7"
+    },
+    {
+      "name": "10-location-prompt.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/10-location-prompt.png",
+      "kind": "screenshot",
+      "bytes": 120321,
+      "sha256": "47ac8fea376f5f7e23d7bfc24c3587dddc9306cd002dc4c8085c152b9ba5a19a"
+    },
+    {
+      "name": "11-location-denied.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/11-location-denied.png",
+      "kind": "screenshot",
+      "bytes": 52621,
+      "sha256": "cc39dbb23c725477a3538f9159a1d69913134b8e90e9bcaa27920090eed7fb0b"
+    },
+    {
+      "name": "12-connecting-after-allow.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/12-connecting-after-allow.png",
+      "kind": "screenshot",
+      "bytes": 45719,
+      "sha256": "aeaa4f80a7fb51789e8ec17145cdd862f8f81ada23a2b77126570f524d35a308"
+    },
+    {
+      "name": "13-pairing-found.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/13-pairing-found.png",
+      "kind": "screenshot",
+      "bytes": 106954,
+      "sha256": "41373b21e1fb923df48acdc857affe39a9ce62051c82b8e52c059229897e5753"
+    },
+    {
+      "name": "14-network.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/14-network.png",
+      "kind": "screenshot",
+      "bytes": 98158,
+      "sha256": "9de27f159af11e6449d0b32850ddb32d3b9386ed3c0c12a8de0fe962ffbd3b3e"
+    },
+    {
+      "name": "15-password.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/15-password.png",
+      "kind": "screenshot",
+      "bytes": 79680,
+      "sha256": "42e36e41e7b7fb4617112b3d0889241f43437548c29206cba40783d2bdb17431"
+    },
+    {
+      "name": "16-password-error.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/16-password-error.png",
+      "kind": "screenshot",
+      "bytes": 89280,
+      "sha256": "78f07cd374a792b45dfad56105c3ca86a28d3a3b2c7ac60fcd38793ad508503e"
+    },
+    {
+      "name": "17-name.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/17-name.png",
+      "kind": "screenshot",
+      "bytes": 68174,
+      "sha256": "efddb90dfe774d2ad470093ae1f4e6b3df4a8030fdfba95b47bb010f9a41347b"
+    },
+    {
+      "name": "18-complete.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/18-complete.png",
+      "kind": "screenshot",
+      "bytes": 172380,
+      "sha256": "2f98a98d09585a0f0a00b5d7e2eb7b75f6621ff05634f50c5cd4c48deb39ef6c"
+    },
+    {
+      "name": "19-devices-pending.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/19-devices-pending.png",
+      "kind": "screenshot",
+      "bytes": 149063,
+      "sha256": "a839ec325f3c4f1f403671eac0114f62384853a5dfe4b23a18d37137eae0643f"
+    },
+    {
+      "name": "20-home-pending.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/20-home-pending.png",
+      "kind": "screenshot",
+      "bytes": 599197,
+      "sha256": "b5ba15d7c5fe3deb38a8407bc3496b268a963c9aa7236f7792b6259a541c1927"
+    },
+    {
+      "name": "21-home-pending-354s.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/21-home-pending-354s.png",
+      "kind": "screenshot",
+      "bytes": 599327,
+      "sha256": "ee6fe3f6ff0ebadc2ea4c15ec39cfb11d582c729fbd2fdb6a1698daf9a162353"
+    },
+    {
+      "name": "21-pending-risk-glyph-crop.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/21-pending-risk-glyph-crop.png",
+      "kind": "derived_crop",
+      "bytes": 285,
+      "sha256": "07a16a540ffe664824ce6e148a2451f7ecb2597677633eb93b33e67d15360546"
+    },
+    {
+      "name": "22-home-after-deadline.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/22-home-after-deadline.png",
+      "kind": "screenshot",
+      "bytes": 602890,
+      "sha256": "099c128261c315bbd64c9b4566023c08cf387c4880a8eee7a8303bc5c346952a"
+    },
+    {
+      "name": "23-qr-scanner.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/23-qr-scanner.png",
+      "kind": "screenshot",
+      "bytes": 838017,
+      "sha256": "6e66fa119ba1530f5beea4a45b43e41f67899aa02a31b7842191d57639ec3364"
+    },
+    {
+      "name": "24-qr-done-bluetooth.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/24-qr-done-bluetooth.png",
+      "kind": "screenshot",
+      "bytes": 72903,
+      "sha256": "c768d24633d306189cb16c23810280a67a787ea215d7316edeaa3e3d593af5cb"
+    },
+    {
+      "name": "25-location-denied.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/25-location-denied.png",
+      "kind": "screenshot",
+      "bytes": 51908,
+      "sha256": "c422c80a38d466e3d4f65b5dfbe3ad1d63f5fbd3fd5b27dfe5f5adde0d6b4ba9"
+    },
+    {
+      "name": "26-no-location-found.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/26-no-location-found.png",
+      "kind": "screenshot",
+      "bytes": 106266,
+      "sha256": "99b0a756666c2f22955726759a20ad1b640feb31c7ed8ba03dafc6682b207f11"
+    },
+    {
+      "name": "27-devices-after-deadline.png",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/27-devices-after-deadline.png",
+      "kind": "screenshot",
+      "bytes": 147565,
+      "sha256": "9cf4fafb924405f5172dd4c55bb06545dbd340708eacef4fc00a5192a262d1bc"
+    },
+    {
+      "name": "README.md",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/README.md",
+      "kind": "text",
+      "bytes": 12347,
+      "sha256": "50a6050da69c67288d738232ba6d8ad9ce176e042f512513e9c95f14eadd938d"
+    },
+    {
+      "name": "cleanup.txt",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/cleanup.txt",
+      "kind": "text",
+      "bytes": 531,
+      "sha256": "7ab43073b758f7fa232530b104a9bf8facb39c69015e1ee70e8b31b222d474d9"
+    },
+    {
+      "name": "device-permissions.txt",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/device-permissions.txt",
+      "kind": "text",
+      "bytes": 1107,
+      "sha256": "5ffcf03f305b0ab8e7820cf6e444ea527e2303aafd17e50548d9b99a68b6eb20"
+    },
+    {
+      "name": "p3-actions.jsonl",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/p3-actions.jsonl",
+      "kind": "jsonl",
+      "bytes": 8662,
+      "sha256": "7fa7dad553d5c8ceb78c9f0570ca01eadedb14d2576a5507e2c18e302d88485d"
+    },
+    {
+      "name": "p3-findings.json",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/p3-findings.json",
+      "kind": "json",
+      "bytes": 2736,
+      "sha256": "8a315bd1d5de1072e7ff07012d888689a1d9e4110d558ecb1b0e1f49ffbbddb1"
+    },
+    {
+      "name": "p3-pairing-result.json",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/p3-pairing-result.json",
+      "kind": "json",
+      "bytes": 984,
+      "sha256": "2dd16c5ceb46516509c59777d4f21432036ab5c05082a5dfc98c8c15cccd041b"
+    },
+    {
+      "name": "p3-qr-location-result.json",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/p3-qr-location-result.json",
+      "kind": "json",
+      "bytes": 1142,
+      "sha256": "a198682227946532381d902b8e3c4a5284c71047763b5caf7ff3760f7bc379ef"
+    },
+    {
+      "name": "p3-tour-dismissed.json",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/p3-tour-dismissed.json",
+      "kind": "json",
+      "bytes": 968,
+      "sha256": "018748c0ba88611d128aa802fd1782581bf2cc05c96f067b964feb0348b15f17"
+    },
+    {
+      "name": "pending-color-check.json",
+      "path": "docs/qa/evidence/moldguard-p3-20261219T2146/pending-color-check.json",
+      "kind": "json",
+      "bytes": 4650,
+      "sha256": "1117c311106f2a0258bff12dce99663e9d79733142935ce4c0fe8a7c5755e28f"
+    }
+  ]
+}

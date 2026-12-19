@@ -1,0 +1,57 @@
+{
+  "run_id": "moldguard-p3-20261219T2146",
+  "build": "e235d5dc1214601bf5cdda367ba632ed0bf8cda4dedca65702c5ab92272c6d18",
+  "findings": [
+    {
+      "id": "F-03",
+      "alias": "P3-F1",
+      "title": "Resolved paired pod shows seeded values with a No data label",
+      "status": "open",
+      "severity": "low-to-moderate (demo-data honesty/consistency; not security or data loss)",
+      "observed": {
+        "context": "offline, no backend, after the 10-minute pending deadline",
+        "elapsed_sec": 628.7,
+        "deadline_sec": 600,
+        "pod": "QA P3 Pod",
+        "home_labels": [
+          "Open QA P3 Pod details, no data",
+          "Current Mode: Standby",
+          "RH 52%",
+          "Mold Risk Low",
+          "No data"
+        ],
+        "devices_labels": [
+          "Open QA P3 Pod details, no data",
+          "On \u00b7 No data"
+        ],
+        "simulated_label_present": false,
+        "frames": [
+          "22-home-after-deadline.png",
+          "27-devices-after-deadline.png",
+          "21-home-pending-354s.png"
+        ]
+      },
+      "code_pointers": [
+        "app/src/navigation/MainTabs.js:255-262 seeds humidity: 52, water: 0, riskPercent: 15, risk: 'Low' and never sets lastReadingAt",
+        "app/src/navigation/MainTabs.js:85-110 clears readingsReadyAt at the deadline but does not add lastReadingAt",
+        "app/src/components/dashboard/deviceCard.js:15-20 feedStatus returns No data when Date.parse(lastReadingAt) is not finite",
+        "app/src/lib/sensors.js:205 lastReadingAt is set from a feed reading"
+      ],
+      "caveat": "Observed only offline with no API. The fix2 run had an API and its demo pods showed feed data, but whether the API returns readings for a locally paired demo-pod id was not tested; online reproduction and git blame on both regions were not run.",
+      "candidate_fixes_not_applied": [
+        "Suppress seeded RH/Mold Risk values when no reading exists (show \u2014 with No data); this is the more defensible fix.",
+        "Do not stamp lastReadingAt at the deadline: that fabricates a reading timestamp and would show Simulated for 30 s, then Stale, still behind seeded values."
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "context": "After Pairing Complete, Home remained on the persisted Favorites filter and hid the new pod until All devices was tapped.",
+      "classification": "P4 candidate, not classified as a defect"
+    },
+    {
+      "context": "Password copy says Use a sample password with 8 to 20 characters; a 5-character password left Next enabled and produced Enter a sample password of at least 8 characters.",
+      "classification": "copy/validation observation; maxLength upper boundary not exercised"
+    }
+  ]
+}
