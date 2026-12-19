@@ -1,0 +1,58 @@
+
+> moldguard-mobile@1.0.0 test
+> node --test tests/
+
+(node:1009039) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ web sign-in stores a cryptographic nonce and state before redirecting (35.995959ms)
+✔ sign-in refuses to redirect when browser storage is unavailable (6.103495ms)
+✔ a redirect with matching state and ID-token nonce is accepted and consumed (9.874854ms)
+✔ a redirect without a stored nonce is rejected (6.974716ms)
+✔ a redirect with mismatched state is rejected (18.232502ms)
+✔ a redirect whose ID token carries the wrong nonce is rejected (2.550904ms)
+✔ a redirect older than the nonce lifetime is rejected (4.948209ms)
+✔ web sessions persist no refresh token in storage (5.541339ms)
+✔ legacy persisted refresh tokens are discarded and scrubbed from storage (1.886233ms)
+✔ clearing the session removes both the memory cache and stored copy (0.690663ms)
+✔ apiGet refreshes once on 401 and retries with the new access token (2.306544ms)
+✔ a failed refresh clears the session and throws an honest auth error (4.577825ms)
+✔ a network failure during refresh preserves the session and surfaces a transient error (1.636011ms)
+✔ a 5xx refresh failure preserves the session and surfaces the server error (0.612348ms)
+✔ a 403 refresh rejection is terminal and clears the session (3.246398ms)
+✔ a refresh can be retried after a transient failure and persists the rotated tokens (1.965003ms)
+✔ getSession keeps an expired session when a refresh is temporarily unreachable (4.195139ms)
+✔ restoreSession keeps a cached session through a transient refresh failure and recovers later (1.801219ms)
+✔ restoreSession preserves the session when the post-401 refresh is transiently unavailable (0.96496ms)
+✔ restoreSession clears an expired session when the refresh is terminally rejected (0.54366ms)
+✔ a refresh that resolves after sign-out is discarded (1.028128ms)
+✔ a normal refresh still persists rotated tokens (1.018681ms)
+✔ a 401 after a successful refresh stops after one retry (0.841488ms)
+✔ concurrent 401s share a single refresh request (28.318713ms)
+✔ a session without a refresh token is cleared instead of looping (0.995314ms)
+✔ a malformed 200 refresh response is rejected with a non-terminal 502 and preserves the session (2.101871ms)
+✔ a non-JSON 200 refresh response rejects with AuthError instead of TypeError and preserves the session (0.994392ms)
+✔ a malformed 200 sign-in response does not save a session (0.487681ms)
+✔ changePassword sends the current and new passwords with the bearer token (0.542592ms)
+✔ changePassword surfaces a wrong current password without clearing the session (0.68447ms)
+✔ changePassword fails honestly without a session and makes no request (0.51408ms)
+(node:1009040) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ toPersistedDevice keeps user-owned state and drops volatile readings (3.461153ms)
+✔ demo data appends only missing pods and preserves paired devices (1.107404ms)
+✔ saved legacy device ids migrate to canonical demo pods without mutating input (0.558567ms)
+✔ legacy migration dedupes resulting ids and keeps the first entry (0.613178ms)
+✔ signal bars only accept 1-3 and missing signal values fall back to null (0.512679ms)
+✔ cold-start settings label falls back instead of rendering a blank mode (0.284451ms)
+✔ readiness is pending only until the readingsReadyAt deadline (0.50882ms)
+✔ readingAttention separates waiting, missing, stale and offline feeds (3.080101ms)
+✔ serialized account state is stable while only readings change (1.477931ms)
+✔ feedHealthPatch only calls a pod offline once its reading is stale (0.701846ms)
+✔ a reading never overwrites the local power switch (1.787736ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 713.928397

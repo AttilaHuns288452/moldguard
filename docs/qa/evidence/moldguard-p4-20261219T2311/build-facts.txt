@@ -1,0 +1,11 @@
+source_commit=e860c86a97f7e7d7f8acfc79c503e5e2fa78ed52
+build_result=BUILD SUCCESSFUL in 3m 24s
+build_scope=qa-gradle-p4 (MemoryMax=10G)
+apk_sha256=c8e546e1db5a268498fbef52090f9fb58e75a2b1d51565fbc933e1b036d303b2
+apk_bytes=63814201
+previous_apk_sha256=e235d5dc1214601bf5cdda367ba632ed0bf8cda4dedca65702c5ab92272c6d18
+bundle_sha256=edff94521b32a8ecc5c7913f3aa8a31bdd71eb80754511ec61bb241385140a9f
+bundle_bytes=1824528
+bundle_markers=10.0.2.2:3001=1;localhost:3001=0;old_password_copy=0;new_password_copy=1;createPairedPod=1
+merged_manifest=versionCode="2";versionName="1.0.0";usesCleartextTraffic="true" observed during QA build then reverted;SYSTEM_ALERT_WINDOW_count=0
+device_install=adb install -r success; base.apk hash matched; firstInstallTime 2026-12-19 20:24:38; lastUpdateTime 2026-12-19 23:11:12; dumpsys SYSTEM_ALERT_WINDOW_count=0

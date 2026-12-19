@@ -11,7 +11,7 @@
   "backend": "none (offline P3; signed-in state resumed from fix2 AVD data)",
   "cleanup_completed_at": "2026-12-19T22:15:56+08:00",
   "pinned_manual_report_sha256": "e77ecbf6bdca78068cf0035d7f94a23d8a80efe0df558f934e7b6c2be139100d",
-  "v2_acceptance_report_sha256": "ac55efc04f378c220d7926e0d8a21489f33e33ed49c3699770ab9d8f2b07288b",
+  "v2_acceptance_report_sha256": "1a3f115cbfad124ad934302a183442d8ec288e8d1f18e0e44c88a5668cdf3602",
   "indexed_files": 38,
   "files": [
     {

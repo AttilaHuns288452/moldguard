@@ -1,0 +1,42 @@
+{
+  "run_id": "moldguard-p4-20261219T2311",
+  "source_commit": "e860c86a97f7e7d7f8acfc79c503e5e2fa78ed52",
+  "apk_sha256": "c8e546e1db5a268498fbef52090f9fb58e75a2b1d51565fbc933e1b036d303b2",
+  "f03_resolution": {
+    "status": "fixed and device-verified",
+    "fix": "createPairedPod seeds no readings; Pairing Complete uses it; demo load keeps sample values with an explicit lastReadingAt stamp",
+    "verification": "moldguard-p4-20261219T2311 at 656.0 s after Pairing Complete, offline; QA P4 Pod shows no data with dash values on Home/Devices and waiting-for-data in detail; no 52%, Low, Waiting, NaN or undefined",
+    "before_evidence": [
+      "docs/qa/evidence/moldguard-p3-20261219T2146/22-home-after-deadline.png",
+      "docs/qa/evidence/moldguard-p3-20261219T2146/27-devices-after-deadline.png"
+    ],
+    "after_evidence": [
+      "08-home-after-deadline.png",
+      "09-home-pod-detail-after-deadline.png",
+      "10-devices-after-deadline.png"
+    ],
+    "online_note": "Offline retest only. The server allowlist regex already accepts demo-pod-<digits> (positive test includes demo-pod-1764620000000)."
+  },
+  "open_observations": [
+    {
+      "id": "P4-candidate-home-filter-proof",
+      "summary": "Home filter was already on All Devices before pairing in this run, so visibility of QA P4 Pod after scrolling proves presence, not filter switching. Source sets Home and Devices to All Devices on Pairing Complete; a clean Favorites-before-pairing retest is still needed."
+    },
+    {
+      "id": "cosmetic-tank-dash",
+      "summary": "Home detail after deadline rendered '—% tank' via deviceDetails.js:161 when water is absent; record only, not fixed in this run."
+    },
+    {
+      "id": "demo-load-unverified",
+      "summary": "loadDemoData now stamps lastReadingAt = now for explicit sample pods; Simulated (30 s) then Stale behavior was code-reviewed but not device-exercised in this run."
+    }
+  ],
+  "deferred_or_blocked": [
+    "S-02 per-email lockout is a product security decision; unchanged.",
+    "Release signing, eas.json, production API/Google config, google-services.json: user-owned credentials/config.",
+    "Hosted GitHub Actions green: fork-owner billing lock.",
+    "Real provider auth (OTP/Google/recovery), real camera QR: missing credentials/hardware; QR remains simulated.",
+    "P3 untested branches: Device Settings sub-sheets/Remove Device, duplicate pairing, QR help/code entry, guide pages 2-5, Me sub-screens.",
+    "Second OpenCode review of e860c86 and CI action SHA pinning: not done in this pass."
+  ]
+}

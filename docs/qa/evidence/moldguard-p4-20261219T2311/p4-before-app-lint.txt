@@ -1,0 +1,207 @@
+
+> moldguard-mobile@1.0.0 lint
+> expo lint
+
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/components/dashboard/deviceCard.js
+  41:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  39 |   useEffect(() => {
+  40 |     if (!device.lastReadingAt) return undefined;
+> 41 |     setNow(Date.now());
+     |     ^^^^^^ Avoid calling setState() directly within an effect
+  42 |     const timer = setInterval(() => setNow(Date.now()), 15000);
+  43 |     return () => clearInterval(timer);
+  44 |   }, [device.lastReadingAt]);  react-hooks/set-state-in-effect
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/hooks/use-color-scheme.web.ts
+  11:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/hooks/use-color-scheme.web.ts:11:5
+   9 |
+  10 |   useEffect(() => {
+> 11 |     setHasHydrated(true);
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  12 |   }, []);
+  13 |
+  14 |   const colorScheme = useRNColorScheme();  react-hooks/set-state-in-effect
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/hooks/useSensorFeed.js
+  53:3  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  51 |   const ids = devices.map(device => device.id).join(',');
+  52 |   const devicesRef = useRef(devices);
+> 53 |   devicesRef.current = devices;
+     |   ^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  54 |   const handler = useRef(onReading);
+  55 |   handler.current = onReading;
+  56 |   const healthHandler = useRef(onHealth);  react-hooks/refs
+  55:3  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  53 |   devicesRef.current = devices;
+  54 |   const handler = useRef(onReading);
+> 55 |   handler.current = onReading;
+     |   ^^^^^^^^^^^^^^^ Cannot update ref during render
+  56 |   const healthHandler = useRef(onHealth);
+  57 |   healthHandler.current = onHealth;
+  58 |                                                                 react-hooks/refs
+  57:3  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  55 |   handler.current = onReading;
+  56 |   const healthHandler = useRef(onHealth);
+> 57 |   healthHandler.current = onHealth;
+     |   ^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  58 |
+  59 |   useEffect(() => {
+  60 |     if (!ids) return undefined;                                                                            react-hooks/refs
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/deviceDetails.js
+  60:16  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  58 |   const styles = useThemeStyles(baseStyles);
+  59 |   const reduceMotion = useReducedMotion();
+> 60 |   const drag = useRef(new Animated.Value(0)).current;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  61 |   const direction = on ? -1 : 1;
+  62 |   const gesture = useMemo(() => {
+  63 |     const reset = () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  60:16  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  58 |   const styles = useThemeStyles(baseStyles);
+  59 |   const reduceMotion = useReducedMotion();
+> 60 |   const drag = useRef(new Animated.Value(0)).current;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  61 |   const direction = on ? -1 : 1;
+  62 |   const gesture = useMemo(() => {
+  63 |     const reset = () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  60:16  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  58 |   const styles = useThemeStyles(baseStyles);
+  59 |   const reduceMotion = useReducedMotion();
+> 60 |   const drag = useRef(new Animated.Value(0)).current;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  61 |   const direction = on ? -1 : 1;
+  62 |   const gesture = useMemo(() => {
+  63 |     const reset = () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  60:16  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  58 |   const styles = useThemeStyles(baseStyles);
+  59 |   const reduceMotion = useReducedMotion();
+> 60 |   const drag = useRef(new Animated.Value(0)).current;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  61 |   const direction = on ? -1 : 1;
+  62 |   const gesture = useMemo(() => {
+  63 |     const reset = () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  60:16  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  58 |   const styles = useThemeStyles(baseStyles);
+  59 |   const reduceMotion = useReducedMotion();
+> 60 |   const drag = useRef(new Animated.Value(0)).current;
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  61 |   const direction = on ? -1 : 1;
+  62 |   const gesture = useMemo(() => {
+  63 |     const reset = () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/refs
+  67:32  warning  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+  65 |       else Animated.spring(drag, { toValue: 0, useNativeDriver: false }).start();
+  66 |     };
+> 67 |     return PanResponder.create({
+     |                                ^
+> 68 |       onMoveShouldSetPanResponderCapture: (_, { dx, dy }) => direction * dx > 8 && Math.abs(dx) > Math.abs(dy),
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 69 |       onPanResponderGrant: () => drag.stopAnimation(),
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 77 |       onPanResponderTerminate: reset,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 78 |     });
+     | ^^^^^^ Passing a ref to a function may read its value during render
+  79 |   }, [direction, drag, onToggle, reduceMotion]);
+  80 |
+  81 |   return <View {...gesture.panHandlers} style={styles.powerGesture}>  react-hooks/refs
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/deviceSettings.js
+  283:6    warning  React Hook useEffect has a missing dependency: 'back'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  291:107  warning  Duplicate key 'buzzer'                                                                                   no-dupe-keys
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/firstPodGuide.js
+  63:7  warning  React Hook useMemo has a missing dependency: 'previous'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/notificationSettings.js
+  46:6  warning  React Hook useEffect has a missing dependency: 'storageKey'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  49:6  warning  React Hook useEffect has a missing dependency: 'storageKey'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/notifications.js
+  115:6  warning  React Hook useEffect has a missing dependency: 'back'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/pairing.js
+   94:6    warning  React Hook useEffect has a missing dependency: 'back'. Either include it or remove the dependency array                                            react-hooks/exhaustive-deps
+  156:64   warning  React Hook "useCode" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+  161:78   warning  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                    react/no-unescaped-entities
+  229:126  warning  React Hook "useCode" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+  230:59   warning  React Hook "useCode" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+/home/attila/.hermes/cache/scratch/mg-before-05cc96f/app/src/screens/sensorDetails.js
+  80:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  78 |   useEffect(() => {
+  79 |     if (!device.highPowerUntil) return;
+> 80 |     setNow(Date.now());
+     |     ^^^^^^ Avoid calling setState() directly within an effect
+  81 |     const timer = setInterval(() => setNow(Date.now()), 1000);
+  82 |     return () => clearInterval(timer);
+  83 |   }, [device.highPowerUntil]);           react-hooks/set-state-in-effect
+  87:5  warning  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  85 |   useEffect(() => {
+  86 |     if (!device.lastReadingAt) return undefined;
+> 87 |     setNow(Date.now());
+     |     ^^^^^^ Avoid calling setState() directly within an effect
+  88 |     const timer = setInterval(() => setNow(Date.now()), 15000);
+  89 |     return () => clearInterval(timer);
+  90 |   }, [device.lastReadingAt]);  react-hooks/set-state-in-effect
+
+✖ 24 problems (0 errors, 24 warnings)
+

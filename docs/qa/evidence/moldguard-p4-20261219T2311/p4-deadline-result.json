@@ -1,0 +1,85 @@
+{
+  "complete_epoch": 1797693276.9581907,
+  "elapsed": 656.0186290740967,
+  "valid_deadline_check": true,
+  "home": {
+    "elapsed": 656.0186290740967,
+    "card_found": true,
+    "card_label": "Open QA P4 Pod details, no data",
+    "card_has_52": false,
+    "card_has_low": false,
+    "waiting_in_labels": false,
+    "nan_or_undefined": false
+  },
+  "detail": {
+    "found": true,
+    "labels": [
+      "11:35\u202f",
+      "Security & privacy notification: Set a screen lock",
+      "Android System notification: ",
+      "Wifi signal full.",
+      "Phone signal full.",
+      "Battery charging, 100 percent.",
+      "Back to Home",
+      "QA P4 Pod",
+      "Bedroom",
+      "Preview build \u2014 readings come from a sample feed. Power controls stay on this phone and do not reach a physical pod.",
+      "Water Level: waiting for data",
+      "\u2014",
+      "Water Level",
+      "Sample signal indicator: Good, 3 of 3 bars. Not a live Wi-Fi reading.",
+      "Set Mold Risk Alerts",
+      "Mold Risk: waiting for data",
+      "\u2014",
+      "Mold Risk",
+      "\u2014",
+      "\u00b7",
+      "\u2014% tank",
+      "Turn off QA P4 Pod",
+      "TURN OFF",
+      "Local preview only \u2014 no pod is switched."
+    ],
+    "bad": false,
+    "collecting": false,
+    "no_data": false,
+    "name_verified": "QA P4 Pod"
+  },
+  "devices": {
+    "card_found": true,
+    "card_label": "Open QA P4 Pod details, no data",
+    "labels": [
+      "On \u00b7 No data",
+      "On \u00b7 No data",
+      "Open QA P3 Pod details, no data",
+      "QA P3 Pod",
+      "On \u00b7 No data",
+      "QA P3 Pod power",
+      "Open QA P4 Pod details, no data",
+      "QA P4 Pod",
+      "On \u00b7 No data",
+      "QA P4 Pod power"
+    ],
+    "bad": false
+  },
+  "frames": [
+    "08-home-after-deadline.png",
+    "09-home-pod-detail-after-deadline.png",
+    "10-devices-after-deadline.png"
+  ],
+  "detail_attribution": {
+    "verified": true,
+    "card_label": "Open QA P4 Pod details, no data",
+    "card_rect": {
+      "x": 35,
+      "y": 1646,
+      "width": 994,
+      "height": 465
+    },
+    "names": [
+      "Back to Home",
+      "QA P4 Pod",
+      "Turn off QA P4 Pod"
+    ],
+    "method": "force-stop, fresh interactive snapshot, stable rect, screenshot before full snapshot; first 656s detail capture wrong-device and discarded"
+  }
+}

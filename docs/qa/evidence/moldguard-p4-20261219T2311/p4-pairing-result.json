@@ -1,0 +1,37 @@
+{
+  "legacy_p3": {
+    "visible": true,
+    "labels": [
+      "Open QA P3 Pod details, no data",
+      "QA P3 Pod",
+      "No data"
+    ],
+    "has_52": false,
+    "has_low": false
+  },
+  "short_password_copy": [
+    "Use a sample password with 8 to 20 characters.",
+    "Enter a sample password with 8 to 20 characters."
+  ],
+  "complete_epoch": 1797693276.9581907,
+  "post_continue_epoch": 1797693279.3009562,
+  "home_filter_selected": {
+    "Favorites": false,
+    "All Devices": true
+  },
+  "home_qa4_visible": true,
+  "home_qa4_labels": [
+    "No data",
+    "No data",
+    "No data",
+    "Open QA P4 Pod details, waiting",
+    "QA P4 Pod",
+    "QA P4 Pod power",
+    "Waiting"
+  ],
+  "pending_detail_labels": [
+    "QA P4 Pod",
+    "Collecting first readings",
+    "Turn off QA P4 Pod"
+  ]
+}

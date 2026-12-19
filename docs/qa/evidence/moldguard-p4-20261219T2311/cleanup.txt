@@ -1,0 +1,11 @@
+cleanup_completed_at=2026-12-19T23:36:57+08:00
+agent_device_close=ok
+adb_devices=none
+emulator_scope=inactive (qa-emu-p5)
+teardown_timer=stopped
+backend=not started this run (offline device retest)
+listeners_3001_55432_56379=none
+containers=none
+avd_state=not wiped; app data retains demo pods, QA P3 Pod and QA P4 Pod and P4 test mutations
+qa_cleartext=applied to untracked generated manifest for build then reverted; generated manifest now has no usesCleartextTraffic
+invalid_midwindow_artifacts=scratch p4-invalid-run only; not in repo

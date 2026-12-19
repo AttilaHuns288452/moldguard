@@ -1,0 +1,20 @@
+captured_at=2026-12-19T23:36:51+08:00
+device=Pixel_8_API_34 / emulator-5554 / Android 14 API 34 / x86_64 / 1080x2400@420dpi
+apk_sha256=c8e546e1db5a268498fbef52090f9fb58e75a2b1d51565fbc933e1b036d303b2
+apk_bytes=63814201
+bundle_sha256=edff94521b32a8ecc5c7913f3aa8a31bdd71eb80754511ec61bb241385140a9f
+bundle_bytes=1824528
+    versionCode=2 minSdk=24 targetSdk=36
+    versionName=1.0.0
+    lastUpdateTime=2026-12-19 23:11:12
+      firstInstallTime=2026-12-19 20:24:38
+requested permissions:
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.VIBRATE
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.USE_BIOMETRIC
+      android.permission.USE_FINGERPRINT
+      com.moldguard.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+SYSTEM_ALERT_WINDOW_count=0
